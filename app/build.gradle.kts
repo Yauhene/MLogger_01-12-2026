@@ -46,6 +46,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.gridlayout)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation("androidx.drawerlayout:drawerlayout:1.2.0")
     implementation(libs.material)
