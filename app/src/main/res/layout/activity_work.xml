@@ -44,8 +44,7 @@
     <androidx.gridlayout.widget.GridLayout
         android:id="@+id/gridlButtons"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="wrap_content"
         android:layout_marginLeft="10dp"
         android:layout_marginTop="5dp"
         android:layout_marginRight="10dp"
@@ -104,7 +103,7 @@
         <!--        Третий ряд кнопок-->
         <Button
             android:id="@+id/butPause"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Пауза"
             app:layout_column="0"
@@ -115,7 +114,7 @@
 
         <Button
             android:id="@+id/butBegin"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Начало"
             app:layout_column="2"
@@ -125,7 +124,7 @@
 
         <Button
             android:id="@+id/butEnd"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Конец"
             app:layout_column="3"
@@ -140,7 +139,9 @@
             android:layout_height="wrap_content"
             android:text="Прибыл"
             app:layout_column="0"
-            app:layout_columnWeight="2"
+            app:layout_columnWeight="1"
+            app:layout_columnSpan="2"
+            app:layout_gravity="fill_horizontal"
             app:layout_row="3" />
 
         <Button
@@ -151,6 +152,7 @@
             app:layout_column="2"
             app:layout_columnSpan="2"
             app:layout_columnWeight="1"
+            app:layout_gravity="fill_horizontal"
             app:layout_row="3" />
 
     </androidx.gridlayout.widget.GridLayout>
