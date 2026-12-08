@@ -1,0 +1,307 @@
+<mxfile host="Electron" modified="2026-12-07T13:13:55.755Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/23.1.5 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="1VnK1f4a0geXMGMEu9x2" version="23.1.5" type="device">
+  <diagram name="Страница — 1" id="G7K0zX9a1T8n7Wa0auUk">
+    <mxGraphModel dx="1843" dy="1024" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-89" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="250" width="910" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-1" value="" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="490" height="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-2" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="150" width="390" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-3" value="" style="whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="470" y="150" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-4" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Кнопка Сохранить в файл (ImageView)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="550" y="60" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-5" value="" style="endArrow=classic;html=1;rounded=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="yazXYfOuGn8JnM8yWQrG-4" target="yazXYfOuGn8JnM8yWQrG-3">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="700" y="260" as="sourcePoint" />
+            <mxPoint x="380" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-6" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Поле ввода (MultilineText)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="150" y="20" width="370" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-7" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Добавить&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="230" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-9" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Очистить&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="230" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-10" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Начало смены&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="290" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-11" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Конец смены&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="290" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-12" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Пауза&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="350" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-13" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Начало&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="350" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-14" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Прибыл&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="410" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-15" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Убыл&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="410" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-16" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Конец&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="350" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-18" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#CC0000;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="580" y="220" as="sourcePoint" />
+            <mxPoint x="20" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-20" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#CC0000;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="580" y="470" as="sourcePoint" />
+            <mxPoint x="20" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-21" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#CC0000;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="20" y="470" as="sourcePoint" />
+            <mxPoint x="20" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-22" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#CC0000;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="580" y="470" as="sourcePoint" />
+            <mxPoint x="580" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-24" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Блок кнопок&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="640" y="140" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-25" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.453;entryY=1.16;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.453;exitY=1.16;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="yazXYfOuGn8JnM8yWQrG-24">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="430" y="430" as="sourcePoint" />
+            <mxPoint x="580" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-26" value="List" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="490" width="470" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-27" value="Item 1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="30" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-28" value="Item 2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="60" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-29" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="90" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-30" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="120" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-31" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="150" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-32" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="180" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-33" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="210" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-34" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="240" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-35" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="270" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-36" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="300" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-38" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="330" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-39" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="360" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-40" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="390" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-41" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="420" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-37" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="450" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-42" value="Item 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="yazXYfOuGn8JnM8yWQrG-26">
+          <mxGeometry y="480" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-43" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Список записей (ListView)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1110" width="550" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-44" value="" style="endArrow=none;html=1;rounded=0;entryX=0.166;entryY=1.143;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" target="yazXYfOuGn8JnM8yWQrG-43">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="550" y="1144" as="sourcePoint" />
+            <mxPoint x="700" y="1090" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-45" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.494;entryY=1.048;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" target="yazXYfOuGn8JnM8yWQrG-42">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="200" y="1140" as="sourcePoint" />
+            <mxPoint x="190" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-47" value="" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.annotation_2;align=left;labelPosition=right;pointerEvents=1;direction=north;" vertex="1" parent="1">
+          <mxGeometry x="891" y="870" width="480" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-48" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="890" y="680" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-49" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="680" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-50" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="680" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-51" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1251" y="680" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-52" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="890" y="740" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-53" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="740" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-54" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="740" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-55" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1251" y="740" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-56" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="890" y="800" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-57" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="800" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-58" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="800" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-59" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1251" y="800" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-60" value="&lt;span style=&quot;font-size: 24px;&quot;&gt;GridLayout columnCount=4&lt;br&gt;количество колонок (общая ширина)&lt;br&gt;&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="890" y="930" width="520" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-61" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Добавить&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF8000;" vertex="1" parent="1">
+          <mxGeometry x="890" y="685" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-62" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Очистить&lt;br&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF8000;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="685" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-63" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Начало смены&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF8000;" vertex="1" parent="1">
+          <mxGeometry x="890" y="745" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-64" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Конец смены&lt;br&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF8000;" vertex="1" parent="1">
+          <mxGeometry x="1131" y="745" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-65" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Пауза&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF8000;" vertex="1" parent="1">
+          <mxGeometry x="890" y="805" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-66" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Начало&lt;br&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF8000;" vertex="1" parent="1">
+          <mxGeometry x="1131" y="805" width="119" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-68" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Конец&lt;br&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF8000;" vertex="1" parent="1">
+          <mxGeometry x="1252" y="805" width="119" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-70" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="888.57" y="680" as="sourcePoint" />
+            <mxPoint x="888.57" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-71" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1129.29" y="680" as="sourcePoint" />
+            <mxPoint x="1129.29" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-72" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1252" y="680" as="sourcePoint" />
+            <mxPoint x="1252" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-73" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1368.57" y="680" as="sourcePoint" />
+            <mxPoint x="1368.57" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-74" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1010" y="680" as="sourcePoint" />
+            <mxPoint x="1010" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-75" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="880" y="678.5699999999999" as="sourcePoint" />
+            <mxPoint x="810" y="678.5699999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-76" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="880" y="739.9999999999999" as="sourcePoint" />
+            <mxPoint x="810" y="739.9999999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-77" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="880" y="800" as="sourcePoint" />
+            <mxPoint x="810" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-78" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="880" y="860" as="sourcePoint" />
+            <mxPoint x="810" y="860" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-79" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;0&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="920" y="630" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-80" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;1&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="630" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-82" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;2&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="1160.5" y="630" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-83" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;3&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="1281" y="630" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-84" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;0&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="820" y="695" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-85" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;1&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="820" y="755" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-86" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;2&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="820" y="810" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-88" value="" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAA3YAAAFQCAYAAADzx+yPAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAFjGSURBVHhe7d07buNAuOb9h99SBpIDt1dALWAgGQM4ctqYhAolDKYzh876YCCFZjLo1JGBgUWcBZgrkB00ibMVfgEvIou3kijJlvv/Awx0kxRZ9fIivmRVyUmSJJHh/f1dP378MCfDEvEbhvgNQ/yGIX7DEL9hiN8wxG8Y4jcM8RuG+A3z/v6u/8+cCAAAAAC4LCR2AAAAAHDhSOwAAAAA4MKR2AEAAADAhSOxAwAAAIALR2IHAAAAABeOxA4AAAAALhyJHQAAAABcOBI7AAAAALhwJHYAAAAAcOFI7AAAAADgwpHYAQAAAMCFI7EDAAAAgAtHYgcAAAAAF47EDgAAAAAuHIkdAAAAAFw4EjsAAAAAuHAkdgAAAABw4UjsAAAAAODCkdgBAAAAwIUjsQMAAACAC0diBwAAAAAXztlut4k5EQAAAABwOZwkSWqJ3fv7u378+GFOhiXiNwzxG4b4DUP8hiF+wxC/YYjfMMRvGOI3DPEb5v39naaYAAAAAHDpSOwAAAAA4MKR2AEAAADAhSOxAwAAAIALR2IHAAAAABeOxA4AAAAALtxRE7t4PZHjOMbfROvYXBIAAAAAcCxHTexSnjZJoiT723ihluMDkrtg3pwUtk0HAAAAgH/UsMQumMtx5grM6SXTXyu5CvX8SiYGAAAAAKdwWGIXzNNmlo/XipInTc35DW6uRtm/Yq0njpx5NR0M5o6cyVpx/u+ZLynUcpw26Zys49bphXitidEU1NhMuo55UG02mm0XAAAAAC7RXoldkQzNlDa3fFsoT9faBL+XCuXpzib7y0yfEiUbT5KrVZQ26XxbjFqnS1myOV7qZrNrBppsPPkzI/mTJH+m8cdDttxGXrjUT3MZAAAAALgQdold9oZuvFSWUHW9pfM1K70xm/mSu/rVsfwxxFo/+pK30VN5Q9MnbTwpXP6uNhf1NkqKBae686Tw+ZW3dgAAAAAukl1iV7hR0aKyVXXwlCRaScvxiZs7RvoIJa/hteD0zpO01d/TbRwAAAAAPpVdYjd9UpIkilbb9G3cPknaaKE/K1cKn3Wy8VPiv9qa0ypsElIAAAAAuEx2iV1mtHhL38I9fGi8b4JXGOnqxpw20OhKN5L8l/r4nMGLL7nXGpszAAAAAOCb2CuxK2Rv8NIEr/vnDqRAv5eh5D0oH+dkfO1K/mPxW3TBPO2LVzG+lqtQH5HN9Kl+rVzJn1VHwQzmmvmS99A/yAsAAAAAXKrDErvc9KlhIJXq4CmOM5NfGaxEGi3+aOXufrLg8TpStHIra9FooQdP8mfGzxa0TB8t3opRMIttz7ZaRUl1QBUAAAAA+GacJEkSc+L7+7t+/PhhToYl4jcM8RuG+A1D/IYhfsMQv2GI3zDEbxjiNwzxG+b9/X3gGzsAAAAAwKcjsQMAAACAC0diBwAAAAAXjsQOAAAAAC6cs91ua4OnAAAAAAAuB6NiAt8M5+8wxG8Y4jcM8RuG+A1D/IYhfsMQv2EYFRMAAAAAvgESOwAAAAC4cCR2AAAAAHDhSOwAAAAA4MKR2OFTBHNHzmSt2JwBAAAAYG/fIrE7bpIQaz3pX1//No+1HlO23nkgHfT5oY5Rr0AvvuQ9LDTKl83q89V01yNVXeaz9w8AAAD+Rd8isfu3jHR1Y07rEK81cRw55t8nJhvx+lG+PN1NzTmnliVdjqPT5ZF77h8AAADgCEjsakZavCVK3tK3SYc71nq6ja9dc1ImS2LGz7qPEiVJ9W9zs9T4oARnaL1ivT6Hkneno+d1wVyOM9G6LWMNfmsZevI8yX/Zu+IHad8/AAAAwPGQ2H0HN1dGkhVrPRlrebNRkrxp0ZCBTZ8SRStX/qwlEYrXmnQlSYeKX5XmdUdP63oFL77k3enpzpP8F50ntWvaPwAAAMBxnTWxC+ZGc0DjdVHe1ypeTzqbDFbW0/DKKV9PsVx5HQ1NE81VNPWL6ttmvt5JKRM6aD2W3OuxOakQr39qqZWipzR52m1zonWw1sSZK5A0WjzIU6jnVzPC3YbUK359Vuiu9Ksprwvmpf2SljFV7be2W3xXjmDuyJn5kkItx+k6yvui6Nd3N5Wmd/Lk67Eha7Wph80yXfsHAAAAOLazJXbB3NHjdbRrDhit5PqzWlIlf6bxx0O23EZeuNRPI1ma+Z422Xqi60fN/MoaUv5MM23S9eTNBoO5nPFSN5tSs8SNJ39mJgFV1tvs0buehqRz97d7ezZ9SvSWvYYbLd6UZAlcKtDvZVgZmKTYZnSv59lSoXutNO0Y6xgtBXvrVUjL5t7f1t9g+TM5L3fZfom0cn3NGpL6NtOndF9KrlZZ09M8RpKk4KXUr2+qO08Kn19ryWlfPWyW6d4/AAAAwPGdLbEr3+xKkka3uncb+jp5m9KNsHkDnr51cVe/iv5Zo8WbNl7x6RJPm8oNdaz1oy95G1UmT5+08aRw+bulaZ7lNkcLvZnJRIXFerJ1FEln5a+5SWVN/FdbuUpfGGVvqTZP6TZHCz14x24aaFGvXPAiX67ubxu27u7eMEojLR48KXzWni8TW+T7ftevb5oeWKX129TDZhkAAADg/M6W2JVHJEz/xlqG5jI94r/aSrq5akgMTLXBOSJ9tPTtmt55krb625RE7LPNLsdaT5/oQ6FudDXaJVK7VoGx/m7LzQTTmBRlKjeFHC8Vlpo1Og1NVqX96hW8+JJ7r6a8rpZsjq/lKtRHVJ54oKZ+fdO7ajNUm3rYLAMAAAB8gjMldtlgHlopKt5ARVodoRmgteymvF2WDH0my6aYXeI0c8uaWsqol5HIVd7upW8vizeE0UpuqVljkiTVN517q/523TnFr88KJfmzcjxn8tX1phYAAAC4HOdJ7PI3JkNv6kdXupG0bXy11iP7bK3pZ/EmqZwMlQzZZpnNeo7RFLMmfxMZaJ4lM6lY659Lhd7DgevN2NRLFr9dt/1b7U8XfSgsks4hvw2X/7xC1t+y/LfxJPl6CSzrYbMMAAAA8AnOk9g1JFXB/ICmmHmfu9JblnQwC2OxRlP9WrmSOWBLMNes802S5TYbRsWsslzPQKOrGyn8UCRJ019auXlzykddR/lPHGRNYW/K/RkPZVMvi9+uC5caFzsm0DzdKUXSOb52Jf+xeGtZ30ZL883gt5ZmM8zc9E5ecVza1MNmGQAAAOD8zpPYaaqnbBTMvCncTJuDBp2YPmUjJmbrebyOFFm26Rwt3opRMIsmebOtVlF3M8Mh2yw71no6VYbyz35MvPTGb7R4272x6qr0aKE3y7eEvfVq6uNmcFeRouvHXTPJymAq0mjxp5SkNmwjXUgP3q7J5TzI3sa2vilME7X8N+1662G5DAAAAHBuTpIkiTnx/f1dP378MCfjUsRrTcZLhe5KUf5TD58oXk80Xt5ok2Sjc+KkOH+HIX7DEL9hiN8wxG8Y4jcM8RuG+A3z/v5+rjd2OKusr97mZqlxbRCW+o+Ln1b223WlnwgAAAAAcFwkdt/Y9MkcgCX7O+tbvKmeOn/fDwAAAMBQJHYAAAAAcOFI7AAAAADgwjnb7bY2eAoAAAAA4HIwKibwzXD+DkP8AACH4PtjGOI3DKNiAgAAAMA3QGIHAAAAABeOxA4AAAAALhyJHQAAAABcOBI7ANhTMHfkTNaKzRk98wAAAE7lWyR2x72RirWe9K/PZps2y/w7jhdX5cvNA3PynrIyZeux3Xaf/ddzmnLgVAK9+JL3sNDInNU5j/0MoM78PovXk296beAaCJzat0jsgMOMdHVjTquK1xM5jrP7G5xMNukvB76OeP0oX57upuac7nnsZwBNxteu5L8o/XaJ9focSjdXDQ+HLh3XQODUSOxqRlq8JUremp64fzPBXI4z0fosj8sOjOsZyzi+div/j9cTjZfSKkqUJImSZCPPn50oudsxy4GvJLvp8u5Uz9265tWxnwFI0mjxRyvX18xx5DhjLbVS9GRzFblsXAOB4yOxA8qKp6SBfi9Duas/WhSZ6FS/VuUnqyf0LZ/WfgPxq9LcreGmq2teG/YzgPzBZ5L97fsA9JJxDQSO6qyJXTAvNWlraNaWtzOvNH9raH9dWU/D25N8PcVy5XXEa03KZXAcmatoavfdt818vZOeV0tdMUjnzWtJQ608vXWotmPPldcTzB05M19SqOU4XUdf2XPp/jHK2fRmLStnXoxaPcx4NJW3p4x9x4oN93psTpLiv9pKurmqfuWMrm4k+XopFbWrDvn8yTo2mnXW93NjOfClxK/PCt2VfjXkbl3zytr2c63Zr3k+mcdaw/HW3Den43pQ2V5+fgWaG9OLv/L1o+FYb1Ovm9N4DpjLmed7ep2pl6dT5/Wyv65mmdK/etntyta8vVooe9Zlu59tl0snd8WppKdsJtvrX+14bDq2K+Vr/r6pTc/r21Sf1ro076fyMrVzoOM7sPx5swzN+yjbvrlw2VHru2PG2faakH24t77quAYCOIKkwXa7NScNtvGUuKtoNyFaJa6UeJvqMpISFRM3iafq59JlvCRfIlq56WfcVZIvVV9PMSORsc18Wm0btfV1bzOvT996OmNg/r9pmlUdomTl1utvlif9nJuUi2TFLFNeN9et1m/jVeJmbt8qri1lrO9j41jJyqjGv/r6alq2a9bdpg71smb7p1zPIzrF+fsvaY9f/XpkN89CtErcyvFQP0Z6rx/58Vc7rurXA/NczJeplT9aJW7DebDx6teXLk3lMsuQnjvlbUXJyt39P52/O9eaYlRjdb3MtNTVvuwWZTP3mfl/y3U1lalpP9suZxsnm7KZbK5/vce2xfmRX7Nd8zjO9qs53bouLcdF9RwYGNOmujXdw5SdoL5952C2UGM8bOv73bV/f8AG8Rtmu90mZ0vs6uoXwqabheoXaPPNk/kla95sp+rby5nLH7LNJv3LmGUy/29ejOvzc9U6NC9XK09b8tLLXH+UrFwv2Wy8+n4w9+++cW0po7nuYlpnvPfQst3qDYddHcz/ZxOb138E5zl/v6/W+HXts655BzHPsSb1Zeo3iU3LNR236TLmsdx2E9d0/nVpKld1HS3bL6Rlrm2yM+5mvXfMa36StNe1v+x7lM2cZiYwlutqKlNTfe2WM/+/U42TXdlMh13/2suUqs/P67ox6pzvq4P3WctxUVlf7XP18uXMY8/cR3ly5bZ8Pnf8+vadg5nGeNjX97tr/f6AFeI3zHa7Tc7YFHPXPCD9G2sZmsv0aGke16g2gEGkj5b+L9M7T9JWf802Cdpzm736YjDS7X3D6FhFXQ6sw9Fl5dz+TZtgxK961rXG0zt54YciScWw7w1llY4d10+yTx3MfgTja7kK9ZEGCxcgePEl9163Dbu7a561SjOmsZY3GyWVART6rh+ZcKlxpTmUudxY164UPr/WmmHtxZ9VmlzVmk2ajHLNfE+bvH5Z/8TWcyk71/xZuV55U+02R7xedpbdvmzx362kG7VVc591mWWq72fb5SzjtE/ZTL3XP4tju+f8iD7SD4xv7+WGz3qNVf8eKr6zBtSlLD8HZtImeSv1x7aMqSmYZwN2/dG9Oc9w9Pr2nYOdDqwvgKM7U2IXaz3JRnrKOwcnkVbnHBApu7C16/iyPQq7GIwWD/Lk63Ed1wdj+PQ67IxKXybx67N0f6uRxrp2s/5nwUvHsO9n0NDWf/dn9kloULvxyEQfCuWKLgL/mq7fp+uat4fRQm/la8N2VuqLZHf9kCS55WWalksHatjclG/4G26k+3ib3TY2nsLluLE/TcEo18bzNWvoa9XF25Trlf+Vb6hLjnm9tCi7Tdmi9O63d9RUm3WZZarvZ8vl9oyTVdn2Ynlsd54fmZsrjUa3undDPb/Gle+hphEYB9clPwc20qz8vbJnTKXsO2vmy9vssf1z17fNIfUFcBLnSezyBGXwjc+VbiRtD3n0k33WL496kUmftl+r8V59yDbLrGMw1Z2XPk0PzMEYrOtwht+KKX2ZRB9h9pQvfZPnvwTpk+muG5hjxbVN5SbA/LP4ImspX+WJe8syjfInpzkSxIvS9ft0XfMON9Liofy2xPb6YSle69GX3FXUfiO9j+mdPNtzIVN5kt93LvXNb2J9vdzfXmUvpA8AOgeOsF7XEdnGaUjZuq5/Bx3bxvmhWH+3eWzT76Hw+VXr9PXV7nsob1EypC5Npr+0ckMtf2cxtI1p4Vk/x0uF3kZ2v3JwgvraLNNm7/oCOJXzJHYNJ30wP+AJcZ70LH8XT+mCuSO71hP5UPWz6lPlYK5Z59N2y232jYq5Rwym6QY1W4Zy729L5bKvQ/qDp4/FE8TGMre9lbKSf5n81KO/u6kdXd1I2xf9fg4bm2XsWMZ1UBmHyMv3s/QUdq2fy1Du6lf2xWlZB2XNoYqdFmie7rD+BBNfgNkk2nbeHoK5MQJerPWjX3uIYHP96Bdr/XOp0F3pz7EOwOBFvm2z5EzwUqpfdm2rnG+KtZ7kb0Ga5mdxaxjZL2V/vdxXf9nrZcsfADx0xtxuXcdlG6cBZeu6/tkc233nR9YUMJe2KFlq6btaZU9G0xGN80RwQF0amd0obGOaCUOF7j6/XXeK+jYtUz4Hu+xZXwCnY3a8S07VeTHrJF6MTFjr3Gt2SC9Nq3S8zjrpZutxV1Gt83HTegqbdJSm3Z/ZCfiwbeb1K3c8rq3HIgbZgtn26mVLErs6WJW56Nic/tWK0SevT2WdaSftps7StXgMKGNT3OrrH6687byMVf11yMuadorPlj1yOctOcv7+Q2rxqw1wYTlvT5Xjo+kYsbh+mMdeNrU6sEFtoIfdMrXju3GghPp5UT43m9Tq1lS/huXM8pjzm9ZRY3W9bK9rbZst260tVyxTvUa0/pXW2b6u0vxaGeoDWNgulyT2ceorm8nq+md7bLdtt+E8rH0fNOzfznXuFqp9Lmn6Dmq4B7CJaVoG8/uyZR/lTlhfcxnzHGxab8Givt9d7fsDeyF+w2y328RJkiQxk73393f9+PHDnIyzKfU5+Jd+qPSbCuaOZjIHwjgdzt9hzPjF64nGyxttkqfaW7mueUAqvZ4/30d6a3lbF68nGj/ff8vr/bmvf8BnMr8/sB/iN8z7+/uZmmJiPwf1OQBwfIF+V5rf2s4DAAA4LxK7Lyj4vVR49MEYbASa10aQNP/2G8UOuGxTPSVJy5uWrnkAAADnRVNM4Jvh/B2G+AEADsH3xzDEbxiaYgIAAADAN+Bst9vaGzsAAAAAwOWgKSYAlHD9G4b4DUP8hiF+wxC/YYjfMMRvGJpiAgAAAMA3QGIHAAAAABeOxA4AAAAALhyJHQAAAABcOBI7AAAAALhw3yKxC+aOnMlasTnjILHWk/712WzTZplLFcwdOfPAnLwnu1iXHWe7bbLyZOv/zvvve2G/AQAAfIvEDjiOka5uzGn4+thvAAAAJHY1Iy3eEiVvC43MWd9NMJfjTLT+tFcbJ4r1keo1vnbNSehzpNi3slg/+w0AAPyLSOyALjdXx006cR7sNwAA8I85a2IXzB05TunP6CuV95+K15PdMg19ZSrraehvla+nWK68jnitSbkMjiNzFU19dPq2ma930vUqwVyPsa503lzm2mvl6a1Dtc9RrryeYO7ImfmSQi3H6Tr6yt6kb1+lb1hKZW2Ka2VaVnajfmZc2rZ7jHq512NzUrY9Y980vT3K9k0e+q5jsetYyOdP1nG1rmYZLFXX0RCT3mNqV5eDY29zLAxYf9N+AwAA+GckDbbbrTlpsI2nxF1FuwnRKnGlxNtUl5GUqJi4STxVP5cu4yX5EtHKTT/jrpJ8qfp6ihmJjG3m02rbqK2ve5t5ffrW0xkD8/9N06zqECUrt15/szzp59ykXCRb9RjX91Uap13cinKZsS3+Xy+3GXub7TbWK4ujGv8sYmDuh3x/um7DtrvKu5veeSw0frYePxvpfijXMUpWbun/VsdUU3ksY7/PsXDg+o/pFNe/fwnxG4b4DUP8hiF+wxC/YYjfMNvtNjlbYlfXchPfcAO8u/lruNGrLZPfIJZvIpPG7eXM5Q/ZZpP+Zcwymf83b4jr83PVOjQvVyvPgJtk231VK6qxzd7PNC3fud36Z47DjGmUrFwv2Wy8+rFnHtO1Y7GJuf6GeqUT96xbul7z+N2pbzdnlt2sWzGtN/YN+zWpL3v4+o/rPNe/74v4DUP8hiF+wxC/YYjfMMRvmO12m5yxKabZxG6sZWgu0yP+q62kmyuL3jPenaaVCZE+Qsm7q06VpOmdJ2mrv00t9vbZZq++GIx0e+9K/kvW3C7W63NYqsuBdfgMWdz8WbV5X9qUrs1Y167kv5Sap774km50lPAPku2b7d+0aWD8qmddazy9kxd+KJIkBXrxG/ZP7ViUxbGQMfuKja/lKtRHusF+8auew67j9wzH1EHHAgAAAPZxpsQu1noy1lIrRUmiJEmUJJFW5xy8Lru5bHfq5MEuBqPFgzz5elzHxU15cdP96XXYn7fJ61r+e9Oiq5z+rLj5n/meNslTQ2K0p4Y+ZLu/7lEWc6Pbe7nhs15jKX59lu5vNdJY166vl0BS8CJfnhpyJIPdsXAWZzymDjoWAAAAYOU8iV2eoDwMHNZ+dKUbSdtDXiFkny2/DcoFL77kXqtx6IUh2yyzjsFUd54UPr8qeH1W6K70K08UrOvwBX7X65C4xa96Dl2tovKN/xGSOkkaLfRWSyr2TC5Gt7p3Qz2/xoo+wuwtWPomz38JFP/dtrydM1gfC9q9IcxFHwrlynqckL79YH1MDdBXBgAAAAx2nsSu4eYxmLc0PeuUJT3L38XIgMHckV2Lrql+rVzJn1VH+wvmmvldN9mW2+wbFXOPGEzTDWq2DOXe35bKZV+H8bUr+Y/Fm6jGMu/brG8vaVnD5c/q27BgXhsNsTC60k1pxMPir235NierV5rEhc8/9ejv3syNrm6k7Yt+P4eNTRpr9jgWFC41LnZ2oHm6o+0SUallP8RaT/K3lPbHlJXG2DeVoedYaNO4fgAAAJwnsdNUT9FKbrmJnTbaeOZy/aZPkVaur1m2nsfrSJFlG7bR4k3Jxqv29ZlttYoSPXXcjw/Z5s4eMZj+yprlubq/rd5W29ZhtPijlbtLkhrLPFrowdv1fTKHtx9qtHhTtFI1UXu8VtT6g+RpH7tqk71IKy013icBOGG90uaYocLym6zpnbzQlx/aNMPUfseCt1F0/ZgtN5PvrhR1HawN6vthrOf7P0VyaHtMWWmJfb0MfcdCi5b1AwAA/OucJEkSc+L7+7t+/PhhTsbZlPpg7Xvje8Hi9UTj5U2tT13b9O8umKcJX7J3doUhuP4NQ/yGIX7DEL9hiN8wxG8Y4jfM+/v7ud7YYS/79MH6drKBSAqBfi/LI4MCAAAAMJHYfUHB76VCq9EVjy3QPG8m1/o3L/oaHlvaXM81hsWfabuKeGtV87n7CgAAAF8Lid0XNH064miQe5nqqTZipPl32nKNFm+1bb7ZjxTyrUyfko6E9vP3FQAAAL4OEjsAAAAAuHDOdrutDZ4CAAAAALgcjIoJfDOcv8MQv2GI3zDEbxjiNwzxG4b4DUP8hmFUTAAAAAD4BkjsAAAAAODCkdgBAAAAwIUjsQMAAACAC0diBwAAAAAX7lskdsHckTNZKzZnHCTWetK/vuNu85yy+s0D6dPqEWjuOHLyv6wsl+UrxBEAAABIfYvEDvsY6erGnFYXrye7xKvyN9fBaVgwz9Yxk59NcleRkqepseAlsIsjAAAAcA4kdjUjLd4SJW8LjcxZ+wrmcpyJ1qd4jXOkdY+vXXNSiadNkijJ/zaeuYC9eK3JzE8TudI63xaDo/wldMcRAAAAOC0SO0g3V7UkNvoIJfdaY2P6oeLXZ4XuSn++SSLXqCGOAAAAwDmcNbEL5kazPqNvVTBPp1WaATb0W6qsp6F/Vr6eYrnyOuK1JkbzQnMVTf2l+raZr3eSvUIL5o6cmS8p1HKcfi6fly1QjUVDGZuWnwcW67bgXnelbLH+bvdIVCxiGn2E6frMepsLmrFuWKa5mWi1iWi8ntT2YdG3bx7U+/mV/7LP5cdRl+44AgAAAOdxtsQumDt6vC41w4tWcv1ZLQGQP9P44yFbbiMvXOpnKWkJ5o5m/q6JYHT9qFneYavMn2mmTbqevFllMJczXupmU21e6M+6EyPrbZZMn/Kmi65WUbXZYbyeyJmp1Mwx0kpLjfNEZLTQn5WrcPkza2oZaD7zJW+jp2nHuhsSrN3frtnm9GlXltHiraGPW6T0hZ1F0mIV0yxR9GdyHq8VGcdAOfbWx4m72q0nSbTxfM1qiVxZrPVk17dPmuqpvI1SLG2b4fbHEQAAADiPsyV25ZtgSdLoVveu5L8Yd+zepnSDPNWdJ4XPr9kNe6AXX3JXv5QvMVq8qbnrl6dN5UY71vpxlxwVpk/aeFK4/N0yKIjlNkcLvVn1GQv0exnK2zwV65NGWjx4Uvis1ywzGS0e5CnU8uda6/lMfq0+DbIyFElR5e9NvUXLxX+VvrDr+8CeMfU21aRptNCDsZz1cdKk4w1jvP6pZejKpSscAAAAvqGzJXbF8PDFG6SxlqG5TA/rhEOSd1dKnFS8hfLu6snR9M6TtNXfptc9+2zTRrY+f2a8Uau9ApzqKc2OtPRlJIInFn0olKv+F3a2MU2Xa1KPveVxEi41LsVv5nckvsFc46W0iv7o3pzXx59V9lPXm10AAADgs5wpsYu1noy1VLn5XKTVOd+eZAlVuxsdK3ez4ZWbLlq8Vds2Zp0Gy6aYfYIX3y4e1jEdq23QyDjtzJctt8dx0tQUs+mnGLLROL1Ne2w7eVlz3iRtYhoux/VmoQAAAMAnO09iF7/qOZS8B7u+S61GV7qxTXJM2WebmvQFL377CJBDttnEen1pvzp3FWXNGvP+dh2O0hQzbXpaf+PZwDqm2W++bf/W+sBVRt8ccJzU3/xJ0rN+jpcKzaaih5reybPadwAAAMB5nSexa0gAgnlLE7tOWZ+7Up+sdGATY7FGU/1auZI5EEcw18zvSiYst9k0kuX4Wq5CfUTlBdNy1BK1YF4ZxTGYz+RnPw8wfdoU/e2KjzSue7h4/Shfrla/bDIh+5hOf63kGgPh1JYbcJw0vmUMQ4XuStFRsjpJwYv8YzbLBQAAAI7kPImdpnrKRjcs+kRpUx+AxML0KdLK9TXL1vN4HSlqbKtXN1q8FSM2Fk0UZ1utoqTzjc7B28wGB8m3lyc/o8WbopWKnypwHCcdLbI0eufMd7X6kydGu/52RWLUsu7DpX3bxsuw8jMKlb+ZLymLQ7ZB65iOFnpLK92x3B7HidnHbrtSlJj9ED1tLEe4bFXuYzfz5W26jxUAAADgMzhJkiTmxPf3d/348cOcjG8t7d/28dCfuATzNOFieP+vifN3GOI3DPEbhvgNQ/yGIX7DEL9hiN8w7+/v53pjBwAAAAA4FRI7AAAAALhwJHbIjLR462+GKaU/Ik4zTAAAAODrILEDAAAAgAvnbLfb2uApAAAAAIDLwaiYwDfD+TsM8RuG+A1D/IYhfsMQv2GI3zDEbxhGxQQAAACAb4DEDgAAAAAuHIkdAAAAAFw4EjsAAAAAuHAkdgAAAABw4b5FYhfMHTmTtWJzxkFirSf96xu+TbvtpOrLBnNHzjwwlitr+Uzx//r808m2lZV3v9jtU876sv1x2rc8GlgfAAAA4Pi+RWKHr26kqxtz2iX7bvUBAADApSOxqxlp8ZYoeVtoZM46qn22s8+yub7PNMwP5nKcidYnfvU0vnbNSR0aytlqn2WPZ7/6AAAAAMdHYofPcXN11uTr5L5bfQAAAHBRzprYBXNHjlP6M/o+5f2h4vVkt0xD36XKehr6T+XrKZYrryNea1Iug+PIXEVTn6m+bebrnWSvu9Ll5zKXLK+7th2jbOXN1JbdzSjVpbq91s9kamWZ+ZJCLcfp+ibr2KoettzrsTnJav21bR05To0qyzevs6k+AAAAwGc4W2IXzB09XkdKkiT9i1Zy/VktqZI/0/jjIVtuIy9c6mepbWAwdzTzPW2y9UTXj5r5lTWk/Jlm2qTryZvmBXM546VuNlkZkkTJxpM/2yVkTay3WTK98yT5eqnUL9CLL7n3tw1vdwLNx0tplcco0vVjTwLiz+S83BXLr1xfs4YExMb0KY2F5GoVpfV8W4w0/bWSa9YjXuvRl7yHhUYNifLub9esc/qUrk+SRos3JU/TdPoXjFO8nsiZqdjfSRJppaXGpc+01QcAAAD4DGdL7Mo3wpKk0a3uXcmv3tFL3qZ0kzzVnSeFz6/ZDXV2w7/6pXyJ0eJNG6/4dImnTeVmO9b60Ze8jSqTp0/aeFK4/N2SHFhuc7TQW5YMSZKmv7Rype3fUvoQvMiXp4dyHFqNtHh7KrbZyF0pKioz0uLBk8JnvbZlLIdo2E/x67NCebqb7updJMqVvzf1VvXLxSnQ72Uob1NeZ99nAAAAgM91tsSuGCK+eJsz1jI0l+kR/9VW0s2VxQ2/d2fc7Ef6CCXvrp4CpG+NtirnFoV9tlkx0u29W0pKpeDFbyhXbqpfK1fhcmw/gInZr2t8LVehPqLyxKHSesh/yRLfWK/PYUc99vXF4pTtb39mvH3se0ULAAAAfKIzJXax1pOxllopKjdvO+dggtkNe7sb7Z279Rjd3sst3vKkb/6aEsvcaPGmJEm08fJ+bj1NDM9ktHiQJ1+P61iKX5XmdVk9LJtidvmKcfLKzXX3eQMJAAAAfILzJHZ5MvAwcBj60ZVuZDTbs5V9ttb0M39D5F6rcSiMQdu81b0b6vk1TpsXuiv9as9XCtOnrA9ire+ZYfu32k8s+lAoV8cf02PXJDZ4fVZYrsfQppj6YnEasr8BAACAT3KexK4hqQrmBzTFzBOMUn+4dGATY7FGaRM+mQO2BHPN8oFASpN3LLdpjIqZSvtmhc+vWr/4LYOBZIJ5dbTNruQjFy41Lj4TaJ5WxC6ZatLRRHGaBkGzZdhdj4N8pTjlTT1/Vt82BvPGkTEBAACAr+A8iZ2mespGwcyb6c20qQ9AYmH6lI1qmK3n8TpSZNmmc7R4K0bB3PWd2moVJdUBVQxDtqnpnbxwqaXv6v62MZNITZ+00S4+zsyXt+l+4+WuIkXXj9lnZvIrg4QcYLTQg7frX1ZJgLNBTqSeehzqC8VptHhTtFLxsw+O48h5vFZ05h8+BwAAAGw5SZIk5sT393f9+PHDnIx/WqmfJAnOl8b5OwzxG4b4DUP8hiF+wxC/YYjfMMRvmPf393O9scPFO1Y/SQAAAABHR2IHK8Hv5e636wAAAAB8KSR2sDJ9SpQkPT8EDgAAAOBTkNgBAAAAwIVzttttbfAUAAAAAMDlYFRM4Jvh/B2G+AGXi/N3GOI3DPEbhvgNw6iYAAAAAPANkNgBAAAAwIUjsQMAAACAC0diBwAAAAAXjsQOAPYUzB05k7Vic0bPPAAAgFP5ZxI7brb6XV6MYq0njpx5IB1U/qGfx78p0IsveQ8LjcxZnfMAAABO559J7PAdjXR1Y06ritcTOY6z+8uSuFT/5wFTvH6UL093U3NO9zzgs3VfDwEAl47E7qsI5nKcida8LjrY+Nqt/D9eTzReSqsoUZIkSpKNPH/WejNjfh6oi/X6HEreneq5W9c84HPtez0EAFweEjt8LzdXWRO4QL+XodzVHy2KNnFT/Vq5kv+i1luZ4vNAg/hVae7WkLp1zQM+1YHXQwDARTlrYhfMS01AGpqBBHNHk3VsNBeZV750bJZRvNbESZfr0lWedJ6x3qZ+WNm2yuupVqvajytXXk8wd+TMfEmhluN0HX1lN5lNbGqf7y2nqb/cxf/nQXX7+fxgXp9m87k9uddjc5IU/9VW0s1VNU0bXd1I8vVSqlbj54EG8euzQnelXw25W9e8suZzNdDcOD+bzouua1Y+v/36aLcNm2uFWYfqdnb6ytu4TNP1qyS/dpQm1Fs7WNShbblaGRuWqS8yabh+1a+hNmWvxcPc2CH2uB4CAC7X2RK7YO7o8TrKmoAkSqKVXH9W+4IMl2ONPx6y5SKtXF8z4wvTZpk+feWZ/lrJNb/w4rUeywMjBHM546VuNnnTlkTJxpM/674xMU2f0s9JbtFM5m33WLVXvYlNpPvnn7ubhSOVs5U/K+2PjbxwqbHjyHm5q0z7aW6r4XPFMg03U7u/3Y3Q9GkXq9HiTclTdlcdfSiUq1rONr5WucFl6+eBmuytx/1tw1vdrnk77efqVE/la1HpWpC8pdebvmtWrv362L+Nva4V7kpRvkySaONVr8M25Q3mjmbb8noirfZqER1rnV6Ud2+i9qlD9KFQnjZt295nXXurl90mZgexvB4CAC7b2RK78g20JGl0q3tX8s1Hhe5KUXFzPdLiwZPCZ72Wv0P7lhkt9NaTHPWWx/x//kS+GBgh/1LeqJILTJ+08aRw+bv29Po00n491SY2Iy3e3rL/n6Gclf0x1Z3XPC18fq0m396mlEgZy2T7sLjBqfzldQPOKHiRL1f3tw0HX9e8Qt+52q33mpXruz62OsK1otSUub+86Qiifclwp+C3lqGrVfGa9Ah1KBxzXQ1qZbeJGQAA7c6W2BXNUoq3LmMtQ3OZhj5O42u5CvURlabZLNOrrzwj3abfqNmXtzkwQqSPlv400ztP0lZ/e2+kjiDr12M2sdn5IuUELlyQZiFqyt265hV6z9U+fdeszMHXxz2vFfmb+exv5nvaVDKgvvKOde02PPCx4c/Sdc6kTeVBz351iP9uJfda5ous1H7rMuNRr2+mteyyiJmh3NzdcRqbwwIA/h1nSuxirSdjLTWkyc0x2ZVntHiQJ1+P67g+MELWZ6HdjQ6+fzumSymnybIpZqu2m9m2JklAp67fp+uadyx216xB9r1WNDXFLBILm/KOtHhLtLkpJ0Q9iUzO22TNIqVZ+XqwVx2yN6htbwz3Wlc9HvX6ZtrKbhUzw/TJaM3w1DwiK9dDAPgnnCexy5Mimxuf7d/q09umLx6bZbpYl2fXPDAwB0YYXelGzU1k0qf3+VPgE/9WWlaObdtrN+tymk5c7j5Dm2K2xCX+u63fkAE9un6frmteRcsxacX6mjXg+njwtSJVeYtlW96s37K7yvuV9SQypukvrdxQy995E/p96pC+kWt9g7rXug5glt02ZodoOfa4HgLA93KexK7hCzKYtzyZDZcaFz3FA81nRsd4m2X6RsXcozzTO08Kl5rVBkbIh4o2OrYHc6XF2X05j69dyX8snswGc0czv/SZdKHmJ6q90nKEy9JgKYq1nuRPgu3LabIq95eVJeXluMRr/VyGcle/mp9qA43MZti280x952qHPa5ZvdfHVodfK5QnO3mSYFXeWOufS4XuSn/6C9fCbDJvX4dgPpPfOYqp/boOY5TdKmaH4noIAP+C8yR2muopG90rb04300Ybz1wubaYSXT9my6VfvLuBAPZYptMe5Zn+yp4g1wdGGC3eihHSimaCs61WUVLpbD9a/EmfzGY/ZfB4HSkyH0uPFnrwVKxrn1HQRos3RSsV63ecsZ7vdwM02JbTZFXuL2z6lGjj7crvpMMRdg6qA9SYzbBt5zXoO1fb7XHNGnB93OtaYfax264UFU0BLcqbDx7yZ1iCNLq9l5s3mbeqQ9qPbeZ72uSjgbboX9cw1bJbxGwArocA8P05SZIk5sT393f9+PHDnHxywTz9Iusact5mmeMq9XvouQkAvoLPOn+/CzN+6U8U3GjT0H+pa95nOP/1EfhazPMX+yF+wxC/YYjfMO/v7+d6Y3fBTtnvAcAXl/0+XWNzta55AAAA50Vi1yP4vSz9dt05BZqXmjk1/zG0NXBa6Y96NzdX65oHAABwXl8qsZs+Jb1NiGyWOabpU8cQ0ieV3jTWR4S0GNoawD/p3NdHAADwdXypxA4AAAAAsD9nu93WBk8BAAAAAFyOLzUqJoDhOH+HIX7A5eL8HYb4DUP8hiF+wzAqJgAAAAB8AyR2AAAAAHDhSOwAAAAA4MKR2AEAAADAhSOxA4A9BXNHzmSt2JzRMw8AAOBU/pnEjputfsRoiFjriSNnHkgHxXLo53E+gV58yXtYaGTO6pyH7yKY785VSYrXE85XAMCn+2cSO1yiLNlx8r+J1l/2zmmkqxtzWlmgeVGP9K90X2jxeXwV8fpRvjzdTc053fPwfYyvXcl/UXoKx3p9DqWbK5J5AMCnIrH7KoL5F09czi3WejLWUitFSaIkSZRE93r+eRlPxcfXbul/sdaTmbTJ6pEk2niSPzOTu53q5/F1ZDfx3p3quVvXPHwno8UfrVxfM8eR42TXqSf2OgDgc5HY4YuK9BFK7v3t7in4aKG3twtq4lY8wR9p8ZaofN83/bWSK2n7tyNN5Q3A1xO/Ks3dGm7iu+bhm0nP6fxBTXJJ1yUAwLd11sQumFebopX7KOTzJ+s47a9QLDfPmrvYL6N4rYmTLtelqzzpPGO9TX2fsm21N7Gr9p3KldcTzB05M19SqOU4XUdf2U3VeDR8vrecpv5yF/+fB9Xt5/ODeX2azedKwo/ImLJjdSz07OdivkVZbLjXY3PSXoZ+HqcVvz4rdFf61ZC7dc3Lmedp01v6vuO1uT9Xx/la2V5+bag3DTaP/fy82E/zesurqcfAaTxvK9ePUrm6tNc33279+6RWx57tNsc/q7f5HVJet9Eqw3Y9AADYOltiF8wdPV5Huyec0UquP6slF+FyrPHHQ7ZclDZ3Mb78bJbp01ee9I2Kr5dy+eK1HssDIwRzOeOlbkpN7JKNJ3/WkFh1mD6ln5NcraJ0PW8L++e/8Xqi8VLFZ5Mk0v3zz90N45HK2cqflfbHRl641Nhx5LzcVab9NLfV8LndMlP9WrmSP2u8+c31HQt9+7nQVZaGpHj3tyvb9Gm330aLNyVdTbOiD4WSbq52+3mvz+MTBPq9DKtvka3mZeK1fj7f75oWJ5FWbqhlqXmx9fFqIZg7mm1LTZmTSKuihe9UT+VtlK49g94+xX+1leTl15oofTNd45bLlWjjVc/beD2RM5M25bJrqXHHdb67vnYO2W7e1No3J1fEWqdfHmq/tNusBwCAdmdL7Mo3rZKk0a3uXcmvZE7ZF35xQzvS4sGTwme9lr9V+5YZLfTWkxz1lsf8v7In8sXACPkX9abSxE7TJ208KVz+rj+BPom0X4+7+lO6YRhp8faW/f8M5azsj6nuvOZp4fNr9ebI25SSl/oyo8VbdmOYv8lsSPB6joXe/ZzrKkt2PBU325W/PM77CDSf+VLP2x18McGLfLm6v23Y4V3zcm1NiUtNbq2P117p6JydieYpRB8K5eqgF89FHNIk2ds8lfoq1s/tqmPU95DtSvH6p5ahK7criQx+axm6WnWc8FbrAQCgw9kSu/oIh2MtQ3OZhn5F42u5ClVpkWezTK++8ox0m95RVUc+KwZGSPuANfWnmd55krbq6j51NFm/nvKbn6ovUs5D5UlVkeAZTbZ6j4W+/Xx+wXwmX65Wfxpu8vFlBWnmoKbcrWteReXt71jLm/IDBdkfr/lb8dblxrp2Gx6m7MufVd5Q973hj/9uJd2o9XKUM8o/8z1t8jhkb/38Wbl+eXP1Nv31HV3ddF/vDtluMM9aS/zRvTlPpfjNpE3XQ6C+9QAAYOFMiV3DCIcHNJM5HrvyjBYP8uTrcR3XB0bIbgLaWdzcnMOllLPPaKG3jSeZzWM72e3nXpZNMW0Ec0cz39Uq6rjJwxfU9ft0XfMMlbe/kVbbWanf1x7Hq9GUsb5cOrjH5qacQJnJnwVvs9vGxlO4HHc2C43Sp0j9o4I2NcU0+r8VzTkrf23njUV9p0/aeLt+zGlCWZqfsd5uvNZk5svbNMzL5fHbSLO2a4XNegAAsHCexC5PimxufLZ/q09cm5r22CzTxbo8uyZ5gTkwwuhKN2puIpU+vb9WWpwT/z5ZVo7W0RWty2k6cbkPMb6u99fpOhas93OPIzXFTJM6cQN3gbp+n65rXresmV/+FulYx2su6xPsrvI+e2byt6fpnbyua03eHNL6QrxTaT3Qd01rY1Hf6VP1/N14pZl7bfdZP8dLhWYT9zbTX2l/yt/mdXjP9QAA0OE8iV1DchHMW54eh0uNi0fCWV8ks8N53zJ9o2LuUZ7pnSeFS81qAyPsBveoPMEO5unNe+nmLP0x28fiaW1+g19Ra0JoKy1HuCwNlqJY60n+dNi+nCarcp9KMDdGjIu1/rks9XHMdB0Le+znU4vXkyypq/7sAS6B2Qzbdp4hmBujHWb9X/O35kc9XrPzxV3pz7GeIgQv8o0Bf8ryBPfhgO0FL6U4NF7Tmq4JZceo7x7bDUOFlf69fcym/Zm91wMAQLvzJHaa6ikb3a1oAqNN9Wlpztsoun7MlpvJb/rSs1mm0x7lmf7KnvrWB0YYLd6K0SWLpnmzrVZR9eY9/THbXROgx+tIkfkoebTQQ/aj1U7vTxFUjRZvilYqNTEa6/l+N5iKbTlNVuU+lemTovvnarMqrRQl5YEN+o6FPfbzSaWDMqip/05b8yx8HWYzbNt5pulT6VhtOqaPeLzmg3UM7cdZ7mM381seTKT9AsfLUFL+o93Z33ipMD/uy8mR2cduWz2369c0R87jtaKmwWd0vPrab9fTpjat2+j2Xm7etL+w/3oAAGjjJEmSmBPf39/148cPc/LJBfP0RqZrmHebZY6r1O+FL+Av5fzHwmX4rPP3uzDjl/6cyI025kOFnnn/jvQa+XwftY5EHK8nGj/fcw3FyZnnL/ZD/IYhfsMQv2He39/P9cbugh273wuAC5L9Pt3qV0Pi1jUPAADgvEjsegS/G/p1nUWgeblJU+OfMfQ/gCNLf8i7+U1U1zwAAIDz+lJNMQEMx/k7DPEDLhfn7zDEbxjiNwzxG4ammAAAAADwDTjb7bb2xg4AAAAAcDloigkAJVz/AADApaEpJgAAAAB8AyR2AAAAAHDhSOwAAAAA4MKR2AEAAADAhSOxA4A9BXNHzmSt2JzRMw8AAOBU/pnEjputfv9ejGKtJ/vVOZg7cuaBOflIsvJk699/fwz9POwEevEl72GhkTmrcx4AAMOY9yHxesJ3PQr/TGKHyxKvJ3Kcida1K1WgudOSsMRrTRxHk/qHLsRIVzfmtAbBXI7TlGBafh6DxOtH+fJ0NzXndM8DAGCo8bUr+S9K7wBivT6H0s0VDxMhkdh9IcG8JZH5N41u7+Uq1POrEZD4r7aSFD7LnKXoQ6Fc3d/aXt5GWrwlSt6O/HblSPtyfO0aU7I3cjPfmN6s/nkMl32Jeneq525d8wAAGG60+KOV62vmOHKcsZZaKXriWwcpEjt8TaNb3btS+PxaeTMXvz4rdN3GpC948SX3XtZ53SUoPYWL1z+1DF2tokgr25yNp3jHFb8qzd0avkS75gEAcBTZQ+kk+zv2w2lctLMmdsHcSZuQ5X9GU7JgnjajS5vh5cvNs9fN9svYNsnrKk86z1hvU7+lbFvl9VSrVe33lCuvJ5jnb2FCLcfpOvrKbqrGo+HzveU09Ze7+P88qG4/n583GSxPs/mcJGmk23tXCj8UlT4XfYTSzX2a9H2U56R9m9z72+oFrlyG2jbq9SnqbcTKPBbayn2Mfelej81JkqTR4k1J8qZFzxW87fMYLn2wsNKvhtyta15Z17lqdX3ruXapYRtN62nul1E/75uXy5pEz4Pdv5v+yp/rORel5utU7brcceFqLmu9TrKIYeMyPedz7XoSrzWpvL2vl6W5zOX4ZlMsjg3bdTUvVy+bmmLQEKey2vL5n7m9hn3ds+pU5+f6j8V96t69rdQh+1zqPx9sy9m8XH2f18rZtK/MMhpq559V65TmfVJdTfexnZaz5TqY1alWl2x52/js9rVZn909QU94Gsqwu16kdavfz9ZiftBxUa9Pbd0N+6pWXrMsR4iJ+V3Udf1U6/LNx1A5Pn3HUGkDdud0T+z69tNnOltiF8wdPV5HuycM0UquP6sFNFyONf54yJaL0tfNRsBslunTV57pr5Vc+Xoply9e67E8MEIwlzNe6mZTenKy8eTP+g/esulT+jnJ1SpK1/PWd/deEq8nGi9VfDZJIt0//9wdhEcqZyt/VtofG3nhUmPHkfNyV5n209xWw+fKy6TNMcv7IBuY4m6RJn1FG3NlTTSrzTDj9UTOTNrkdU4irbTUuPVYibWejLW82RRx2niS5GmTPO2a13WUu3VfNlxMdn+7C8b0abfvR4s3JXs2rxj6eXQJ9HsZ1h8e9M7b6T1XLa5vfdeugrtSVBz7iTbe/tfJZrHWk5l2DYKneiqXpXTs50+Src/F6EOhvGy5Pd5M78kmhsHc0WxbjuHpylNlxnen79ioa1+XDZs4Naode8b8Q7+Tej/Xfyxa693W4azPh4PY7PP0xnzm5+dakn6X+bP6zX2rWOv0hqj7YWPWfcLL4xit1HQadR3bVvdjMo+70nd2RUt8sq4crmu0Bopf9Ry6cl1p+7d97xzjenHYcdFSn4r6vrI6twfGxOb7rqx9ebvzuusYkg49p+uxO2w/nc/ZErvyDae0a2rnV87U7MQsbkZHWjx49f5UfcuMFnrrSY56y2P+X9kT+WJghHxnb1S5d54+aeNJ4fJ3/UnBSaT9etzVn9LFdaTFW/5m5wzlrOyPqe685mlms0p5m1Li0bDM6Eo3Ku2D4KUYmMJM+tJ9c6OrIgbpjba3KV/cG46VikgfRlO66Z0naavKtauv3E2yY7K4mFT++t/C4QsIXuS39eHsmlfoO1czPde33mtXlyM0zc2bBLvWNy2HnIun1R/DlhYAZ9AZ355jw9S5Lgv9cTrEod9Jh37uEKfc1mnPB6t9njcbr5Rhql8rV/IfW2+8K4LfadeAviYKWXLQ25Ck69huOO6q92P22uIT/91K7r0e7t3K93nwe6nQe9DDjdlKqOwY14vDjou2+lQ07Cubc3tYTCy/7wr7Lt+g6xg69Jyuxe6w/XROZ0vs8idEu7cUYy1Dc5mGG4/xtVyFqhw7Nsv06itP1hTQHHmoGBihngTkGpOBU8ku0De7jMbwRcp5kCxJ3P5VXFxkrjXW7iKUPi0y942Kp4T+zHg71jnwyFjpYFO70zt48aVKwoh/VVcfzq55hd5zNdN7feu7dmXyN+fZ38z3tKl8o9WXaV1XLphnT1T/6N6c12aPc7FyjrfxZ5X11J60WtWpL4bptaD3gc2x9cW399go6VvXUeJ0iEO/kw79XIPeuh9xW6Y9zof+chps9/l42Zhsja5upLbjKZeffzNpY/FQMv67tfsO7Ty2++7HLHXEJ/pIAzu+vZdb3KDnrYSyrWT3InX914s0th3HzT7HRa6jPlLfvuo/twfFxPb7Lrfv8k06j6E9z+m22B2yn87sTIld1sRNw15TH49deUaLB3ny9biO6wMj5KMztrK4kJ3DpZSzxTR9HabXOHuaUzwRS4f2Ty+k7Sds0fxjnzdkpRvHtKlKW5OOPVg2xcRX1fX7dF3zjs3u2iWZzZKypphmnwNjmdZ1KTuGZ768Tc/506L/XDTP8Rberql0svEULsfV5kO9dbKJYTo4weamfGNdv/E5qoHxrbBZ11HidIBDv5MO/VyTvrofc1st+s8Hi3KW7bPPa21jy+oJX0V+/m2kmcV3V5R+OQ/+Du28H7NhE5+bK41Gt7rPmx6WWgl1jzJtcb2YPmnj7frep/cXpfkZq+NClvVp3Vd7nNsHx+SL2fecbo1dPtvcRy376ROcJ7HLT0KbGx8z+296jW+zTBfr8uya2QXmwAhmM8GS9Ol9/tT5xL8tlpWjtZ2zdTlNJy63remdPIV6fn3Vh/E0p0j61rsLTaEvLk2yduO79t1JRzv9PdEU86J1/T5d17wK22Oy6/pmfe2qa3wqae1ZP8dLhWYzFhu29c4e0Oz1xHZ6p/Slft+6S2xjmPXhcVd5P5SWG5+jsIxv17FRsFxXH9s47evQ76RDP3eIU27L+nzYx577vOVNr/XbNUma/tLKDbX8XY/RTtZE0ebmrPfY7rgf69UXn1hpY4Gx8reD4fOr1umrqd09gDGYW4XF9WL6VP3ur+TXex0XffUxmPvK6tweGJO96nPA8k26jqFDz2kzdsco54mdJ7FrCGgwb3n6GS41Lh6/BprPGjrn9i2TvR2pNdHJ7VGeNHlYalYbGCFvj250Ng3mSouzO2HSH5PctVsP5g1PaloutP3ScoTLcofUWOtJ/oTBvpwmq3KfXHYxXy7rN89Z0rdcGheadGZDXNJ6t45eNLrSTWk0y+Kvbfk2B+9LfE1dzX665pmajsnyuZrpur7tce0yDWpWHIYKK/0X9tFU7/q5GMxn8ve6WVP29HjPZNAqhrHWP5cK3ZX+nOOpi218u46NYhnLdfWxitMhDv1OOvRzhzjltuzOh73su89HCz14kv9Y2l681s9lKHf1y+JapuJmvzKImSF/6PVgcw5ZHNvt92M9euOTPlTKjW7v5YZLLf1d36ruppTHuF7scVz01sdk7Curc3toTJrq0/B9V9h3+Qadx9Ch57R5nDeVs2U/fZLzJHaa6ikbcad4Ba1NfaQspa8/o+vHbLn0i7528Nos02mP8kx/ZU9d6gMjjBZvxYg6RRIw22oVJZWnKOmPSe4ShsfrSJH5KCe/0Gbrsh6YKitHtFIpIRnr+X7XAdW2nCarcp9B8bq/dvOc9cFT8xPBelwcOY/XilpHR0vbyVdfsR8w2tGAfdllN4xvdgEujt+GIX1xPF3NfrrmNagfk9VzVeq7vu1x7TL72G1Xig5+A+1p03re9KvXu3wupn09Zr7lNsp97Ga+vE33dazOIoZ5h/k/FuUxleM+XiqsPCwyb55ylnXvPDaKhezW1csiTgc6/DvpsM8dYq9t7bnPu8+HQ+y/z6dPRtPBtLNW56BzpnwQs8fanXd6To/TL6rsh7TL8cm+H8vfqzbHdsf9WLee+GTN9IoHRNl3eKXf9Pi6cTRPaeD1osT+uOipT4PqvrI4t4fGpLE+Dd93JfsuX9NzDO11TpeYx3m9nG376XM4SZIk5sT393f9+PHDnHxywTw9uLqGaLdZ5rhKbZG/yE7DaaRD7d7U+tS1Tcf3ZF7/uvZ/17xDnP/6hkvBsYHLkd43Pd+3J4rxeqLx872it4Ui62Ob+zE04/qYen9/P9cbuwtm1RYZ34fxWznZ0Lb1t4X4N2S/T9fYPKlrHgDgqLgfA3qR2PUIfi8P+q2U4QLNy80XGv9ogndM6et11xjGdqbtKvrnnwL9u9IfRm1+6tw1DwBwTJ93PwZcji/VFBMAPhvXPwAAcGloigkAAAAA34Cz3W5rb+wAAAAAAJeDppgAUML1bxjiNwzxG4b4DUP8hiF+wxC/YWiKCQAAAADfAIkdAAAAAFw4EjsAAAAAuHAkdgAAAABw4UjsAAAAAODC/TOJXTB35EzWis0ZGCDWenKuuGbbmgdS2/6M15o4jhwnn1cvn/k58/82gvmuHKdRL/clqMbSYn8BAADgaP6ZxA6XbqSrG3NaWaz1z6VCb6MkSZS8LTQyF8EZ9e0vAAAAHBOJ3VcRzOU4E60v6pXGSIs3I4k6Uz3G164xJdJHKLnX49K0hvJdhE8s94n2X31/AQAA4JhI7HC5bq7On/jgcOwvAACAkzlrYhfMs/5P+Z/RTymYO5qsY8XrSWm5ucpL2SyT97Wa9Lx26CpPOs9Yb1NfoXK/ruyvWq1qX6NceT3B3JEz8yWFWo7TdfSVvSrbhlGOvPx5n7CivmYfswExqP27oR4267FVfSOXCeZynJl8SeFyXInfIduwVTkGm7bRe2y075tquQPNa/vWeKu2x7bayt22/yqfL2/D3ECDxv0FAACAoztbYhfMHT1eR2n/pyRREq3k+rPazWe4HGv88ZAtF2nl+poZN802y/TpK8/010qufL2Uyxev9ehL3kPWRC6YyxkvdbPJ1pEkSjae/Nl+idn0Kf2c5GoVpet5W9i+24i1noy1vMn6liWJNp4kedokT5rmi/kzzVTtf9YbgztPMmOgQC++5N7f1t6+tNWjN5YNSUlTAjN92sVltHhT8pTVbvqkJNnIk+Su0vrYx+9A/qx0DG7khUv9LO/zfY6Nhn1TNdVTvo58/7r3us0X3HNbbeVu23/pJrqPlSat+wsAAABHd7bErnyTJ0ka3erelfxq1iC5K0XFDeBIiwdPCp/1Wr4/7VtmtNBbz819b3nM/0uKX58VytPdVGlC9ehL3kaV+9XpkzaeFC5/195QnUbat8xLCyUVCdlWfyv39J42xo11bwymv7RypW15RcGLfHl66IhtjbleM5bZ/iqShsrfm/bZ1Nl4m1KiMtWdJ4XPr7sRIfc6Nur7plUw18x3tfqTJ4B7bquz3O16jxUAAAB8qrMldvXmgmMtQ3OZhn4442u5CvURlabZLNOrrzwj3aZ3rtmNcazX51Dy7rK3YPWEKtecWJ3KWNfGDXbw4ku60VU5SEW5y+xiUL7xD178lnV16Yvld7PnsWEdh0DzmS95D6Vkd89tHazvWAEAAMBnOlNilzUX1EpR8SYm0urTBsqzK89o8SBPvh7XsRS/Ks1Fshvo+K+21cUNRmJ1av6suOme+UYzzEaWMbi9l1u8DU2bYTYlEX26Y2nXFPNinOjYCOYz+ebbvRNtq8ruWAEAAMDnOU9il9/I533Tumz/VpuFRR8K5aoyBoPNMl2sy7Nrqha8Pit0V/qV31OPrnSj5qZowYsvuddKi3Pi3/OKX/Uc7vpEpX99Sd0eMRjd6t4N9fwap80wyzHYS1csL7ApZhfrY2MPeZ/EjbFvT7Etk+2xAgAAgE9znsSu4eYzmLc05QqXGhcjMjQ1PbNYpm9UzD3KM73zpHCp2TI0BgyZ6tfKlcwBJIK50uLsboLH167kPxZvnoK5o5lf+ky60AHNSfO67EYxLP76BpOxjkHahzF8ftX6xW8cNKWiox7tsfxu7I8NO7sfX693xTvytpr2n/WxAgAAgM9ynsROUz1lo+gVzQW1yUZvNHgbRdeP2XIz+ZWBUvZYptMe5ckGEJFc3RfDEKZGi7di9MEioZpttYqSyg34aPFHK3eXfD1eR4rMdmyjhR48FevqGm2wKu1j55VHREwirbTUuDO52ycGd/LCpZZ+PQY1XfXoiOV3Y3tsWMnemJWb2zqlBxdH3Vbj/tvjWAEAAMCncJIkScyJ7+/v+vHjhzn55IJ5esPYNSy6zTLHVepf1DgU/eeK1xONlze1PnVt0z/X144loE+8/n0XxG8Y4jcM8RuG+A1D/IYhfsO8v7+f643dBbuI/kX135r7vfyCo05eRCwBAACAy0Ni1yP4vSz9dt05BZqXmt01/80VLd4UrdxqMzxnpu0qOuNbTTufF0sbdvG2biELAAAAnNGXaooJAJ+N698wxG8Y4jcM8RuG+A1D/IYhfsPQFBMAAAAAvgFnu93W3tgBAAAAAC4HTTGBb4bzdxjiB1wuzt9hiN8wxG8Y4jcMTTEBAAAA4BsgsQMAAACAC0diBwAAAAAXjsQOAAAAAC4ciR0A7CmYO3Ima8XmjJ55AAAAp/LPJHbcbJ1brPXEkTMPpIPiP/TzwKkEevEl72GhkTmrcx4AAMDp/DOJHc5tpKsbc1pVvJ7IcZzdX5bEpfo/D3yGeP0oX57upuac7nmAre5rIwAAzUjsvopgLseZaP1NX0mNr93K/+P1ROOltIoSJUmiJNnI82etNzDm54HPEev1OZS8O9Vzt655gJ19r40AAORI7HA+N1dZ87RAv5eh3NUfLYr2alP9WrmS/6LW25fi88AniV+V5m4NqVvXPMDKgddGAADOndgF81LTkobmJcHc0WQdG81Q5pUvM5tlFK81cdLlunSVJ51nrLepr1e2rfJ6qtWq9hXLldcTzB05M19SqOU4XUdf2cuCebr+oj57lC+No1HPpreH2Xr2fWjsXo/NSVL8V1tJN1fVNG10dSPJ10tpG42fBz5J/Pqs0F3pV0Pu1jWvzGxml57rgebGeVr8lc7nrmtWPr/9+mi3jb5rRrqI0VSwsp2dvvI2LmNx/TO3v08MbeqXX1NLE2rXxFq5zZUcYo9rIwAANUmD7XZrThps4ylxV9FuQrRKXCnxNtVlJCUqJkbJylUid5Xkn7RZJl93eXsbr76ezvKY/2+atvESmctk03brzspXWahenvRzblIukq16TIoZ/eUz65THxnWr8dl4ieQlm9Jn1PhnUYe2ujaUBfs7xfn7L2mP3ybxjOuK3bydaOUax36UrFzjXIhWidtwfvResxqvBQ3Xx6R9G1bXjLwexjrNa5p1eSvrScvbFcchMbSt38ZriGHpQzZ1OwjXxsHaz1/YIH7DEL9hiN8w2+02Odsbu+lTordd2xJpdKt7V/LNR5DuStFT/sh7pMWDJ4XPei0/wO1bZrTQW2Jsz9BbHvP/+RP5YmCEWOtHX/I2KooiSdMnbTwpXP6uPb0+LU+bSkEsy1erZ6y/W08PDzcKn193bwpe/F3foSy+af8P8++t1IQI+EaCF/lydX/bcIB3zSukffCqzexGWrzZnTO916xc3/WxleU1o0upuXR/edMRRN372z2aWA+J4YH1C35rGbpalV7F9tcNAIDzO1tiVzRJLJqujLUMzWUa+lGNr+Uq1EdUmmazTK++8ox0m35TZ1/25sAIkT5a+tNM7zxJW/3tvZE6otqADbbly+q5/ZsmcfGrnnWt8fROXvihNKTZEO4N6wL+FUGahagpd+uaV8j64JnN7Oz1XbMyB18fba8ZmXCpcakp4sxveLjUWd6xrl1VHiD1GhTDPevnz9Jyz6RN7YFVX90MwbzabLOh2SoAAEOdKbGLtZ6MtdRKUfFmJ9Lq0wY6tCvPaPEgT74e13F9YISsL0S7Gx1073Ese5RvdHsvN3uiH78+S/e3Gmmsazfr0xG8VIdwb+ijsvuzGNmz7UYz+lAoV3Srw9fT9ft0XfOOxe6aNcge1wwpezNYelu/8XzNioTFprwjLd4SbW7KCWJPgjTEvvXzNmm5N9Kscl2zqZth+mS0bHhqHjmVayMAYIDzJHZ5UmRz45O/Oco1faHZLNPFujxT3XnpE+XAHBhhdKUbNTe9SZ/eXystzif9Hpt1+fJmRKGeX2NFH2H2NDx9k+e/BIr/bqtvBIc2xczKtjVeacZ/t/WbK+AL6Pp9uq55FS3HvRXra9aA6+M+14wGlbdetuWN13r0JXcV2SVIQ2J4aP2mv7RyQy1/Z5+zrdshWurHtREAYMXseJecpPNiOrCA2fncHPCjPs3mc/Vl+gdPqX+mvt5iRjEwiNmhP+3E39wRv1qcamf/YlsNA76Ym7dR7ei/Y1u+pBgMwU3cfICUfFnXSzy3vvxQaQxKgwQ07DMc5vjn77+lHr/64Bl28+rMa4H9wB9216z6tPrnkqRtG/bXjNbBU4rrR3279bI1Dexy2sFTbOtnXlPTz+1Tt8NxbRymfv5iH8RvGOI3DPEbZrvdJmdK7HZfTnmSJG9T+/LM/59/+daSH8tlmr4Iq4mdXXmyBdObj4abhCTZ3RTs/pqWy9eR/rmrqOPGKP2rFaNDc7kzVuUrxaNSpuwGppzsHVG5vnlcMNxJzt9/SC1+XQ9duua1qFy7mo77lqTE5ppldX1MOraR2F0zzDo0bqevvI0jQPYndknD9mvLD6yfGdfad0pf3Qbi2ni42vmLvRC/YYjfMMRvmO12mzhJkiTmW7z393f9+PHDnHxywdzRTBsllQ74VTbLHFepP8XbCZreAEf2Wefvd2HGL15PNF7eaNPQL6pr3mc4//UR+FrM8xf7IX7DEL9hiN8w7+/vZ+pjd8lO2Z8CwBcX6PcylLv61ZC4dc0DAAA4LxK7HsHvZem3684p0Lw24qT5x5DZwGlN9dT6m5hd8wAAAM7rSyV206ektwmRzTLHNH3qGJr6pNKbxvqok+W/zygXgK/q3NdHAADwdXypPnYAhuP8Pdx/+9//3ZyEA/3Xf/ynOQk4Oa5/wxC/YYjfMMRvmPf3dznb7baW2AHAv+h//N//ZU7Cgf7f//w/5iQAAHBCvLEDvhnO38Plb+x423Q4YjgM5+8wxG8Y4jcM8RuG+A3DqJgAAAAA8A2Q2AEAAADAhSOxAwAAAIALR2IHAAAAABeOxA6wEMwdOZO1YnMGAAAA8AV8u8TutDfgsdYT2/XXlw3mjpx5YCxX1vKZ4v/1+aeTbSsr735x3aec9WX747RveTSwPoFefMl7WGhkzgIAAAC+gG+X2OFYRrq6MaddssPrE68f5cvT3dScAwAAAHwN50vsgrkcZ6K13SuSL2qkxVui5M3mzc0+y+b6PtMw/0xxHV+75qQODeVstc+yx2Nfn1ivz6Hk3Ym8DgAAAF/V+RI7XL6bq7MmXydnU5/4VWlel6V18VoTx1FPS1EAAADgrM6S2AVzR87MlxRqOXbkOI4m5VdM2c2yU/prvHG2Xa7M+Exl+WxeXpZg7shx5jJXWe6PVeub1bH+2rK7GaU6VLfX+plMrSwNcbWphy33emxOslp/bVtHjlOjyvLN62yqT5f49Vmhu9Kv/HXdaKG3JNL1Y70eAAAAwGc5S2I3fUqUbDxJrlZRoiRJ9LbI3pUEcznjpW426fQkSZf1Z0byZ7tcRaD5eCmtouwzka4f2xOE6Z0nyddLZYF04Az3/rbh7c5+65ck+TM5L3fF8ivX16whAbHRFtfpr5Vcsx7xWo/5ACANCfLub9esc/q020+jxZuSpzS7+YpxitcTOTNpkx8bSaSVlhqXPtNWn3aBfi/DhjplzUeTjTTbJdQAAADAZzlLYtcu1vrRl7yNKvfY0ydtPClc/s5u/m2X6zPS4u1p11dqtNBbOcmc/tLKlbZ/ywnli3x5esiX6WSsv4m7UlRUYqTFgyeFz3o9Zl4wutW9K/mlzCt+fVaYDwCS1btIkCt/b+qt6peLU5qAeZvyOvs+YyF4kS9X97dtdZrqKUkTvJvlmDd4AAAA+DSfnNhF+ij3XypJ3wptleYOtsuZpvq1chUux5YDjIx0e+8qfH7dDb3/4ncMnLHv+hv6dY2v5SrUR1SeOFRaD/kvRWJ83AFAvlic4r/aSvKzt2fF38w3l9xLkL6CVGtel8u2DwAAAHyWz03sem+Ib3Q12mO5BqPFm5Ik0cbL+6F1NwEc3d7LLd7yZL9f1pBQ5vZd/7mMFg/y5OtxHbcOAFJvhlltitnlK8bJKzfT3ecNZCOb364LNHecShPh3tadAAAAwAl8bmI3utKNqk0Gc+nbkmuN91muw/QpURI19D0zjW5174Z6fo3TpnjlgTM6WK9/+7faTyz6UChXe47pYWGqO08Kn18VNA4AYiZAeyZCXylO2fFRaRo6UPdv12U/dp526iOhAwAAwKc7X2LX2JQubaInf1btmxTMNau8LbFdzhDM5ZQ/YCYHxqiYqbRvVvj8qvWL3zBwRknf+puES42LzwSapxWwS6aaNMY1Nb3zpHCpWeMAIEN9pTjlTT1/Vt82BvPGkTH7dTRdjdeaOGN9PJDQAQAA4Os4X2I3WujB2/WDyu/ZR4u3YnTLXd+orVZR9abZdrmK6ZM2mlX6XHkbizdS0zt54VJLv2vgjMPW764iRdeP2Wdm8iuDhBygJa6SikFO1DkAyABfKE6jxZuilYqffXAcR87jtaJDfvjcbLpalr3t7CgKAAAAcHZOkiSJOfH9/V0/fvwwJ+PixFpPxlpqdViC84+K1xONlzfaJD0jd35RnL+H+2//+79Lkv7rP/7TnAVLxHAYzt9hiN8wxG8Y4jcM8Rvm/f39jG/scH75m6e2pqpokP123erXRSZ1AAAA+DeR2H1jwe/l7rfrYCn9bbritw0B7OW//uM/eVsHAMAnILH7xqZPiZILbU4I4LL8t//932t/AADgfEjsAAAAAODCOdvttjZ4CgD8i/7H//1f5iRY+K//+M/GN3T/73/+H3MSAAA4EUbFPAHiNwzxG4b4Ha4pOUG/tsSOvnb74/wdhvgNQ/yGIX7DEL9h3t/fSexOgfgNQ/yGIX7DEL/DkNgdB8ffMMRvGOI3DPEbhvgN887PHQAAjiEfDfP//c//w8iYAAB8AhI7AAAAALhwJHYAAAAAcOFI7AAAAADgwpHYAQAAAMCFI7EDAAAAgAtHYgcAAAAAF47EDgAAAAAuHIkdAAAAAFw4EjsAAAAAuHAkdgAAAABw4UjsAAAAAODCkdgBAAAAwIUjsQMAAACAC0diBwAAAAAXjsQOAAAAAC4ciR0AAAAAXDgSOwAAAAC4cCR2AAAAAHDhSOwAAAAA4MKR2AEAAADAhXO2221iTgQAAAAAXI7/H9q7Oq6QHdl1AAAAAElFTkSuQmCC;strokeColor=#333300;" vertex="1" parent="1">
+          <mxGeometry x="660" y="257" width="886" height="336" as="geometry" />
+        </mxCell>
+        <mxCell id="yazXYfOuGn8JnM8yWQrG-90" value="" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;entryX=1;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" target="yazXYfOuGn8JnM8yWQrG-84">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="610" as="sourcePoint" />
+            <mxPoint x="860" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
