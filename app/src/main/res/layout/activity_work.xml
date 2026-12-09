@@ -48,6 +48,8 @@
         android:layout_marginLeft="10dp"
         android:layout_marginTop="5dp"
         android:layout_marginRight="10dp"
+        android:layout_marginBottom="5dp"
+        android:background="#CDDC39"
         android:visibility="visible"
         app:columnCount="4"
         tools:visibility="visible">
@@ -58,10 +60,12 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Добавить"
+            android:textColor="#3A1B1B"
+            android:textSize="16sp"
             android:visibility="visible"
             app:layout_column="0"
             app:layout_columnSpan="2"
-            app:layout_columnWeight="1"
+            app:layout_columnWeight="2"
             app:layout_gravity="fill_horizontal"
             app:layout_row="0"
             tools:visibility="visible" />
@@ -73,7 +77,7 @@
             android:text="Очистить"
             app:layout_column="2"
             app:layout_columnSpan="2"
-            app:layout_columnWeight="1"
+            app:layout_columnWeight="2"
             app:layout_gravity="fill_horizontal"
             app:layout_row="0" />
 
@@ -85,7 +89,7 @@
             android:text="Начало смены"
             app:layout_column="0"
             app:layout_columnSpan="2"
-            app:layout_columnWeight="1"
+            app:layout_columnWeight="2"
             app:layout_gravity="fill_horizontal"
             app:layout_row="1" />
 
@@ -96,7 +100,7 @@
             android:text="Конец смены"
             app:layout_column="2"
             app:layout_columnSpan="2"
-            app:layout_columnWeight="1"
+            app:layout_columnWeight="2"
             app:layout_gravity="fill_horizontal"
             app:layout_row="1" />
 
@@ -108,7 +112,7 @@
             android:text="Пауза"
             app:layout_column="0"
             app:layout_columnSpan="2"
-            app:layout_columnWeight="1"
+            app:layout_columnWeight="2"
             app:layout_gravity="fill_horizontal"
             app:layout_row="2" />
 
@@ -119,6 +123,7 @@
             android:text="Начало"
             app:layout_column="2"
             app:layout_columnSpan="1"
+            app:layout_columnWeight="1"
             app:layout_gravity="fill_horizontal"
             app:layout_row="2" />
 
@@ -129,6 +134,7 @@
             android:text="Конец"
             app:layout_column="3"
             app:layout_columnSpan="1"
+            app:layout_columnWeight="1"
             app:layout_gravity="fill_horizontal"
             app:layout_row="2" />
 
@@ -139,8 +145,8 @@
             android:layout_height="wrap_content"
             android:text="Прибыл"
             app:layout_column="0"
-            app:layout_columnWeight="1"
             app:layout_columnSpan="2"
+            app:layout_columnWeight="2"
             app:layout_gravity="fill_horizontal"
             app:layout_row="3" />
 
@@ -151,7 +157,7 @@
             android:text="Убыл"
             app:layout_column="2"
             app:layout_columnSpan="2"
-            app:layout_columnWeight="1"
+            app:layout_columnWeight="2"
             app:layout_gravity="fill_horizontal"
             app:layout_row="3" />
 
