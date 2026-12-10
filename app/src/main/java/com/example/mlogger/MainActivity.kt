@@ -32,6 +32,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         listView = findViewById(id.lvArray)
 
         var array_of_records = ArrayList<RecordString>() // массив RecordString
+        array_of_records = loadFrom(this, "mlogger.txt")
+//        arrPrint(array_of_records)
         //??????? временная процедура заполнения массива
 //        temporaryPlug(array_of_records)
 
@@ -62,9 +64,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 
 
         }
-        array_of_records = loadFrom(this, "mlogger.txt")
-        Log.d("TEST", "Print from MainActivity")
-        arrPrint(array_of_records)
+
+// Сохранение в файл
 //        uploadTo(this, "mlogger.txt", array_of_records)
 
     }
@@ -92,8 +93,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
      * Функция распечатки в Logcat текущего состояния массива array_of_records
      */
     fun arrPrint(arr: ArrayList<RecordString>) {
-        Log.d("TEST", "================== Распечатка =================================")
-        arrPrint(arr)
+        Log.d("TEST", "================== Распечатка из fun arrPrint()  =================================")
         Log.d("TEST", "Size of array_of_records = ${arr.size}")
         for (i in arr.indices) {
             Log.d("TEST", "i = $i --> "
@@ -128,19 +128,6 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 //        var recordsArr = arr
         var strArr = ArrayList<String>()
         var str: String
-        Log.d("TEST", "///////  погнали перобразовывать в строку")
-        Log.d("TEST", "а у нас тут вот столько: " + arr.size)
-//        arrPrint(arr)
-        Log.d("TEST", "Size of array_of_records = ${arr.size}")
-//        for (i in arr.indices) {
-//            Log.d("TEST", "i = $i --> "
-//                    + " ${arr.get(i).id.toString()}, "
-//                    + " ${arr.get(i).dateStr.toString()}, "
-//                    + " ${arr.get(i).timeStr.toString()}, "
-//                    + " ${arr.get(i).eventStr.toString()}, "
-//                    + " ${arr.get(i).descriptionStr.toString()}, "
-//            )}
-//        arrPrint(arr)
         for (i in 0..arr.size-1) {
             str = "id: " + arr.get(i).id.toString()
             str = str + "   " + arr.get(i).timeStr
@@ -149,13 +136,20 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             strArr.add(str)
 
 //            Log.d("TEST", "i ${i}:   ${strArr.get(i)}")
-            Log.d("TEST", str)
+//            Log.d("TEST", str)
         }
-        Log.d("TEST", "///////  закончили перобразовывать в строку")
+//        Log.d("TEST", "///////  закончили перобразовывать в строку")
         return strArr
     }
-
-
 }
 
-
+/**
+ * Функция написания логов в Logcat
+ */
+fun prLog(str: String?) {
+    if (str != "") {
+        Log.d("TEST", "---------------------------/ ${str}")
+    }else {
+        Log.d("TEST", "==================================================================")
+    }
+}
