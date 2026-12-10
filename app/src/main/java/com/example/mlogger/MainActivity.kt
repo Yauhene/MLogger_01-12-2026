@@ -1,5 +1,6 @@
 package com.example.mlogger
 
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.MenuItem
@@ -31,7 +32,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         listView = findViewById(id.lvArray)
 
         var array_of_records = ArrayList<RecordString>() // массив RecordString
-        temporaryPlug(array_of_records) // временная процедура заполнения массива
+        //??????? временная процедура заполнения массива
+//        temporaryPlug(array_of_records)
 
         // объявление переменной - меню nav_view
         var nav_view = findViewById<NavigationView>(R.id.nav_view)
@@ -60,6 +62,10 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 
 
         }
+        array_of_records = loadFrom(this, "mlogger.txt")
+        Log.d("TEST", "Print from MainActivity")
+        arrPrint(array_of_records)
+//        uploadTo(this, "mlogger.txt", array_of_records)
 
     }
 
@@ -148,6 +154,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         Log.d("TEST", "///////  закончили перобразовывать в строку")
         return strArr
     }
+
+
 }
 
 
