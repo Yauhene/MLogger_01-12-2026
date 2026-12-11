@@ -20,6 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.mlogger.ui.theme.MLoggerTheme
 import com.google.android.material.navigation.NavigationView
 import com.example.mlogger.R.id
+import kotlinx.serialization.descriptors.StructureKind
 
 class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelectedListener {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,7 +33,13 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         listView = findViewById(id.lvArray)
 
         var array_of_records = ArrayList<RecordString>() // массив RecordString
+
         array_of_records = loadFrom(this, "mlogger.txt")
+
+//        temporaryPlug(array_of_records)
+//checkConfig()
+        checkConfig(this, "mlogger.cfg", array_of_records)
+
 //        arrPrint(array_of_records)
         //??????? временная процедура заполнения массива
 //        temporaryPlug(array_of_records)
@@ -66,7 +73,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         }
 
 // Сохранение в файл
-//        uploadTo(this, "mlogger.txt", array_of_records)
+        uploadTo(this, "mlogger.txt", array_of_records)
 
     }
 
@@ -77,15 +84,15 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
     fun temporaryPlug(arr: ArrayList<RecordString>) {
         Log.d("TEST", "Start of plug")
         arr.add(RecordString(1, "28-11-2026", "11:03","подъем", "состоялся"))
-        arr.add(RecordString(2, "28-11-2026", "11:04","глаза", "продрал"))
-        arr.add(RecordString(3, "28-11-2026", "11:06","жопу", "почесал"))
+        arr.add(RecordString(2, "28-11-2026", "11:04","П#28112026", "прибыл"))
+        arr.add(RecordString(3, "28-11-2026", "11:06","Р#28112026", "убыл"))
         arr.add(RecordString(374, "28-11-2026", "11:13","зубы", "проигнорил"))
-        arr.add(RecordString(5, "28-11-2026", "12:03","Android Studio", "запустил"))
-        arr.add(RecordString(6, "28-11-2026", "13:08","подъем", "состоялся"))
-        arr.add(RecordString(7, "28-11-2026", "13:24","глаза", "продрал"))
-        arr.add(RecordString(8, "28-11-2026", "14:06","жопу", "почесал"))
-        arr.add(RecordString(9, "28-11-2026", "14:13","зубы", "проигнорил"))
-        arr.add(RecordString(10, "28-11-2026", "16:03","Android Studio", "запустил"))
+        arr.add(RecordString(5, "29-11-2026", "12:03","П#29112026", "прибыл"))
+        arr.add(RecordString(6, "29-11-2026", "13:08","подъем", "состоялся"))
+        arr.add(RecordString(7, "29-11-2026", "13:24","Р#29112026", "убыл"))
+        arr.add(RecordString(8, "29-11-2026", "14:06","жопу", "почесал"))
+        arr.add(RecordString(9, "30-11-2026", "14:13","П#30112026", "прибыл"))
+        arr.add(RecordString(10, "30-11-2026", "16:03","Р#30112026", "убыл"))
 //        arrPrint(arr)
     }
 
@@ -146,10 +153,18 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 /**
  * Функция написания логов в Logcat
  */
-fun prLog(str: String?) {
-    if (str != "") {
-        Log.d("TEST", "---------------------------/ ${str}")
-    }else {
+fun prLog(str:String?,value: Any?) {
+    if (value != null) {
+        Log.d("TEST", "---------------------------/ $str = $value")
+    } else {
+        Log.d("TEST", "==================================================================")
+    }
+}
+
+fun prSep(str:String?) {
+    if (str != null) {
+        Log.d("TEST", "---------------------------/  $str")
+    } else {
         Log.d("TEST", "==================================================================")
     }
 }
