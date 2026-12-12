@@ -3,6 +3,8 @@ package com.example.mlogger
 import android.content.Context
 import android.util.Log
 import androidx.core.R
+import com.google.gson.Gson
+import java.io.File
 
 
 /**
@@ -26,12 +28,16 @@ fun checkConfig(context: Context, fileName: String, arr: ArrayList<RecordString>
         // Файл существует
         //1.1 Действия при наличии файла
         prLog("Файл ${fileName} существует", null)
+        prLog("Path:  ", context.getFileStreamPath(fileName).absolutePath)
 
     } else {
-        prLog("Файл ${fileName} не существует", null)
+//        prLog("Файл ${fileName} не существует", null)
         //1.2. Действия при отсутствии файла
         // собираем информацию для конфигурации
-        collectConfigData(arr)
+        var conf_Data: ConfigStore = collectConfigData(arr)
+
+        // место для toJson()(conf_Data)
+        var strJSON = toJson(context,conf_Data, "mlogger.cfg")
     }
 
 }
@@ -42,15 +48,15 @@ fun checkConfig(context: Context, fileName: String, arr: ArrayList<RecordString>
  * @param maximalId - максимальный id
  * @param loadNumbers - массив незавершенных загрузок
  */
-fun collectConfigData(arr: ArrayList<RecordString>) {
+fun collectConfigData(arr: ArrayList<RecordString>): ConfigStore {
     var maximalId: Int = 0
     var currentId: Int = 0
     var currentEvent: String
-    var loadNumbers = ArrayList<String>() // номер загрузки
+    var loadNumbers = ArrayList<String>() // массив номеров загрузок
     var shortArr: List<String>
+    var conf: ConfigStore?
 
     for (i in 0..arr.size - 1) {
-        prLog("======= i = ", i)
         currentId = arr.get(i).id
         if (currentId > maximalId) {
             maximalId = currentId
@@ -60,37 +66,71 @@ fun collectConfigData(arr: ArrayList<RecordString>) {
         shortArr = currentEvent.split("#")
         // Если это погрузка - добавляем ее в массив загрузок
         if ((shortArr.size == 2) and (shortArr[0].equals("П"))) {
-            prLog("это погрузка: ", shortArr)
-            prSep("добавляем этот номер в массив погрузок")
-            loadNumbers.add(shortArr[1])
-            printLoadNumbers(loadNumbers)
+            // Это загрузка
+            // Проверяем, не упомянута ли она уже в массиве
+            var oops: Boolean = true
+            for (m in loadNumbers.indices) {
+                if (shortArr[1].equals(loadNumbers[m])) {oops = false}
+            }
+            if (oops) {
+                loadNumbers.add(shortArr[1])
+            }
+//            printLoadNumbers(loadNumbers)
         }
         // Если это разгрузка - ищем ее в массиве загрузок и удаляем из массива
+        var deleteIndex: Int = -1
         if ((shortArr.size == 2) and (shortArr[0].equals("Р"))) {
-            prSep("побежали по массиву в поиске погрузок")
             for (n in loadNumbers.indices) {
-                prSep("ищем погрузку с номером, совпадающим с номером разгрузки:")
                 if (loadNumbers[n].equals(shortArr[1]))
                  {
-                    prSep(" Погнали удалять!")
-                    loadNumbers.removeAt(n)
-                }
+                    deleteIndex = n
+                 }
+            }
+            if (deleteIndex >= 0) {
+                loadNumbers.removeAt(deleteIndex)
             }
         }
-        printLoadNumbers(loadNumbers)
-    }
-    //?????????? Тестовая распечатка loadNumbers
-    printLoadNumbers(loadNumbers)
 
+    }
+    conf = ConfigStore(maximalId, loadNumbers)
+    printConfigStore(conf)
+    return conf
 }
 
+/**
+ * Тестовая функция для распечатки содержимого списка
+ * незавершенных загрузок
+ */
 fun printLoadNumbers(arr: ArrayList<String>) {
-    prSep(" ?????????? сейчас loadNumbers содержит количество записей: ${arr.size}")
+    prSep(" <<<<<<<<<<<<<<>>>>>>>>>>>>>> сейчас loadNumbers содержит количество записей: ${arr.size}")
     for (id in arr.indices) {
         prLog("${id}:    ", arr.get(id))
     }
 }
 
+/**
+ * Функция распечатки экземпляра ConfigStore в logcat
+ */
+fun printConfigStore (cStor: ConfigStore) {
+    prLog("cStor.maxId.toString()", cStor.maxId.toString())
+    var list: List<String> = cStor.listFreight
+    for (i in list.indices) {
+prLog("list[i]", list[i])
+    }
+}
+
+fun toJson(context: Context,conf: ConfigStore, fileName: String): File {
+    val gson = Gson()
+    val jsonString = gson.toJson(conf)
+//    prLog("готовая строка JSON jsonString   ", jsonString)
+    val file = File(context.filesDir, fileName)
+    file.writeText(jsonString)
+    if (context.getFileStreamPath(fileName).exists()) {
+        prSep("файл mlogger.cnf существует: ")
+        prLog("PATH = file.absolutePath", file.absolutePath)
+    }
+    return file
+}
 
 //fun loadFrom(context: Context, fileName: String): ArrayList<RecordString> {
 //    context.openFileInput(fileName).bufferedReader().use { reader ->

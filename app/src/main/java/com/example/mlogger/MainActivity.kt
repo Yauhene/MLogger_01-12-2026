@@ -155,7 +155,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
  */
 fun prLog(str:String?,value: Any?) {
     if (value != null) {
-        Log.d("TEST", "---------------------------/ $str = $value")
+        Log.d("TEST", "-----/ $str = $value")
     } else {
         Log.d("TEST", "==================================================================")
     }
@@ -163,7 +163,7 @@ fun prLog(str:String?,value: Any?) {
 
 fun prSep(str:String?) {
     if (str != null) {
-        Log.d("TEST", "---------------------------/  $str")
+        Log.d("TEST", "-----/  $str")
     } else {
         Log.d("TEST", "==================================================================")
     }
