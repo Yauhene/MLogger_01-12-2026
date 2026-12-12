@@ -36,9 +36,11 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 
         array_of_records = loadFrom(this, "mlogger.txt")
 
+
 //        temporaryPlug(array_of_records)
 //checkConfig()
-        checkConfig(this, "mlogger.cfg", array_of_records)
+        var configStore = checkConfig(this, "mlogger.cfg", array_of_records)
+        printConfigStore(configStore)
 
 //        arrPrint(array_of_records)
         //??????? временная процедура заполнения массива

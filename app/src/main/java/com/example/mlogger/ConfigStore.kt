@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.core.R
 import com.google.gson.Gson
 import java.io.File
+import kotlin.jvm.java
 
 
 /**
@@ -22,24 +23,27 @@ class ConfigStore (
  * При наличии файла - чтение данных из него и создание объекта ConfigStore
  * При отсутствии файла - подготовка данных для объекта ConfigStore, создание объекта и запись его в файл
  */
-fun checkConfig(context: Context, fileName: String, arr: ArrayList<RecordString>) {
+fun checkConfig(context: Context, fileName: String, arr: ArrayList<RecordString>): ConfigStore {
+    var conf_Data: ConfigStore?
     //1. Проверка наличия файла mlogger.cnf
-    if (context.getFileStreamPath(fileName).exists()) {
+    if (context.getFileStreamPath(fileName).exists() && (fileName.length > 0)) {
         // Файл существует
         //1.1 Действия при наличии файла
-        prLog("Файл ${fileName} существует", null)
-        prLog("Path:  ", context.getFileStreamPath(fileName).absolutePath)
-
+//        prLog("Файл ${fileName} существует", null)
+//        prLog("Path:  ", context.getFileStreamPath(fileName).absolutePath)
+//        prSep("из fun fun checkConfig()")
+        conf_Data = fromJson(context, "mlogger.cfg")
+//        prSep("из fun fun checkConfig()")
     } else {
 //        prLog("Файл ${fileName} не существует", null)
         //1.2. Действия при отсутствии файла
         // собираем информацию для конфигурации
-        var conf_Data: ConfigStore = collectConfigData(arr)
+        conf_Data = collectConfigData(arr)
 
         // место для toJson()(conf_Data)
         var strJSON = toJson(context,conf_Data, "mlogger.cfg")
     }
-
+    return conf_Data
 }
 
 /**
@@ -119,32 +123,28 @@ prLog("list[i]", list[i])
     }
 }
 
-fun toJson(context: Context,conf: ConfigStore, fileName: String): File {
+/**
+ * Функция записи файла конфигурации
+ * @param conf экземпляр класса конфигурации
+ * @param fileName имя файла для записи
+ */
+fun toJson(context: Context,conf: ConfigStore, fileName: String) {
     val gson = Gson()
     val jsonString = gson.toJson(conf)
 //    prLog("готовая строка JSON jsonString   ", jsonString)
     val file = File(context.filesDir, fileName)
     file.writeText(jsonString)
     if (context.getFileStreamPath(fileName).exists()) {
-        prSep("файл mlogger.cnf существует: ")
-        prLog("PATH = file.absolutePath", file.absolutePath)
+//        prSep("файл mlogger.cnf существует: ")
+//        prLog("PATH = file.absolutePath", file.absolutePath)
     }
-    return file
 }
 
-//fun loadFrom(context: Context, fileName: String): ArrayList<RecordString> {
-//    context.openFileInput(fileName).bufferedReader().use { reader ->
-//        var line: String?
-//        var arrStr: List<String>
-//        var arr = ArrayList<RecordString>()
-//
-//        val file = context.getFileStreamPath(fileName)
-//        while (true) {
-//            line = reader.readLine()
-//            if (line == null) break
-//// вызов функции парсинга и создания объекта RecordString, добавление его в arr
-//            arr.add(parsAndPut(line))
-//        }
-//        return arr
-//    }
-//}
+fun fromJson(context: Context, fileName: String): ConfigStore {
+    val file = File(context.filesDir, fileName)
+    val jsonString = file.readText()
+    val gson = Gson()
+    val conf = gson.fromJson(jsonString, ConfigStore::class.java)
+    return conf
+}
+
