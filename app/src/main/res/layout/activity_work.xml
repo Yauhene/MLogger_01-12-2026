@@ -5,37 +5,38 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_columnSpan="1"
+    android:background="#8A8FAD"
     android:orientation="vertical">
-
 
 
     <LinearLayout
         android:id="@+id/llay_enter_and_save"
         android:layout_width="match_parent"
         android:layout_height="66dp"
-        android:layout_marginTop="60dp"
+        android:layout_marginTop="0dp"
         android:orientation="horizontal">
 
         <EditText
             android:id="@+id/etMultiLine"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="7"
-            android:background="@color/material_dynamic_neutral60"
+            android:layout_weight="10"
+            android:background="@color/material_dynamic_neutral80"
             android:ems="10"
             android:gravity="start|top"
-            android:inputType="textMultiLine"
+            android:hint="Введите описание события..."
+            android:inputType="textCapSentences"
             android:visibility="visible"
             tools:visibility="visible"
-            android:hint="Введите описание события..."/>
+            android:imeOptions="actionDone"/>
 
         <ImageButton
-            android:id="@+id/imBut_Save"
+            android:id="@+id/imBut_Plus"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="3"
-            android:background="@android:color/darker_gray"
-            android:src="@android:drawable/ic_menu_share"
+            android:layout_weight="2"
+            android:background="@color/material_dynamic_secondary90"
+            android:src="@android:drawable/ic_input_add"
             android:visibility="visible"
             app:tint="@android:color/white"
             tools:visibility="visible" />
@@ -45,11 +46,11 @@
         android:id="@+id/gridlButtons"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="10dp"
+        android:layout_marginLeft="5dp"
         android:layout_marginTop="5dp"
-        android:layout_marginRight="10dp"
+        android:layout_marginRight="5dp"
         android:layout_marginBottom="5dp"
-        android:background="#CDDC39"
+        android:background="#8A8FAD"
         android:visibility="visible"
         app:columnCount="4"
         tools:visibility="visible">
@@ -61,7 +62,7 @@
             android:layout_height="wrap_content"
             android:text="Добавить"
             android:textColor="#3A1B1B"
-            android:textSize="16sp"
+            android:textSize="20sp"
             android:visibility="visible"
             app:layout_column="0"
             app:layout_columnSpan="2"
@@ -71,13 +72,26 @@
             tools:visibility="visible" />
 
         <Button
-            android:id="@+id/butClear"
+            android:id="@+id/butLoad"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Очистить"
+            android:text="Погр #"
+            android:textSize="20sp"
             app:layout_column="2"
-            app:layout_columnSpan="2"
-            app:layout_columnWeight="2"
+            app:layout_columnSpan="1"
+            app:layout_columnWeight="1"
+            app:layout_gravity="fill_horizontal"
+            app:layout_row="0" />
+
+        <Button
+            android:id="@+id/butUnload"
+            android:layout_width="0dp"
+            android:textSize="20sp"
+            android:layout_height="wrap_content"
+            android:text="Разгр #"
+            app:layout_column="3"
+            app:layout_columnSpan="1"
+            app:layout_columnWeight="1"
             app:layout_gravity="fill_horizontal"
             app:layout_row="0" />
 
@@ -85,6 +99,7 @@
         <Button
             android:id="@+id/butDayOn"
             android:layout_width="0dp"
+            android:textSize="20sp"
             android:layout_height="wrap_content"
             android:text="Начало смены"
             app:layout_column="0"
@@ -96,6 +111,7 @@
         <Button
             android:id="@+id/butDayOff"
             android:layout_width="0dp"
+            android:textSize="20sp"
             android:layout_height="wrap_content"
             android:text="Конец смены"
             app:layout_column="2"
@@ -108,6 +124,7 @@
         <Button
             android:id="@+id/butPause"
             android:layout_width="0dp"
+            android:textSize="20sp"
             android:layout_height="wrap_content"
             android:text="Пауза"
             app:layout_column="0"
@@ -119,6 +136,7 @@
         <Button
             android:id="@+id/butBegin"
             android:layout_width="0dp"
+            android:textSize="19sp"
             android:layout_height="wrap_content"
             android:text="Начало"
             app:layout_column="2"
@@ -130,6 +148,7 @@
         <Button
             android:id="@+id/butEnd"
             android:layout_width="0dp"
+            android:textSize="19sp"
             android:layout_height="wrap_content"
             android:text="Конец"
             app:layout_column="3"
@@ -142,6 +161,7 @@
         <Button
             android:id="@+id/butArrived"
             android:layout_width="0dp"
+            android:textSize="20sp"
             android:layout_height="wrap_content"
             android:text="Прибыл"
             app:layout_column="0"
@@ -153,6 +173,7 @@
         <Button
             android:id="@+id/butGone"
             android:layout_width="0dp"
+            android:textSize="20sp"
             android:layout_height="wrap_content"
             android:text="Убыл"
             app:layout_column="2"
@@ -168,5 +189,6 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="2"
-        android:background="@color/material_dynamic_neutral70" />
+        android:background="@color/material_dynamic_neutral70"
+        android:textFilterEnabled="false" />
 </LinearLayout>

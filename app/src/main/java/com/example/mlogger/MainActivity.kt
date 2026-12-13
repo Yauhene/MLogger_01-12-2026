@@ -5,28 +5,36 @@ import android.os.Bundle
 import android.util.Log
 import android.view.MenuItem
 import android.widget.ArrayAdapter
+import android.view.KeyEvent
 import android.widget.ListView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.mlogger.ui.theme.MLoggerTheme
 import com.google.android.material.navigation.NavigationView
 import com.example.mlogger.R.id
-import kotlinx.serialization.descriptors.StructureKind
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
 
 class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelectedListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 //        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+
+        val etMultiLine = findViewById<EditText>(R.id.etMultiLine) // переменная поля ввода
+        val butAdd = findViewById<Button>(R.id.butAdd) // переменная кнопки "Добавить"
+        // Обработчик нажатия клавиши Enter в etMultiLine
+        etMultiLine.setOnEditorActionListener { v, actionId, event ->
+            prLog("Хто здеся?!!!")
+            prLog("actionId", actionId)
+            prLog("etMultiLine.text", etMultiLine.text)
+            true
+        }
+        butAdd.setOnClickListener {
+            prLog("Нажата кнопка Добавить")
+            prLog("Текст для обработки", etMultiLine.text)
+        }
+
 
         var listView: ListView? = null
 
@@ -37,10 +45,12 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         array_of_records = loadFrom(this, "mlogger.txt")
 
 
+
+
 //        temporaryPlug(array_of_records)
 //checkConfig()
         var configStore = checkConfig(this, "mlogger.cfg", array_of_records)
-        printConfigStore(configStore)
+//        printConfigStore(configStore)
 
 //        arrPrint(array_of_records)
         //??????? временная процедура заполнения массива
@@ -85,16 +95,16 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
      * Временная процедура, заполнение массива array_of_records из RecordString данными  */
     fun temporaryPlug(arr: ArrayList<RecordString>) {
         Log.d("TEST", "Start of plug")
-        arr.add(RecordString(1, "28-11-2026", "11:03","подъем", "состоялся"))
-        arr.add(RecordString(2, "28-11-2026", "11:04","П#28112026", "прибыл"))
-        arr.add(RecordString(3, "28-11-2026", "11:06","Р#28112026", "убыл"))
-        arr.add(RecordString(374, "28-11-2026", "11:13","зубы", "проигнорил"))
-        arr.add(RecordString(5, "29-11-2026", "12:03","П#29112026", "прибыл"))
-        arr.add(RecordString(6, "29-11-2026", "13:08","подъем", "состоялся"))
-        arr.add(RecordString(7, "29-11-2026", "13:24","Р#29112026", "убыл"))
-        arr.add(RecordString(8, "29-11-2026", "14:06","жопу", "почесал"))
-        arr.add(RecordString(9, "30-11-2026", "14:13","П#30112026", "прибыл"))
-        arr.add(RecordString(10, "30-11-2026", "16:03","Р#30112026", "убыл"))
+        arr.add(RecordString(1, "28-11-2026", "11:03","111111","01:00","подъем", "состоялся"))
+        arr.add(RecordString(2, "28-11-2026", "11:04","111111","01:00","П#28112026", "прибыл"))
+        arr.add(RecordString(3, "28-11-2026", "11:06","111111","01:00","Р#28112026", "убыл"))
+        arr.add(RecordString(374, "28-11-2026", "11:13","111111","01:00","зубы", "проигнорил"))
+        arr.add(RecordString(5, "29-11-2026", "12:03","111111","01:00","П#29112026", "прибыл"))
+        arr.add(RecordString(6, "29-11-2026", "13:08","111111","01:00","подъем", "состоялся"))
+        arr.add(RecordString(7, "29-11-2026", "13:24","111111","01:00","Р#29112026", "убыл"))
+        arr.add(RecordString(8, "29-11-2026", "14:06","111111","01:00","жопу", "почесал"))
+        arr.add(RecordString(9, "30-11-2026", "14:13","111111","01:00","П#30112026", "прибыл"))
+        arr.add(RecordString(10, "30-11-2026", "16:03","111111","01:00","Р#30112026", "убыл"))
 //        arrPrint(arr)
     }
 
@@ -109,6 +119,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                    + "${arr.get(i).id.toString()}, "
                     + "${arr.get(i).dateStr.toString()}, "
                     + "${arr.get(i).timeStr.toString()}, "
+                    + "${arr.get(i).kmStr.toString()}, "
+                    + "${arr.get(i).rrdStr.toString()}, "
                     + "${arr.get(i).eventStr.toString()}, "
                     + "${arr.get(i).descriptionStr.toString()}, "
             )
@@ -140,6 +152,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         for (i in 0..arr.size-1) {
             str = "id: " + arr.get(i).id.toString()
             str = str + "   " + arr.get(i).timeStr
+            str = str + "   " + arr.get(i).kmStr
+            str = str + "   " + arr.get(i).rrdStr
             str = str + "   " + arr.get(i).eventStr
             str = str + "   " + arr.get(i).descriptionStr
             strArr.add(str)
@@ -155,11 +169,20 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 /**
  * Функция написания логов в Logcat
  */
-fun prLog(str:String?,value: Any?) {
-    if (value != null) {
-        Log.d("TEST", "-----/ $str = $value")
-    } else {
+//fun prLog(str:String?,value: Any?) {
+//    if (value != null) {
+//        Log.d("TEST", "-----/ $str = $value")
+//    } else {
+//        Log.d("TEST", "==================================================================")
+//    }
+//}
+fun prLog(str: String? = null, value: Any? = null) {
+    if (str == null && value == null) {
         Log.d("TEST", "==================================================================")
+    } else if (value == null) {
+        Log.d("TEST", "-----/ $str")
+    } else {
+        Log.d("TEST", "-----/ $str = $value")
     }
 }
 

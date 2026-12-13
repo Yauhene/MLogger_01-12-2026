@@ -97,7 +97,7 @@ fun collectConfigData(arr: ArrayList<RecordString>): ConfigStore {
 
     }
     conf = ConfigStore(maximalId, loadNumbers)
-    printConfigStore(conf)
+//    printConfigStore(conf)
     return conf
 }
 
