@@ -23,6 +23,15 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 
         val etMultiLine = findViewById<EditText>(R.id.etMultiLine) // переменная поля ввода
         val butAdd = findViewById<Button>(R.id.butAdd) // переменная кнопки "Добавить"
+
+//        Тест. Проверка функции strParser(str: String?):RecordString
+        var testString = "123456 км; ррд1:37;П#09.10.2026-2"
+        etMultiLine.setText(testString)
+//        var testRecordString = strParser(testString).toString()
+        strParser(testString).toString()
+
+
+
         // Обработчик нажатия клавиши Enter в etMultiLine
         etMultiLine.setOnEditorActionListener { v, actionId, event ->
             prLog("Хто здеся?!!!")
@@ -31,8 +40,9 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             true
         }
         butAdd.setOnClickListener {
-            prLog("Нажата кнопка Добавить")
-            prLog("Текст для обработки", etMultiLine.text)
+//            prLog("Нажата кнопка Добавить")
+//            prLog("Текст для обработки", etMultiLine.text)
+
         }
 
 
@@ -129,6 +139,31 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         Log.d("TEST", "================== Конец распечатки ============================")
     }
 
+    /**
+     * Функция преобразования строки в объект RecordString
+     */
+    fun strParser(str: String) {
+        var rS: RecordString? = null
+        var strArr: List<String> = str.split(";")
+        prLog("str", str)
+//        prLog("str.contains(\"км\")", str.contains("км"))
+//        prLog("str.contains(\"П#\")", str.contains("П#"))
+//        prLog("str.contains(\"54\")", str.contains("54"))
+        rS = RecordString(1, "28-11-2026", "11:03","111111","01:00","подъем", "состоялся")
+        var tId: Int? = null
+        var tDateStr: String? = null
+        var tTimeStr: String? = null
+        var tKmStr: String? = null
+        var tRrdStr: String? = null
+        var tEventStr: String? = null
+        var tDescriptionStr: String? = null
+        var more: Boolean = true
+
+        // Проверка строки на соответствие времени
+
+
+//        return rS
+    }
 
     /**
      * Функция-листенер, возвращающая id выбранной опции меню nav_view
