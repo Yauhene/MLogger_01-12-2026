@@ -1,5 +1,7 @@
 package com.example.mlogger
 
+import android.util.Log
+
 /**
  * Функция парсирования введенной пользователем строки
  * @param readnessTable - таблица найденных данных для
@@ -22,6 +24,9 @@ fun strParser(str: String) {
     var tDescriptionStr: String? = null
     var more: Boolean = true
     var readnessTable = intArrayOf(0,0,0)
+    var s = str
+
+    s = StrPrepar(str)
 
     // ========== Общий цикл, пробежка по элементам strArr ==============================
     prLog()
@@ -64,8 +69,8 @@ PrintReadnessTable(readnessTable)
 fun kmTest(string_in: String): String {
     var foundKmStr = false
     var str = string_in
-    var str1: String = ""
-    var str2: String = ""
+    var str1: String = " "
+    var str2: String = " "
 //    var wow: Boolean = true
         // Проверка на наличие слов-шаблонов "км" и "km" в исходной строке
         if ((str.lowercase().contains("км")) or ((str.lowercase().contains("km")))) {
@@ -121,4 +126,88 @@ fun PrintReadnessTable(matr: IntArray){
     }
             prLog("матрица: ", str)
 
+}
+
+fun StrPrepar(str: String): String {
+    var s = str
+    var ready = false
+    var count: Int = 0
+//    s = "....2026-10-12; 15:12:28; Прибыл; 718992 км; П#08.10.2026-2;."
+    // ***************** Первичная обработка, избавление от ненужных знаков препинания
+    Log.d("TEST", "перед первичной обработкой = ${s}")
+    while (!ready) {
+        if ((s[0].equals(',')) or (s[0].equals('.')) or (s[0].equals(';')) or (s[0].equals(':'))) {
+            s = s.drop(1)
+            count++
+        } else {
+            ready = true
+        }
+    }
+    ready = false
+    var ind = s.length-1
+    while (!ready) {
+        if ((s[ind].equals(',')) or (s[ind].equals('.')) or (s[ind].equals(';')) or (s[ind].equals(':'))) {
+            s = s.dropLast(1)
+            ind = ind-1
+        } else {
+            ready = true
+        }
+    }
+    // ***************** завершение: Первичная обработка, избавление от ненужных знаков препинания
+    // ********** Разбиваем строку на логические группы
+    val StringCollect = listOf(":", ";", ".", ",")
+    // --- бежим по строке
+
+// ---Замена знаков препинания внутри строки пробелами
+    prLog("длина строки: ${s.length}")
+    for (i in 0..s.length-1) {
+        when (s[i]) {
+            '.' -> {
+                // --обработчик точки
+                if (i == s.length-1) {
+                    s = s.dropLast(1)
+                } else {
+                    if ((s[i - 1] !in '0'..'9') && (s[i + 1] !in '0'..'9')) {
+                        s = s.replaceRange(i, i + 1, " ")
+                    }
+                }
+
+
+            }  // --обработчик точки? завершение
+            '!' -> {
+                // обработчик восклицательного знака
+            }
+            ',' -> { // обработчик запятой
+                if (i == s.length-1) {
+                    s = s.dropLast(1)
+                } else {
+                    if ((s[i - 1] !in '0'..'9') && (s[i + 1] !in '0'..'9')) {
+                        s = s.replaceRange(i, i + 1, " ")
+                    }
+                }
+            }  // обработчик запятой, завершение
+            ';' -> {// обработчик точки с запятой
+                if (i == s.length-1) {
+                    s = s.dropLast(1)
+                } else {
+                    if (i == s.length - 1) {
+                        prLog("i = $i , s.length-1 = ${s.length - 1} ")
+                        s = s.dropLast(1)
+                    }
+                    if (s[i + 1] == ' ') {
+                        s = s.replaceRange(i, i + 1, " ")
+                    }
+                }
+
+
+            }// обработчик точки с запятой, завершение
+        }
+    }   // ---Замена знаков препинания внутри строки пробелами, завершение
+
+    // --- бежим по строке, завершение
+
+    // ********** завершение: Разбиваем строку на логические группы
+    prLog(" строка в результате: ", s)
+
+    return s
 }
