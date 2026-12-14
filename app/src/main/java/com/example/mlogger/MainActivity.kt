@@ -25,7 +25,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         val butAdd = findViewById<Button>(R.id.butAdd) // переменная кнопки "Добавить"
 
 //        Тест. Проверка функции strParser(str: String?):RecordString
-        var testString = "123456 км; ррд1:37;П#09.10.2026-2"
+        var testString = "2026-10-12; 15:12:28; Прибыл; 718992 км; П#08.10.2026-2"
         etMultiLine.setText(testString)
 //        var testRecordString = strParser(testString).toString()
         strParser(testString)

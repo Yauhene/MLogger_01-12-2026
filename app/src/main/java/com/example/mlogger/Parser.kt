@@ -11,13 +11,8 @@ package com.example.mlogger
 fun strParser(str: String) {
     var rS: RecordString? = null
     var strArr: List<String> = str.split(";")
-//    prLog("str", str)
-//        prLog("str.contains(\"км\")", str.contains("км"))
-//        prLog("str.contains(\"П#\")", str.contains("П#"))
-//        prLog("str.contains(\"54\")", str.contains("54"))
     rS = RecordString(1, "28-11-2026", "11:03","111111",
         "01:00","подъем", "состоялся")
-    prLog("rS", rS.toString())
     var tId: Int? = null
     var tDateStr: String? = null
     var tTimeStr: String? = null
@@ -27,7 +22,6 @@ fun strParser(str: String) {
     var tDescriptionStr: String? = null
     var more: Boolean = true
     var readnessTable = intArrayOf(0,0,0)
-
 
     // ========== Общий цикл, пробежка по элементам strArr ==============================
     prLog()
@@ -41,26 +35,31 @@ fun strParser(str: String) {
         prLog("readnessTable[0]", readnessTable[0])
         if (readnessTable[0] != 1) {
             tKmStr = kmTest(strArr[i])
+            prLog("tKmStr", tKmStr)
                 if(tKmStr.length > 0) {
-                readnessTable[0] = 1
+                    readnessTable[0] = 1
                 } // конец if(tKmStr) != null)
         } // конец if (readnessTable[0] != 1)
 
         if (tKmStr.length > 0) {
             readnessTable[0] = 1
         }
-        // если пробег
-//        more = rrdTest(strArr[i])
-//        more = eventTest(strArr[i])
-    } // for (i in strArr.indices) ========== Общий цикл, завершение, пробежка по элементам strArr ==================
-    // Проверка строки на соответствие времени
 
+    } // for (i in strArr.indices) ========== Общий цикл, завершение, пробежка по элементам strArr ==================
+
+PrintReadnessTable(readnessTable)
 
 //        return rS
 } // fun strParser
 
 /**
  * функция поиска значения пробега в строке
+ * @param foundKmStr - метка, что поле километража найдено = true
+ * @param str - исходная строка
+ * @param str1 - исходная строка до шаблона "км"
+ * @param str - исходная строка, одометр
+ * @param wow - метка соответствия одометру (только цифры)
+ *
  */
 fun kmTest(string_in: String): String {
     var foundKmStr = false
@@ -68,45 +67,33 @@ fun kmTest(string_in: String): String {
     var str1: String = ""
     var str2: String = ""
     var wow: Boolean = true
-    prLog("========= Вход в foundKmStr")
-    prLog("Входящая строка str", str)
-    prLog("str.lowercase().contains(\"км\") or (str.lowercase().contains(\"km\"))",
-        (str.lowercase().contains("км")) or (str.lowercase().contains("km")))
-
+        // Проверка на наличие слов-шаблонов "км" и "km" в исходной строке
         if ((str.lowercase().contains("км")) or ((str.lowercase().contains("km")))) {
-            str.replace("km", "км")
-            prLog("Входящая строка str после проверки/правки", str)
-            foundKmStr = true
+            // Приведение "км" и "km" к "км"
+            str = str.replace("km", "км")
+            //
+            foundKmStr = true  // установка метки о том, что поле километража потенциально найдено
         }
-    prLog("!!!!!!!!!!!foundKmStr", foundKmStr)
     if (foundKmStr) {
-
+//        foundKmStr = false
         str2 = str.substringAfter("км").trim()
         str1 = str.substringBefore("км").trim()
-        prLog("после trim(), str2", str2)
-        prLog("str", str)
-        prLog("str1", str1)
-        prLog("str2", str2)
-
-        prLog("str2.size", str2?.length.toString())
 
         // проверка на наличие только цифр
         if (str1.length != 0)
             for (n in str1.indices) {
                 if (str1[n] !in '0'..'9') {
                     prLog("****** str1[n ", str1[n])
-                    wow = false
+//                    wow = false
+                    foundKmStr = false
                     break
                 }
             }
         }
-    prLog("wow", wow)
-        if (wow == true) {
+        if (foundKmStr == true) {
             str = str1 + " км"
-
-            prLog("str1", str1)
-            prLog("str2", str2)
-            prLog("str", str)
+        } else {
+            str = ""
         }
     return str
 }
@@ -119,5 +106,19 @@ fun PrintStrArr(list: List<String>) {
     for (i in list.indices) {
         prLog("i $i", list[i])
     }
+
+}
+
+/**
+ * Функция распечатки матрицы парсинга
+ */
+fun PrintReadnessTable(matr: IntArray){
+    var str: String = ""
+    prLog("матрица: ")
+    for (j in matr.indices) {
+        str = str + matr[j] +
+                ", "
+    }
+            prLog("матрица: ", str)
 
 }
