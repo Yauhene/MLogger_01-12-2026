@@ -66,7 +66,7 @@ fun kmTest(string_in: String): String {
     var str = string_in
     var str1: String = ""
     var str2: String = ""
-    var wow: Boolean = true
+//    var wow: Boolean = true
         // Проверка на наличие слов-шаблонов "км" и "km" в исходной строке
         if ((str.lowercase().contains("км")) or ((str.lowercase().contains("km")))) {
             // Приведение "км" и "km" к "км"
