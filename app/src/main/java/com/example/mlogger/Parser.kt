@@ -1,6 +1,11 @@
 package com.example.mlogger
 
 import android.util.Log
+import androidx.lifecycle.viewmodel.CreationExtras
+
+var strArr: List<String>? = null
+var arrToDelete: MutableList<Int> = mutableListOf()
+var readnessTable = intArrayOf(0,0,0,0)
 
 /**
  * Функция парсирования введенной пользователем строки
@@ -8,51 +13,87 @@ import android.util.Log
  * 0 - пробег,
  * 1 - ррд,
  * 2 - событие.
+ * 3 - описание.
  * @param strArr - список из рассплитованной строки
  */
 fun strParser(str: String) {
     var rS: RecordString? = null
-    var strArr: List<String> = str.split(";")
-    rS = RecordString(1, "28-11-2026", "11:03","111111",
-        "01:00","подъем", "состоялся")
+
+//    rS = RecordString(1, "28-11-2026", "11:03","111111",
+//        "01:00","подъем", "состоялся")
     var tId: Int? = null
     var tDateStr: String? = null
     var tTimeStr: String? = null
     var tKmStr: String = ""
     var tRrdStr: String? = null
     var tEventStr: String? = null
-    var tDescriptionStr: String? = null
+    var tDescriptionStr: String? = ""
     var more: Boolean = true
-    var readnessTable = intArrayOf(0,0,0)
-    var s = str
 
-    s = StrPrepar(str)
+    var s = str.trim()
+    var delStr = 0
+    s = StrPrepar(s)
+//    prLog("После первичной обработки строки s:", s.toString())
+    strArr = s.split(" ").filter { it.isNotBlank() }.toMutableList()
+    var indToDelete: Int = -1
 
     // ========== Общий цикл, пробежка по элементам strArr ==============================
     prLog()
     PrintStrArr(strArr)
+//    prLog("Первый символ строки сейчас: '${s[0]}'")
     prLog("Вход в главный цикл")
-    for (i in strArr.indices) {
+//    s= s.trim()
+
+    for (i in strArr?.indices!!) {
         prLog()
         prLog("/---- проход ",i)
         prLog("readnessTable[0] != 1", readnessTable[0] != 1)
-        prLog("strArr[$i]", strArr[i])
+        prLog("strArr[$i]", strArr?.get(i))
         prLog("readnessTable[0]", readnessTable[0])
+        // ------ Проверка на пробег ------------
         if (readnessTable[0] != 1) {
-            tKmStr = kmTest(strArr[i])
-            prLog("tKmStr", tKmStr)
+            kmTest(i).toString().also { tKmStr = it }
                 if(tKmStr.length > 0) {
                     readnessTable[0] = 1
                 } // конец if(tKmStr) != null)
         } // конец if (readnessTable[0] != 1)
-
-        if (tKmStr.length > 0) {
-            readnessTable[0] = 1
+        // ------ Проверка на пробег, завершение ------------
+        // ------ Проверка на работу за рулем ------------
+        if (readnessTable[1] != 1) {
+            tRrdStr = RrdTest(i)
         }
+        // ------ Проверка на работу за рулем, завершение ------------
+        // ------ Проверка на событие
+        if (readnessTable[2] != 1) {
+            tEventStr = EventTest(i)
+//            prLog("tEventStr",tEventStr)
+        } // ------ Проверка на событие, завершение
 
     } // for (i in strArr.indices) ========== Общий цикл, завершение, пробежка по элементам strArr ==================
+    // ------ Удаление распознанного в StrArr ------------
 
-PrintReadnessTable(readnessTable)
+    val arr = ArrayList(strArr!!)
+
+    PrintStrArr(strArr)
+    PrintStrArr(arr)
+    var toDel: Int = -1
+    for (m in arrToDelete.indices) {
+        prLog("=============================")
+        prLog(" Цикл ", m)
+        toDel = arrToDelete[m]
+        arr[toDel] = ""
+    }
+    for (iii in arr.indices){
+        tDescriptionStr = tDescriptionStr + " " + arr[iii]
+    }
+    // ------ Удаление распознанного в StrArr? завершение ------------
+    prLog()
+    prLog("tKmStr ",tKmStr)
+    prLog("tRrdStrr ",tRrdStr)
+    prLog("tEventStr ",tEventStr)
+    prLog("tDescriptionStr", tDescriptionStr)
+
+    prLog()
 
 //        return rS
 } // fun strParser
@@ -66,50 +107,134 @@ PrintReadnessTable(readnessTable)
  * @param wow - метка соответствия одометру (только цифры)
  *
  */
-fun kmTest(string_in: String): String {
+fun kmTest(string_index: Int): String? {
     var foundKmStr = false
-    var str = string_in
+    var index = string_index
     var str1: String = " "
     var str2: String = " "
-//    var wow: Boolean = true
         // Проверка на наличие слов-шаблонов "км" и "km" в исходной строке
-        if ((str.lowercase().contains("км")) or ((str.lowercase().contains("km")))) {
+    var str = strArr?.get(index)
+        if ((str?.lowercase()?.contains("км") == true) or ((str?.lowercase()?.contains("km") == true))) {
             // Приведение "км" и "km" к "км"
-            str = str.replace("km", "км")
+            str = str?.replace("km", "км")
             //
             foundKmStr = true  // установка метки о том, что поле километража потенциально найдено
+
         }
     if (foundKmStr) {
 //        foundKmStr = false
-        str2 = str.substringAfter("км").trim()
-        str1 = str.substringBefore("км").trim()
+//        str2 = str?.substringAfter("км").trim()
+//        str1 = str?.substringBefore("км").trim()
 
         // проверка на наличие только цифр
-        if (str1.length != 0)
-            for (n in str1.indices) {
-                if (str1[n] !in '0'..'9') {
-                    prLog("****** str1[n ", str1[n])
-//                    wow = false
+        if (str?.length != 0)
+            str = strArr?.get(index-1)
+            for (n in str?.indices!!) {
+                if (str[n] !in '0'..'9') {
                     foundKmStr = false
                     break
                 }
             }
+
         }
         if (foundKmStr == true) {
-            str = str1 + " км"
+            str = strArr?.get(index-1)
+            prLog("index to arrToDelete -->", index)
+            arrToDelete?.add(index)
+            arrToDelete?.add(index-1)
+
+            prLog("arrToDelete: ", arrToDelete.toString())
         } else {
             str = ""
         }
+    return str
+}
+/**
+ * Функция определения времени ррд.
+ * При наличии информации об ррд вносит индексы удаляемых позиций в arrToDelete и
+ * маркера о найденном ррд в readnessTable
+ */
+fun RrdTest(string_index: Int) : String {
+    var i = string_index
+    var str = strArr?.get(i).toString().lowercase()
+    var str2: String = ""
+    var single = true
+    // Проверка на наличие символов "ррд"
+    if (str.contains("ррд")) {
+        prLog("нашел 'ррд': ", str )
+        if (str.length > 3) {
+            str2 = str.substringAfter("ррд")
+            str = str.take(3)
+            str = str2
+        } else {
+            single = false
+            str = strArr?.get(i + 1).toString()
+        }
+        prLog("single", single)
+        // Проверка на цифры полученного значения
+        var ok = true
+        var suspect = str.split(":")
+        var timeStr = ""
+        // troubleshooting
+
+        for (n in 0..suspect.size-1) {
+            timeStr = suspect[n]
+            for (j in timeStr.indices) {
+                if (!timeStr[j].isDigit()) {
+                    ok = false
+                    break
+                }
+            }
+        }
+        if (single && ok) {
+            arrToDelete.add(i)
+            readnessTable[1] = 1
+        } else {
+            arrToDelete.add(i)
+            arrToDelete.add(i + 1)
+            readnessTable[1] = 1
+        }
+    }// Проверка на цифры полученного значения, завершение
+
+     // Проверка на наличие символов "ррд, завершение"
+    prLog("В конце RrdTest, str", str)
+    return str
+}
+
+/**
+ * Функция выделения строки события
+ */
+fun EventTest(i: Int) : String {
+    var str = ""
+    var sCopy = strArr?.get((i)).toString()
+    var bingo = false
+    var arr = listOf("П#", "Р#", "заправка", "пауза")
+    prLog("sCopy", sCopy)
+    for (ind in sCopy.indices) {
+        for (n in arr.indices) {
+            if (sCopy.contains(arr[n])) {
+                bingo = true
+                break
+            }
+        }
+    }
+    if (bingo) {
+        arrToDelete.add(i)
+        readnessTable[2] = i
+    }
+    str = sCopy
+
+
     return str
 }
 
 /**
  * Функция распечатки списка фрагментов строки записи
  */
-fun PrintStrArr(list: List<String>) {
+fun PrintStrArr(list: List<String>?) {
     prLog("___________Содержимое strArr:")
-    for (i in list.indices) {
-        prLog("i $i", list[i])
+    for (i in list?.indices!!) {
+        prLog("i = $i, '${list[i]}'")
     }
 
 }
@@ -199,15 +324,26 @@ fun StrPrepar(str: String): String {
                     }
                 }
 
-
             }// обработчик точки с запятой, завершение
         }
     }   // ---Замена знаков препинания внутри строки пробелами, завершение
 
     // --- бежим по строке, завершение
+//    s = s.trim()
 
     // ********** завершение: Разбиваем строку на логические группы
-    prLog(" строка в результате: ", s)
 
     return s
+}
+/**
+ * Функция распечатки значений списка arrToDelete
+ */
+fun PrintArrToDelete(arr: MutableList<Any?>) {
+    prLog("Состояние списка arrToDelete (Размер = ${arrToDelete?.size}):")
+//    prLog("Размер:", arrToDelete?.size)
+    if (arrToDelete.size > 0) {
+        for (n in arrToDelete?.indices!!) {
+            prLog("------------- индекс: $n, значение arrToDelete[$n]", arrToDelete!!?.get(n))
+        }
+    }
 }
