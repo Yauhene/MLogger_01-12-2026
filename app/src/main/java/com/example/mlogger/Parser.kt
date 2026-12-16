@@ -37,7 +37,7 @@ fun strParser(str: String) {
 
     // ВРЕМЕННЫЙ ПЛАГ ДЛЯ ОТЛАДКИ
 //    s = "1, 28-11-2026, 11:03,111111,01:00,подъем, состоялся"
-    s = ", 28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл"
+//    s = ", 28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл"
     s = StrPrepar(s)
     prLog("После первичной обработки строки s:", s.toString())
     strArr = s.split(" ").filter { it.isNotBlank() }.toMutableList()
@@ -51,11 +51,11 @@ fun strParser(str: String) {
 //    s= s.trim()
 
     for (i in strArr?.indices!!) {
-        prLog()
-        prLog("/---- проход ",i)
-        prLog("readnessTable[0] != 1", readnessTable[0] != 1)
-        prLog("strArr[$i]", strArr?.get(i))
-        prLog("readnessTable[0]", readnessTable[0])
+//        prLog()
+//        prLog("/---- проход ",i)
+//        prLog("readnessTable[0] != 1", readnessTable[0] != 1)
+//        prLog("strArr[$i]", strArr?.get(i))
+//        prLog("readnessTable[0]", readnessTable[0])
         // ------ Проверка на пробег ------------
         if (readnessTable[0] != 1) {
             kmTest(i).toString().also { tKmStr = it }
@@ -66,8 +66,8 @@ fun strParser(str: String) {
         // ------ Проверка на пробег, завершение ------------
         // ------ Проверка на работу за рулем ------------
         // Отладка!
-        prLog("readnessTable: ", readnessTable)
-        prLog("readnessTable[1] != 1) ", (readnessTable[1] != 1) )
+//        prLog("readnessTable: ", readnessTable)
+//        prLog("readnessTable[1] != 1) ", (readnessTable[1] != 1) )
         if (readnessTable[1] != 1) {
             tRrdStr = RrdTest(i)
         }
@@ -75,7 +75,7 @@ fun strParser(str: String) {
         // ------ Проверка на событие
         if (readnessTable[2] != 1) {
             tEventStr = EventTest(i)
-            prLog("Сразу после EventTest, tEventStr",tEventStr)
+//            prLog("Сразу после EventTest, tEventStr",tEventStr)
         } // ------ Проверка на событие, завершение
 
     } // for (i in strArr.indices) ========== Общий цикл, завершение, пробежка по элементам strArr ==================
@@ -83,8 +83,8 @@ fun strParser(str: String) {
 
     val arr = ArrayList(strArr!!)
 
-    PrintStrArr(strArr)
-    PrintStrArr(arr)
+//    PrintStrArr(strArr)
+//    PrintStrArr(arr)
     var toDel: Int = -1
     for (m in arrToDelete.indices) {
         prLog("=============================")
@@ -122,8 +122,6 @@ fun kmTest(string_index: Int): String? {
     var str1: String = " "
     var str2: String = " "
     var single = true
-    prLog("---------------------")
-    prLog("Вошли в kmTest")
         // Проверка на наличие слов-шаблонов "км" и "km" в исходной строке
     var str = strArr?.get(index)
         if ((str?.lowercase()?.contains("км") == true) or ((str?.lowercase()?.contains("km") == true))) {
@@ -134,21 +132,15 @@ fun kmTest(string_index: Int): String? {
 
         }
     if (foundKmStr) {
-//        foundKmStr = false
-        str2 = str?.substringAfter("км")!!.trim()
         str1 = str?.substringBefore("км")!!.trim()
-
-        prLog("Проверка на наличие пробела между пробегом и 'км' в исходной строке:")
+        // Проверка на наличие пробела между пробегом и 'км' в исходной строке
         if (str1.length > 0) {
             str = str1
         } else {
             single = false
             str = strArr?.get(index-1)
         }
-
-        prLog("str", str)
-
-        // проверка на наличие только цифр
+// проверка на наличие только цифр
         if (str?.length != 0)
 //            str = strArr?.get(index - 1)
         for (n in str?.indices!!) {
@@ -158,8 +150,6 @@ fun kmTest(string_index: Int): String? {
             }
         }
     }
-
-
         if (foundKmStr == true) {
 //            str = strArr?.get(index-1)
             prLog("index to arrToDelete -->", index)
@@ -171,7 +161,6 @@ fun kmTest(string_index: Int): String? {
         } else {
             str = ""
         }
-    prLog("Значение перед возвратом из функции, str",str)
     return str
 }
 /**
@@ -180,7 +169,6 @@ fun kmTest(string_index: Int): String? {
  * маркера о найденном ррд в readnessTable
  */
 fun RrdTest(string_index: Int) : String {
-    prLog("-------- Вход в RrdTest ---------")
     var i = string_index
     var str = strArr?.get(i).toString().lowercase()
     var str2: String = ""
@@ -188,15 +176,10 @@ fun RrdTest(string_index: Int) : String {
     var bingo = false
     var oki = false
     var s = ""
-    prLog("перед проверкой на 'ррд' строка: ", str)
     // Проверка на наличие символов "ррд"
     if (str.contains("ррд")) {
-        prLog("!!! решили , что 'ррд' есть в строке: ${str}")
-//        prLog("нашел 'ррд': ", str )
         if (str.length > 3) {
-            prLog("Строка длиннее 3 символов, длина строки: ", str.length)
             str2 = str.substringAfter("ррд")
-            prLog("Выделена часть строки начиная с 4-го символа: ", str2)
             str = str.take(3)
             str = str2
         } else {
@@ -204,10 +187,8 @@ fun RrdTest(string_index: Int) : String {
             str = strArr?.get(i + 1).toString()
         }
         oki = true
-        prLog("single", single)
         // Проверка на цифры полученного значения
-
-        var suspect = str.split(":")
+var suspect = str.split(":")
         var timeStr = ""
         // troubleshooting
 
@@ -220,8 +201,6 @@ fun RrdTest(string_index: Int) : String {
                 }
             }
         }
-        prLog("ok", oki)
-
             if (single && oki) {
                 arrToDelete.add(i)
                 readnessTable[1] = 1
@@ -236,13 +215,9 @@ fun RrdTest(string_index: Int) : String {
     }// Проверка на цифры полученного значения, завершение
 
     if (oki) {
-        prLog("Маркер найденного ррд oki:", oki)
-        prLog("Присвоение найденного значения переменной s: ", s)
        s = str
     }
      // Проверка на наличие символов "ррд, завершение"
-    prLog("В конце RrdTest, s:", s)
-    prLog("-------- Выход из RrdTest ---------")
     return s
 }
 
@@ -254,27 +229,18 @@ fun EventTest(i: Int) : String {
     var sCopy = strArr?.get((i)).toString()
     var bingo = false
     var arr = listOf("П#", "Р#", "заправка", "пауза")
-    prLog("Вошли в EventTest")
-    prLog("sCopy", sCopy)
 
     for (n in arr.indices) {
-       prLog("Сверяем sCopy '${sCopy}' c  arr[n] '${arr[n]}'")
         if (sCopy.contains(arr[n])) {
             bingo = true
-            prLog("bingo", bingo)
             break
         }
     }
     if (bingo) {
-        prLog("Завершающие действия")
         arrToDelete.add(i)
         readnessTable[2] = 1
         str = sCopy
-        prLog(" В итоге str: ", str)
     }
-
-
-    prLog(" В итоге перед возвращением значения str: ", str)
     return str
 
 }
@@ -287,7 +253,6 @@ fun PrintStrArr(list: List<String>?) {
     for (i in list?.indices!!) {
         prLog("i = $i, '${list[i]}'")
     }
-
 }
 
 /**
@@ -310,7 +275,7 @@ fun StrPrepar(str: String): String {
     var count: Int = 0
 //    s = "....2026-10-12; 15:12:28; Прибыл; 718992 км; П#08.10.2026-2;."
     // ***************** Первичная обработка, избавление от ненужных знаков препинания
-    Log.d("TEST", "перед первичной обработкой = ${s}")
+//    Log.d("TEST", "перед первичной обработкой = ${s}")
         // Удаляем знаки препинания в начале строки
     while (!ready) {
         if ((s[0].equals(',')) or (s[0].equals('.')) or (s[0].equals(';')) or (s[0].equals(':'))) {
@@ -333,11 +298,6 @@ fun StrPrepar(str: String): String {
         }
     }
     // Убираем символы ',' и ';' во всей строке
-//    for (y in s.indices) {
-//        if (s[y].equals(",") || s[y].equals(";")) {
-//            s[y] = " h"
-//        }
-//    }
     // Убираем символы ',' и ';' во всей строке, завершение
     // ***************** завершение: Первичная обработка, избавление от ненужных знаков препинания
     // ********** Разбиваем строку на логические группы
@@ -345,7 +305,6 @@ fun StrPrepar(str: String): String {
     // --- бежим по строке
 
 // ---Замена знаков препинания внутри строки пробелами
-    prLog("длина строки: ${s.length}")
     for (i in 0..s.length-1) {
         when (s[i]) {
             '.' -> {
@@ -364,13 +323,9 @@ fun StrPrepar(str: String): String {
                 // обработчик восклицательного знака
             }
             ',' -> { // обработчик запятой
-                prLog("Вошли в обработку запятых в строке ${s}")
                 s = s.replaceRange(i, i + 1, " ")
                 if (i == s.length-1) {
-                    prLog("Значение s: ", s)
                     s = s.dropLast(1)
-                    prLog("Удалили последний символ: ${s[i]}")
-                    prLog("После обработки запятых в строке '${s[i]}'")
                 } else {
                     if ((s[i - 1] !in '0'..'9') && (s[i + 1] !in '0'..'9')) {
                         s = s.replaceRange(i, i + 1, " ")
@@ -383,7 +338,6 @@ fun StrPrepar(str: String): String {
                     s = s.dropLast(1)
                 } else {
                     if (i == s.length - 1) {
-                        prLog("i = $i , s.length-1 = ${s.length - 1} ")
                         s = s.dropLast(1)
                     }
                     if (s[i + 1] == ' ') {
