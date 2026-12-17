@@ -14,12 +14,30 @@ import com.example.mlogger.R.id
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelectedListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 //        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+        // Переменные для элементов вывода даты и времени
+        val tvDate = findViewById<TextView>(R.id.tvDate)
+        val tvTime = findViewById<TextView>(R.id.tvTime)
+
+        val now = Date()
+// Создаем форматировщик
+        val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
+        val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
+
+        tvDate.text = dateFormat.format(now)
+        tvTime.text = timeFormat.format(now)
+
+        tvDate.setText(dateFormat.format(now))
+        tvTime.setText(timeFormat.format(now))
 
         val etMultiLine = findViewById<EditText>(R.id.etMultiLine) // переменная поля ввода
         val butAdd = findViewById<Button>(R.id.butAdd) // переменная кнопки "Добавить"

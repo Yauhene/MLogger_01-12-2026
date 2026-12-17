@@ -2,6 +2,7 @@ package com.example.mlogger
 
 import android.util.Log
 import androidx.lifecycle.viewmodel.CreationExtras
+import java.util.Date
 
 var strArr: List<String>? = null
 var arrToDelete: MutableList<Int> = mutableListOf()
@@ -29,6 +30,7 @@ fun strParser(str: String) {
     var tEventStr: String? = null
     var tDescriptionStr: String? = ""
     var more: Boolean = true
+    var dateStr = Date()
 
     var s = str.trim()
     var delStr = 0
@@ -38,6 +40,7 @@ fun strParser(str: String) {
     // ВРЕМЕННЫЙ ПЛАГ ДЛЯ ОТЛАДКИ
 //    s = "1, 28-11-2026, 11:03,111111,01:00,подъем, состоялся"
 //    s = ", 28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл"
+    prLog("Посмотрим, что из этого выйдет: Date()", dateStr)
     s = StrPrepar(s)
     prLog("После первичной обработки строки s:", s.toString())
     strArr = s.split(" ").filter { it.isNotBlank() }.toMutableList()
