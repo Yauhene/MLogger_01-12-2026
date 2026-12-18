@@ -1,5 +1,6 @@
 package com.example.mlogger
 
+import android.graphics.Color
 import android.icu.util.TimeZone
 import android.os.Bundle
 import android.util.Log
@@ -24,8 +25,13 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         super.onCreate(savedInstanceState)
 //        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+        var waitForAdd = false // переменная мгновенный/отложенный ввод данных
+        var pressCount: Int = 0
+        var textField: String = "" // переменная для отложенного ввода строки
+
+
         var array_of_records = ArrayList<RecordString>() // массив RecordString
-// Считывание информацнн из файлов =============================================================================
+// Считывание информации из файлов =============================================================================
         array_of_records = loadFrom(this, "mlogger.txt")
         var configStore = checkConfig(this, "mlogger.cfg", array_of_records)
 
@@ -39,14 +45,13 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 // Создаем форматировщик даты-времени
         val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
         val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
+        var timeStr = timeFormat.format(Date())
+        var dateStr = dateFormat.format(Date())
 
 
         // Проверка от ChatGPT------------------------------
         val now = Date()
         var timeStr1 = timeFormat.format(now)
-        Log.d("TIME", "___Проверка времени и даты 2: Date 2: ${Date()}")
-        Log.d("TIME", "Date: $now")
-        Log.d("TIME", "Zone: ${java.util.TimeZone.getDefault().id}")
         // Проверка от ChatGPT, завершение------------------------------
 
         tvDate.setText(dateFormat.format(now))
@@ -56,12 +61,10 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         val butAdd = findViewById<Button>(R.id.butAdd) // переменная кнопки "Добавить"
 
 //        Тест. Проверка функции strParser(str: String?):RecordString
-        var testString = "28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл"
+//        var testString = "28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл"
 //        etMultiLine.setText(testString)
 //        var testRecordString = strParser(testString).toString()
 //        strParser(testString)
-
-
 
         // Обработчик нажатия клавиши Enter в etMultiLine
 //        etMultiLine.setOnEditorActionListener { v, actionId, event ->
@@ -84,11 +87,44 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 //            true
 //        }
         // Обработчик нажатия клавиши Enter в etMultiLine, завершение
+        // Обработчик нажатия кнопки "Добавить"
         butAdd.setOnClickListener {
-//            prLog("Нажата кнопка Добавить")
-//            prLog("Текст для обработки", etMultiLine.text)
-
+            // Увеличение счетчика нажатий "Добавить"
+            pressCount++
+            // Подготовка данных дата-время
+            timeStr = timeFormat.format(Date())
+            dateStr = dateFormat.format(Date())
+            // Проверка, пустое ли поле ввода
+            var etMultiLineString = etMultiLine.text.toString()
+            if (etMultiLineString.isEmpty()) {
+                etMultiLine.setBackgroundColor(Color.YELLOW)
+                if (pressCount != 1) {
+                    prLog("Добавляем пустую запись")
+                    etMultiLineString = "пустая запись"
+                    val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
+                    array_of_records.add(elRs)
+                    printRecordString(elRs)
+                    etMultiLine.setBackgroundColor(Color.YELLOW)
+                    // Очистка поля
+                    etMultiLine.text?.clear()
+                    pressCount = 0
+                }
+            } else {
+                prLog("Добавляем запись")
+                val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
+                // Очистка поля
+                etMultiLine.text?.clear()
+                etMultiLine.setBackgroundColor(Color.WHITE)
+                array_of_records.add(elRs)
+                printRecordString(elRs)
+                pressCount = 0
+            }
+            arrPrint(array_of_records)
         }
+
+
+        // Обработчик нажатия кнопки "Добавить", завершение
+
 //======= 1 Тестовый обработчик клавиши Enter
 //        etMultiLine.setOnKeyListener { _, keyCode, event ->
 //
@@ -110,8 +146,6 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             val dateStr = dateFormat.format(Date())
 
             val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
-
-
 
 // Добавляем запись в массив записей
             array_of_records.add(elRs)

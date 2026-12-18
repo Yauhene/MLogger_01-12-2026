@@ -26,15 +26,15 @@ layout="@layout/header_work_activity" />
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="10"
-            android:background="@color/material_dynamic_neutral80"
+            android:background="@color/white"
             android:ems="10"
             android:gravity="start|top"
             android:hint="Введите описание события..."
             android:imeOptions="actionDone"
             android:inputType="textMultiLine|textCapSentences"
+            android:scrollHorizontally="false"
             android:visibility="visible"
-            tools:visibility="visible"
-            android:scrollHorizontally="false"/>
+            tools:visibility="visible" />
 
     </LinearLayout>
 
