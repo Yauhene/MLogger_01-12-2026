@@ -52,45 +52,79 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         tvDate.setText(dateFormat.format(now))
         tvTime.setText(timeFormat.format(now))
 
-        val etMultiLine = findViewById<EditText>(R.id.etMultiLine) // переменная поля ввода
+        val etMultiLine = findViewById<MyEditText>(R.id.etMultiLine) // переменная поля ввода
         val butAdd = findViewById<Button>(R.id.butAdd) // переменная кнопки "Добавить"
 
 //        Тест. Проверка функции strParser(str: String?):RecordString
         var testString = "28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл"
-        etMultiLine.setText(testString)
+//        etMultiLine.setText(testString)
 //        var testRecordString = strParser(testString).toString()
 //        strParser(testString)
 
 
 
         // Обработчик нажатия клавиши Enter в etMultiLine
-        etMultiLine.setOnEditorActionListener { v, actionId, event ->
-            prLog()
-            prLog("******* Всем на пол! Работает обработчик 'Enter' ******")
-//            prLog("actionId", actionId)
-//            etMultiLine.setText("\", 28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл\"")
-            prLog("etMultiLine.text", etMultiLine.text)
-            var etMultiLineString: String = etMultiLine.text.toString()
-
-            val timeStr = timeFormat.format(Date())
-            val dateStr = dateFormat.format(Date())
-
-            var elRs: RecordString = pressAdd(timeStr, dateStr, etMultiLineString)
-            array_of_records.add(elRs)
-            printRecordString(elRs)
-            arrPrint(array_of_records)
-            configStore=collectConfigData(array_of_records)
-            printConfigStore(configStore)
-            true
-
-
-        }
+//        etMultiLine.setOnEditorActionListener { v, actionId, event ->
+//            prLog()
+//            prLog("******* Всем на пол! Работает обработчик 'Enter' ******")
+////            prLog("actionId", actionId)
+////            etMultiLine.setText("\", 28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл\"")
+//            prLog("etMultiLine.text", etMultiLine.text)
+//            var etMultiLineString: String = etMultiLine.text.toString()
+//
+//            val timeStr = timeFormat.format(Date())
+//            val dateStr = dateFormat.format(Date())
+//
+//            var elRs: RecordString = pressAdd(timeStr, dateStr, etMultiLineString)
+//            array_of_records.add(elRs)
+//            printRecordString(elRs)
+//            arrPrint(array_of_records)
+//            configStore = collectConfigData(array_of_records)
+//            printConfigStore(configStore)
+//            true
+//        }
+        // Обработчик нажатия клавиши Enter в etMultiLine, завершение
         butAdd.setOnClickListener {
 //            prLog("Нажата кнопка Добавить")
 //            prLog("Текст для обработки", etMultiLine.text)
 
         }
+//======= 1 Тестовый обработчик клавиши Enter
+//        etMultiLine.setOnKeyListener { _, keyCode, event ->
+//
+//            Log.d("!!!!!!   TEST", "KEY: code=$keyCode, action=${event.action}")
+//
+//            false
+//        }
 
+//======= 1 Тестовый обработчик клавиши Enter, завершение
+
+//======= 2 Тестовый обработчик клавиши Enter
+        etMultiLine.onEnterPressed = {
+            prLog()
+            prLog("****** Всем на пол! Работает Enter! ******")
+
+            val etMultiLineString = etMultiLine.text.toString()
+
+            val timeStr = timeFormat.format(Date())
+            val dateStr = dateFormat.format(Date())
+
+            val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
+
+
+
+// Добавляем запись в массив записей
+            array_of_records.add(elRs)
+            // Очистка поля
+            etMultiLine.text?.clear()
+
+            printRecordString(elRs)
+            arrPrint(array_of_records)
+
+            configStore = collectConfigData(array_of_records)
+            printConfigStore(configStore)
+        }
+//======= 2 Тестовый обработчик клавиши Enter, завершение
 
         var listView: ListView? = null
 
