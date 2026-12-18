@@ -116,6 +116,7 @@ fun printLoadNumbers(arr: ArrayList<String>) {
  * Функция распечатки экземпляра ConfigStore в logcat
  */
 fun printConfigStore (cStor: ConfigStore) {
+    prLog("************  fun printConfigStore() ********************")
     prLog("cStor.maxId.toString()", cStor.maxId.toString())
     var list: List<String> = cStor.listFreight
     for (i in list.indices) {

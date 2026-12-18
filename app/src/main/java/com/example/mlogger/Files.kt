@@ -2,7 +2,6 @@ package com.example.mlogger
 
 import android.content.Context
 import android.content.Context.MODE_PRIVATE
-import android.util.Log
 
 /**
  * Функция сохранения массива в текстовый файл

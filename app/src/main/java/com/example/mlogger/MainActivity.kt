@@ -1,21 +1,21 @@
 package com.example.mlogger
 
-import android.content.Context
+import android.icu.util.TimeZone
 import android.os.Bundle
 import android.util.Log
 import android.view.MenuItem
 import android.widget.ArrayAdapter
-import android.view.KeyEvent
 import android.widget.ListView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import com.google.android.material.navigation.NavigationView
 import com.example.mlogger.R.id
-import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import java.sql.Time
 import java.text.SimpleDateFormat
+import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
@@ -24,17 +24,30 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         super.onCreate(savedInstanceState)
 //        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+        var array_of_records = ArrayList<RecordString>() // массив RecordString
+// Считывание информацнн из файлов =============================================================================
+        array_of_records = loadFrom(this, "mlogger.txt")
+        var configStore = checkConfig(this, "mlogger.cfg", array_of_records)
+
+        maximalId = configStore.maxId
+        // Считывание информацнн из файлов, завершение =========================================================
         // Переменные для элементов вывода даты и времени
         val tvDate = findViewById<TextView>(R.id.tvDate)
         val tvTime = findViewById<TextView>(R.id.tvTime)
 
-        val now = Date()
-// Создаем форматировщик
-        val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
+//        val now = Date()
+// Создаем форматировщик даты-времени
+        val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
         val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
 
-        tvDate.text = dateFormat.format(now)
-        tvTime.text = timeFormat.format(now)
+
+        // Проверка от ChatGPT------------------------------
+        val now = Date()
+        var timeStr1 = timeFormat.format(now)
+        Log.d("TIME", "___Проверка времени и даты 2: Date 2: ${Date()}")
+        Log.d("TIME", "Date: $now")
+        Log.d("TIME", "Zone: ${java.util.TimeZone.getDefault().id}")
+        // Проверка от ChatGPT, завершение------------------------------
 
         tvDate.setText(dateFormat.format(now))
         tvTime.setText(timeFormat.format(now))
@@ -43,19 +56,34 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         val butAdd = findViewById<Button>(R.id.butAdd) // переменная кнопки "Добавить"
 
 //        Тест. Проверка функции strParser(str: String?):RecordString
-        var testString = "; ррд 2:17; Прибыл; 718992 км; П#08.10.2026-2"
+        var testString = "28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл"
         etMultiLine.setText(testString)
 //        var testRecordString = strParser(testString).toString()
-        strParser(testString)
+//        strParser(testString)
 
 
 
         // Обработчик нажатия клавиши Enter в etMultiLine
         etMultiLine.setOnEditorActionListener { v, actionId, event ->
-            prLog("Хто здеся?!!!")
-            prLog("actionId", actionId)
+            prLog()
+            prLog("******* Всем на пол! Работает обработчик 'Enter' ******")
+//            prLog("actionId", actionId)
+//            etMultiLine.setText("\", 28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл\"")
             prLog("etMultiLine.text", etMultiLine.text)
+            var etMultiLineString: String = etMultiLine.text.toString()
+
+            val timeStr = timeFormat.format(Date())
+            val dateStr = dateFormat.format(Date())
+
+            var elRs: RecordString = pressAdd(timeStr, dateStr, etMultiLineString)
+            array_of_records.add(elRs)
+            printRecordString(elRs)
+            arrPrint(array_of_records)
+            configStore=collectConfigData(array_of_records)
+            printConfigStore(configStore)
             true
+
+
         }
         butAdd.setOnClickListener {
 //            prLog("Нажата кнопка Добавить")
@@ -68,16 +96,14 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 
         listView = findViewById(id.lvArray)
 
-        var array_of_records = ArrayList<RecordString>() // массив RecordString
 
-        array_of_records = loadFrom(this, "mlogger.txt")
 
 
 
 
 //        temporaryPlug(array_of_records)
 //checkConfig()
-        var configStore = checkConfig(this, "mlogger.cfg", array_of_records)
+
 //        printConfigStore(configStore)
 
 //        arrPrint(array_of_records)

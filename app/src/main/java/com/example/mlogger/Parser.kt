@@ -1,7 +1,5 @@
 package com.example.mlogger
 
-import android.util.Log
-import androidx.lifecycle.viewmodel.CreationExtras
 import java.util.Date
 
 var strArr: List<String>? = null
@@ -17,30 +15,30 @@ var readnessTable = intArrayOf(0,0,0)
  * 3 - описание.
  * @param strArr - список из рассплитованной строки
  */
-fun strParser(str: String) {
+fun strParser(time: String, date: String,str: String): RecordString {
     var rS: RecordString? = null
 
-//    rS = RecordString(1, "28-11-2026", "11:03","111111",
-//        "01:00","подъем", "состоялся")
+
     var tId: Int? = null
-    var tDateStr: String? = null
-    var tTimeStr: String? = null
+    var tDateStr: String? = ""
+    var tTimeStr: String? = ""
     var tKmStr: String = ""
-    var tRrdStr: String? = null
-    var tEventStr: String? = null
-    var tDescriptionStr: String? = ""
+    var tRrdStr: String? = ""
+    var tEventStr: String = ""
+    var tDescriptionStr: String = ""
     var more: Boolean = true
     var dateStr = Date()
 
     var s = str.trim()
     var delStr = 0
     resetParser()
+    prLog("************* Вошел в strParser() ****************")
 
 
     // ВРЕМЕННЫЙ ПЛАГ ДЛЯ ОТЛАДКИ
 //    s = "1, 28-11-2026, 11:03,111111,01:00,подъем, состоялся"
 //    s = ", 28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл"
-    prLog("Посмотрим, что из этого выйдет: Date()", dateStr)
+
     s = StrPrepar(s)
     prLog("После первичной обработки строки s:", s.toString())
     strArr = s.split(" ").filter { it.isNotBlank() }.toMutableList()
@@ -48,10 +46,8 @@ fun strParser(str: String) {
 
     // ========== Общий цикл, пробежка по элементам strArr ==============================
     prLog()
-    PrintStrArr(strArr)
-//    prLog("Первый символ строки сейчас: '${s[0]}'")
+
     prLog("Вход в главный цикл")
-//    s= s.trim()
 
     for (i in strArr?.indices!!) {
 //        prLog()
@@ -90,8 +86,6 @@ fun strParser(str: String) {
 //    PrintStrArr(arr)
     var toDel: Int = -1
     for (m in arrToDelete.indices) {
-        prLog("=============================")
-        prLog(" Цикл ", m)
         toDel = arrToDelete[m]
         arr[toDel] = ""
     }
@@ -99,15 +93,26 @@ fun strParser(str: String) {
         tDescriptionStr = tDescriptionStr + " " + arr[iii]
     }
     // ------ Удаление распознанного в StrArr? завершение ------------
-    prLog()
-    prLog("tKmStr ",tKmStr)
-    prLog("tRrdStrr ",tRrdStr)
-    prLog("tEventStr ",tEventStr)
-    prLog("tDescriptionStr", tDescriptionStr)
+//    prLog()
+//    prLog("tKmStr ",tKmStr)
+//    prLog("tRrdStr ",tRrdStr)
+//    prLog("tEventStr ",tEventStr)
+//    prLog("tDescriptionStr", tDescriptionStr)
 
-    prLog()
 
-//        return rS
+    rS = createRecordString(
+        date,
+        time,
+        tKmStr,
+        tRrdStr,
+        tEventStr,
+        tDescriptionStr)
+//    maximalId++
+    prLog()
+prLog("--- Я тут какую-то херню создал в strParser() типа объекта записи:")
+    prLog(value = printRecordString(rS))
+
+        return rS
 } // fun strParser
 
 /**
@@ -127,13 +132,13 @@ fun kmTest(string_index: Int): String? {
     var single = true
         // Проверка на наличие слов-шаблонов "км" и "km" в исходной строке
     var str = strArr?.get(index)
-        if ((str?.lowercase()?.contains("км") == true) or ((str?.lowercase()?.contains("km") == true))) {
+    if ((str?.lowercase()?.contains("км") == true) or ((str?.lowercase()?.contains("km") == true))) {
             // Приведение "км" и "km" к "км"
             str = str?.replace("km", "км")
             //
             foundKmStr = true  // установка метки о том, что поле километража потенциально найдено
 
-        }
+    }
     if (foundKmStr) {
         str1 = str?.substringBefore("км")!!.trim()
         // Проверка на наличие пробела между пробегом и 'км' в исходной строке
