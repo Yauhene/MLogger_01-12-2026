@@ -30,10 +30,11 @@ fun strParser(time: String, date: String,str: String): RecordString {
     var dateStr = Date()
 
     var s = str.trim()
+//    s= "154324 км  П#76543 приб"
     var delStr = 0
     resetParser()
     prLog("************* Вошел в strParser() ****************")
-
+//    prLog("arrToDelete:", arrToDelete.toString())
 
     // ВРЕМЕННЫЙ ПЛАГ ДЛЯ ОТЛАДКИ
 //    s = "1, 28-11-2026, 11:03,111111,01:00,подъем, состоялся"
@@ -50,11 +51,11 @@ fun strParser(time: String, date: String,str: String): RecordString {
     prLog("Вход в главный цикл")
 
     for (i in strArr?.indices!!) {
-//        prLog()
-//        prLog("/---- проход ",i)
-//        prLog("readnessTable[0] != 1", readnessTable[0] != 1)
-//        prLog("strArr[$i]", strArr?.get(i))
-//        prLog("readnessTable[0]", readnessTable[0])
+        prLog()
+        prLog("/---- проход ",i)
+        prLog("readnessTable[0] != 1", readnessTable[0] != 1)
+        prLog("strArr[$i]", strArr?.get(i))
+        prLog("readnessTable[0]", readnessTable[0])
         // ------ Проверка на пробег ------------
         if (readnessTable[0] != 1) {
             kmTest(i).toString().also { tKmStr = it }
@@ -68,6 +69,7 @@ fun strParser(time: String, date: String,str: String): RecordString {
 //        prLog("readnessTable: ", readnessTable)
 //        prLog("readnessTable[1] != 1) ", (readnessTable[1] != 1) )
         if (readnessTable[1] != 1) {
+//            prLog("if (readnessTable[1] != 1) arrToDelete:", arrToDelete.toString())
             tRrdStr = RrdTest(i)
         }
         // ------ Проверка на работу за рулем, завершение ------------
@@ -84,6 +86,7 @@ fun strParser(time: String, date: String,str: String): RecordString {
 
 //    PrintStrArr(strArr)
 //    PrintStrArr(arr)
+    prLog("arrToDelete:", arrToDelete.toString())
     var toDel: Int = -1
     for (m in arrToDelete.indices) {
         toDel = arrToDelete[m]
@@ -93,12 +96,6 @@ fun strParser(time: String, date: String,str: String): RecordString {
         tDescriptionStr = tDescriptionStr + " " + arr[iii]
     }
     // ------ Удаление распознанного в StrArr? завершение ------------
-//    prLog()
-//    prLog("tKmStr ",tKmStr)
-//    prLog("tRrdStr ",tRrdStr)
-//    prLog("tEventStr ",tEventStr)
-//    prLog("tDescriptionStr", tDescriptionStr)
-
 
     rS = createRecordString(
         date,
@@ -107,7 +104,6 @@ fun strParser(time: String, date: String,str: String): RecordString {
         tRrdStr,
         tEventStr,
         tDescriptionStr)
-//    maximalId++
     prLog()
 prLog("--- Я тут какую-то херню создал в strParser() типа объекта записи:")
     prLog(value = printRecordString(rS))
@@ -159,13 +155,18 @@ fun kmTest(string_index: Int): String? {
         }
     }
         if (foundKmStr == true) {
-//            str = strArr?.get(index-1)
-            prLog("index to arrToDelete -->", index)
-            arrToDelete?.add(index)
-            arrToDelete?.add(index-1)
+            prLog("1 index to arrToDelete -->", index)
+            prLog("single", single)
+            if (single) {
+                arrToDelete?.add(index)
+            } else {
+                arrToDelete?.add(index-1)
+            }
+
+
             readnessTable[0] = 1
 
-            prLog("arrToDelete: ", arrToDelete.toString())
+            prLog("2 arrToDelete: ", arrToDelete.toString())
         } else {
             str = ""
         }
@@ -184,7 +185,10 @@ fun RrdTest(string_index: Int) : String {
     var bingo = false
     var oki = false
     var s = ""
+
     // Проверка на наличие символов "ррд"
+    prLog("************* RrdTest() *************")
+//    prLog("arrToDelete:", arrToDelete.toString())
     if (str.contains("ррд")) {
         if (str.length > 3) {
             str2 = str.substringAfter("ррд")
@@ -225,6 +229,7 @@ var suspect = str.split(":")
     if (oki) {
        s = str
     }
+//    prLog("arrToDelete:", arrToDelete.toString())
      // Проверка на наличие символов "ррд, завершение"
     return s
 }
@@ -281,7 +286,7 @@ fun StrPrepar(str: String): String {
     var s = str
     var ready = false
     var count: Int = 0
-//    s = "....2026-10-12; 15:12:28; Прибыл; 718992 км; П#08.10.2026-2;."
+//    s = "....2026-10-12; 15:12:28; Прибыл; Убыл, 718992 км; П#08.10.2026-2;."
     // ***************** Первичная обработка, избавление от ненужных знаков препинания
 //    Log.d("TEST", "перед первичной обработкой = ${s}")
         // Удаляем знаки препинания в начале строки
@@ -305,8 +310,6 @@ fun StrPrepar(str: String): String {
             ready = true
         }
     }
-    // Убираем символы ',' и ';' во всей строке
-    // Убираем символы ',' и ';' во всей строке, завершение
     // ***************** завершение: Первичная обработка, избавление от ненужных знаков препинания
     // ********** Разбиваем строку на логические группы
     val StringCollect = listOf(":", ";", ".", ",")
@@ -324,7 +327,6 @@ fun StrPrepar(str: String): String {
                         s = s.replaceRange(i, i + 1, " ")
                     }
                 }
-
 
             }  // --обработчик точки? завершение
             '!' -> {
@@ -358,16 +360,14 @@ fun StrPrepar(str: String): String {
     }   // ---Замена знаков препинания внутри строки пробелами, завершение
 
     // --- бежим по строке, завершение
-//    s = s.trim()
 
     // ********** завершение: Разбиваем строку на логические группы
-
     return s
 }
 /**
  * Функция распечатки значений списка arrToDelete
  */
-fun PrintArrToDelete(arr: MutableList<Any?>) {
+fun printArrToDelete() {
     prLog("Состояние списка arrToDelete (Размер = ${arrToDelete?.size}):")
 //    prLog("Размер:", arrToDelete?.size)
     if (arrToDelete.size > 0) {

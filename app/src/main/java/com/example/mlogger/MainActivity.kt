@@ -32,6 +32,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 
         var array_of_records = ArrayList<RecordString>() // массив RecordString
 // Считывание информации из файлов =============================================================================
+
         array_of_records = loadFrom(this, "mlogger.txt")
         var configStore = checkConfig(this, "mlogger.cfg", array_of_records)
 
@@ -61,32 +62,18 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         val butAdd = findViewById<Button>(R.id.butAdd) // переменная кнопки "Добавить"
 
 //        Тест. Проверка функции strParser(str: String?):RecordString
-//        var testString = "28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл"
+//        var testString = "28-11-2026, 11:03, 154324км  П#76543 приб"
 //        etMultiLine.setText(testString)
 //        var testRecordString = strParser(testString).toString()
-//        strParser(testString)
+//        strParser("11:01", "19:12:2026",testString)
 
-        // Обработчик нажатия клавиши Enter в etMultiLine
-//        etMultiLine.setOnEditorActionListener { v, actionId, event ->
-//            prLog()
-//            prLog("******* Всем на пол! Работает обработчик 'Enter' ******")
-////            prLog("actionId", actionId)
-////            etMultiLine.setText("\", 28-11-2026, 11:03, 111111 км, ррд 01:00, заправка, прибыл\"")
-//            prLog("etMultiLine.text", etMultiLine.text)
-//            var etMultiLineString: String = etMultiLine.text.toString()
-//
-//            val timeStr = timeFormat.format(Date())
-//            val dateStr = dateFormat.format(Date())
-//
-//            var elRs: RecordString = pressAdd(timeStr, dateStr, etMultiLineString)
-//            array_of_records.add(elRs)
-//            printRecordString(elRs)
-//            arrPrint(array_of_records)
-//            configStore = collectConfigData(array_of_records)
-//            printConfigStore(configStore)
-//            true
-//        }
-        // Обработчик нажатия клавиши Enter в etMultiLine, завершение
+// ВРЕМЕННО. написание обработчиков текстовых кнопок
+//        writeMeButton(this,"butArrived", "butArrived","прибыл")
+//        writeMeButton(this,"butGone", "butGone","убыл")
+
+        // завершение, ВРЕМЕННО. написание обработчиков текстовых кнопок
+
+
         // Обработчик нажатия кнопки "Добавить"
         butAdd.setOnClickListener {
             // Увеличение счетчика нажатий "Добавить"
@@ -96,6 +83,10 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             dateStr = dateFormat.format(Date())
             // Проверка, пустое ли поле ввода
             var etMultiLineString = etMultiLine.text.toString()
+
+//            logSave(this, "string_logs.log", etMultiLineString, "butAdd.setOnClickListener")
+
+
             if (etMultiLineString.isEmpty()) {
                 etMultiLine.setBackgroundColor(Color.YELLOW)
                 if (pressCount != 1) {
@@ -121,19 +112,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             }
             arrPrint(array_of_records)
         }
-
-
-        // Обработчик нажатия кнопки "Добавить", завершение
-
-//======= 1 Тестовый обработчик клавиши Enter
-//        etMultiLine.setOnKeyListener { _, keyCode, event ->
-//
-//            Log.d("!!!!!!   TEST", "KEY: code=$keyCode, action=${event.action}")
-//
-//            false
-//        }
-
-//======= 1 Тестовый обработчик клавиши Enter, завершение
+// завершение. Обработчик нажатия кнопки "Добавить"
 
 //======= 2 Тестовый обработчик клавиши Enter
         etMultiLine.onEnterPressed = {
@@ -145,6 +124,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             val timeStr = timeFormat.format(Date())
             val dateStr = dateFormat.format(Date())
 
+//            logSave(this, "string_logs.log", etMultiLineString, "etMultiLine.onEnterPressed")
             val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
 
 // Добавляем запись в массив записей
@@ -158,16 +138,102 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             configStore = collectConfigData(array_of_records)
             printConfigStore(configStore)
         }
-//======= 2 Тестовый обработчик клавиши Enter, завершение
+//======= Обработчик клавиши Enter, завершение
+        // Обработчик нажатия кнопки "Погр#(butLoad)"
+        val butLoad = findViewById<Button>(R.id.butLoad)
+        butLoad.setOnClickListener {
+            prLog("*************** butLoad *******")
+            var text: String = etMultiLine.text.toString()
+            text = text + " П#"
+        etMultiLine.setText(text)
+        }
+// завершение. Обработчик нажатия кнопки "Погр#(butLoad)"
 
+        // Обработчик нажатия кнопки "Разгр#(butUnload)"
+        val butUnload = findViewById<Button>(R.id.butUnload)
+        butUnload.setOnClickListener {
+            prLog("*************** butLoad *******")
+            var text: String = etMultiLine.text.toString()
+            text = text + " Р#"
+            etMultiLine.setText(text)
+            etMultiLine.setSelection(etMultiLine.text!!.length)
+        }
+// завершение. Обработчик нажатия кнопки "Погр#(butLoad)"
+
+    // Обработчик нажатия кнопки "Начало смены" (butDayOn)"
+        val butDayOn = findViewById<Button>(R.id.butDayOn)
+        butDayOn.setOnClickListener {
+            prLog("*************** butDayOn *******")
+            var text: String = etMultiLine.text.toString()
+            text = text + " начало смены"
+            etMultiLine.setText(text)
+            etMultiLine.setSelection(etMultiLine.text!!.length)
+        }
+        // Обработчик нажатия кнопки 'конец смены' (butDayOff)
+        val butDayOff = findViewById<Button>(R.id.butDayOff)
+        butDayOff.setOnClickListener {
+            prLog("*************** butDayOff  *******")
+            var text: String = etMultiLine.text.toString()
+            text = text + " конец смены"
+            etMultiLine.setText(text)
+            etMultiLine.setSelection(etMultiLine.text!!.length)
+        }
+// завершение. Обработчик нажатия кнопки 'пауза' butPause"
+        // Обработчик нажатия кнопки 'пауза' (butPause)
+        val butPause = findViewById<Button>(R.id.butPause)
+        butPause.setOnClickListener {
+            prLog("*************** butPause  *******")
+            var text: String = etMultiLine.text.toString()
+            text = text + " пауза"
+            etMultiLine.setText(text)
+            etMultiLine.setSelection(etMultiLine.text!!.length)
+        }
+// завершение. Обработчик нажатия кнопки 'пауза' butPause"
+        // Обработчик нажатия кнопки 'начало' (butBegin)
+        val butBegin = findViewById<Button>(R.id.butBegin)
+        butBegin.setOnClickListener {
+            prLog("*************** butBegin  *******")
+            var text: String = etMultiLine.text.toString()
+            text = text + " начало"
+            etMultiLine.setText(text)
+            etMultiLine.setSelection(etMultiLine.text!!.length)
+        }
+// завершение. Обработчик нажатия кнопки 'начало' butBegin"
+        // Обработчик нажатия кнопки 'конец' (butEnd)
+        val butEnd = findViewById<Button>(R.id.butEnd)
+        butEnd.setOnClickListener {
+            prLog("*************** butEnd  *******")
+            var text: String = etMultiLine.text.toString()
+            text = text + " конец"
+            etMultiLine.setText(text)
+            etMultiLine.setSelection(etMultiLine.text!!.length)
+        }
+// завершение. Обработчик нажатия кнопки 'конец' butEnd"
+        // Обработчик нажатия кнопки 'прибыл' (butArrived)
+        val butArrived = findViewById<Button>(R.id.butArrived)
+        butArrived.setOnClickListener {
+            prLog("*************** butArrived  *******")
+            var text: String = etMultiLine.text.toString()
+            text = text + " прибыл"
+            etMultiLine.setText(text)
+            etMultiLine.setSelection(etMultiLine.text!!.length)
+        }
+// завершение. Обработчик нажатия кнопки 'прибыл' butArrived"
+        // Обработчик нажатия кнопки 'убыл' (butGone)
+        val butGone = findViewById<Button>(R.id.butGone)
+        butGone.setOnClickListener {
+            prLog("*************** butGone  *******")
+            var text: String = etMultiLine.text.toString()
+            text = text + " убыл"
+            etMultiLine.setText(text)
+            etMultiLine.setSelection(etMultiLine.text!!.length)
+        }
+// завершение. Обработчик нажатия кнопки 'убыл' butGone"
+
+// ------------------ Завершение блока обработчиков кнопок ------------------------------
         var listView: ListView? = null
 
         listView = findViewById(id.lvArray)
-
-
-
-
-
 
 //        temporaryPlug(array_of_records)
 //checkConfig()
@@ -202,8 +268,6 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 //            Toast.makeText(this, "Position: ${parent.count.toString()}, ID: $id", Toast.LENGTH_SHORT).show()
 
             Toast.makeText(this, "Pressed item position : ${array_of_records.get(position).id}", Toast.LENGTH_SHORT).show()
-
-
         }
 
 // Сохранение в файл
@@ -246,6 +310,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                     + "${arr.get(i).eventStr.toString()}, "
                     + "${arr.get(i).descriptionStr.toString()}, "
             )
+
         }
 
         Log.d("TEST", "================== Конец распечатки ============================")
@@ -291,17 +356,6 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         return strArr
     }
 }
-
-/**
- * Функция написания логов в Logcat
- */
-//fun prLog(str:String?,value: Any?) {
-//    if (value != null) {
-//        Log.d("TEST", "-----/ $str = $value")
-//    } else {
-//        Log.d("TEST", "==================================================================")
-//    }
-//}
 fun prLog(str: String? = null, value: Any? = null) {
     if (str == null && value == null) {
         Log.d("TEST", "==================================================================")

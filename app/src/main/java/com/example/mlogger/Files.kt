@@ -1,7 +1,12 @@
 package com.example.mlogger
 
 import android.content.Context
+import android.content.Context.MODE_APPEND
 import android.content.Context.MODE_PRIVATE
+import android.widget.Button
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * Функция сохранения массива в текстовый файл
@@ -50,3 +55,43 @@ fun loadFrom(context: Context, fileName: String): ArrayList<RecordString> {
             arr.get(6).trim())
         return rStr
     }
+/**
+ * Функция написания обработчиков простых текстовых кнопок
+ */
+fun writeMeButton(context: Context, fileName: String, id: String, name: String){
+    context.openFileOutput(fileName, MODE_PRIVATE).bufferedWriter().use { writer ->
+        writer.write("// Обработчик нажатия кнопки '${name}' (${id})")
+        writer.newLine()
+        writer.write("val ${id} = findViewById<Button>(R.id.${id})")
+        writer.newLine()
+        writer.write("${id}.setOnClickListener {")
+        writer.newLine()
+        writer.write("prLog(\"*************** ${id}  *******\")")
+        writer.newLine()
+        writer.write("var text: String = etMultiLine.text.toString()")
+        writer.newLine()
+        writer.write("text = text + \" ${name}\"")
+        writer.newLine()
+        writer.write("etMultiLine.setText(text)")
+        writer.newLine()
+        writer.write("}")
+        writer.newLine()
+        writer.write("// завершение. Обработчик нажатия кнопки '${name}' ${id}\"")
+        writer.newLine()
+    }
+}
+/**
+ * Функция сохранения логов в текстовый файл
+ */
+fun logSave(context: Context, fileName: String, str: String, module: String){
+    context.openFileOutput(fileName, MODE_APPEND).bufferedWriter().use { writer ->
+        val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+        val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
+        var timeStr = timeFormat.format(Date())
+        var dateStr = dateFormat.format(Date())
+        var s = str
+        s = "${dateStr}, ${timeStr}, ${module}: ${s}"
+        writer.write(s)
+        writer.newLine()
+    }
+}
