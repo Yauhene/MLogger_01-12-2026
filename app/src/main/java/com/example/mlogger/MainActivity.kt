@@ -21,6 +21,8 @@ import java.util.Date
 import java.util.Locale
 
 class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelectedListener {
+    private lateinit var adapter: RecordAdapter
+    var array_of_records = ArrayList<RecordString>() // массив RecordString
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 //        enableEdgeToEdge()
@@ -29,8 +31,6 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         var pressCount: Int = 0
         var textField: String = "" // переменная для отложенного ввода строки
 
-
-        var array_of_records = ArrayList<RecordString>() // массив RecordString
 // Считывание информации из файлов =============================================================================
 
         array_of_records = loadFrom(this, "mlogger.txt")
@@ -94,6 +94,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                     etMultiLineString = "пустая запись"
                     val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
                     array_of_records.add(elRs)
+                    updateList()
+                    uploadTo(this, "mlogger.txt", array_of_records)
                     printRecordString(elRs)
                     etMultiLine.setBackgroundColor(Color.YELLOW)
                     // Очистка поля
@@ -107,6 +109,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                 etMultiLine.text?.clear()
                 etMultiLine.setBackgroundColor(Color.WHITE)
                 array_of_records.add(elRs)
+                uploadTo(this, "mlogger.txt", array_of_records)
+                updateList()
                 printRecordString(elRs)
                 pressCount = 0
             }
@@ -129,8 +133,11 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 
 // Добавляем запись в массив записей
             array_of_records.add(elRs)
+            uploadTo(this, "mlogger.txt", array_of_records)
             // Очистка поля
             etMultiLine.text?.clear()
+
+            updateList()
 
             printRecordString(elRs)
             arrPrint(array_of_records)
@@ -230,7 +237,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         }
 // завершение. Обработчик нажатия кнопки 'убыл' butGone"
 
-// ------------------ Завершение блока обработчиков кнопок ------------------------------
+    // ------------------ Завершение блока обработчиков кнопок ------------------------------
+ // ------------------------ ListView -------------------------------------
         var listView: ListView? = null
 
         listView = findViewById(id.lvArray)
@@ -252,14 +260,13 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         // что листенер будет слушать данный класс
 
     // ---------- Адаптер ListWiew
-        val adapter = ArrayAdapter(
+        adapter = RecordAdapter(
             this,
-            R.layout.item_record,
-            R.id.tvRecord,
-            makeStringArray(array_of_records)
+            array_of_records
         )
 
         listView?.adapter = adapter
+
         // ---- обработка нажатий на элемент listView ----
         listView?.setOnItemClickListener{parent, view, position, id ->
 
@@ -270,12 +277,21 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             Toast.makeText(this, "Pressed item position : ${array_of_records.get(position).id}", Toast.LENGTH_SHORT).show()
         }
 
+        // ВРЕМЕННАЯ !!!! Убить тестовый список
+//        array_of_records.clear()
 // Сохранение в файл
+        prLog("Before saving:")
+        arrPrint(array_of_records)
         uploadTo(this, "mlogger.txt", array_of_records)
 
     }
 
-
+    /**
+     * Функция обновления адаптера ListView
+     */
+    fun updateList() {
+        adapter.notifyDataSetChanged()
+    }
 
     /**
      * Временная процедура, заполнение массива array_of_records из RecordString данными  */

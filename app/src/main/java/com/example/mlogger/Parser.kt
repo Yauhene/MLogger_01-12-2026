@@ -142,17 +142,18 @@ fun kmTest(string_index: Int): String? {
             str = str1
         } else {
             single = false
-            str = strArr?.get(index-1)
+            str = strArr?.get(index - 1)
         }
 // проверка на наличие только цифр
         if (str?.length != 0)
 //            str = strArr?.get(index - 1)
-        for (n in str?.indices!!) {
-            if (str[n] !in '0'..'9') {
-                foundKmStr = false
-                break
+            for (n in str?.indices!!) {
+                if (str[n] !in '0'..'9') {
+                    foundKmStr = false
+                    break
+                }
             }
-        }
+
     }
         if (foundKmStr == true) {
             prLog("1 index to arrToDelete -->", index)

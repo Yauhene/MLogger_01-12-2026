@@ -25,19 +25,23 @@ fun uploadTo(context: Context, fileName: String, arr: ArrayList<RecordString>){
  * Функция загрузки массива из текстового файла
  */
 fun loadFrom(context: Context, fileName: String): ArrayList<RecordString> {
-    context.openFileInput(fileName).bufferedReader().use { reader ->
-        var line: String?
-        var arrStr: List<String>
-        var arr = ArrayList<RecordString>()
 
-        val file = context.getFileStreamPath(fileName)
+    val file = context.getFileStreamPath(fileName)
+    if (!file.exists()) return ArrayList()
+
+    return context.openFileInput(fileName).bufferedReader().use { reader ->
+
+        var line: String?
+        val arr = ArrayList<RecordString>()
+
         while (true) {
             line = reader.readLine()
             if (line == null) break
-// вызов функции парсинга и создания объекта RecordString, добавление его в arr
+
             arr.add(parsAndPut(line))
         }
-        return arr
+
+        arr
     }
 }
     /**
