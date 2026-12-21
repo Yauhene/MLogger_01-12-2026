@@ -1,5 +1,6 @@
 package com.example.mlogger
 
+import androidx.lifecycle.viewmodel.CreationExtras
 import java.util.Date
 
 var strArr: List<String>? = null
@@ -30,7 +31,7 @@ fun strParser(time: String, date: String,str: String): RecordString {
     var dateStr = Date()
 
     var s = str.trim()
-//    s= "154324 км  П#76543 приб"
+//    s= "154324 км Ррд5:13 П#76543 приб"
     var delStr = 0
     resetParser()
     prLog("************* Вошел в strParser() ****************")
@@ -127,7 +128,7 @@ fun kmTest(string_index: Int): String? {
     var str2: String = " "
     var single = true
         // Проверка на наличие слов-шаблонов "км" и "km" в исходной строке
-    var str = strArr?.get(index)
+    var str: String? = strArr?.get(index)!!.lowercase()
     if ((str?.lowercase()?.contains("км") == true) or ((str?.lowercase()?.contains("km") == true))) {
             // Приведение "км" и "km" к "км"
             str = str?.replace("km", "км")
@@ -161,6 +162,7 @@ fun kmTest(string_index: Int): String? {
             if (single) {
                 arrToDelete?.add(index)
             } else {
+                arrToDelete?.add(index)
                 arrToDelete?.add(index-1)
             }
 
@@ -179,57 +181,80 @@ fun kmTest(string_index: Int): String? {
  * маркера о найденном ррд в readnessTable
  */
 fun RrdTest(string_index: Int) : String {
+    prLog("************* RrdTest() *************")
     var i = string_index
     var str = strArr?.get(i).toString().lowercase()
-    var str2: String = ""
-    var single = true
+    var strControl: String = ""
+    var singleWord = true
     var bingo = false
     var oki = false
     var s = ""
+    val template_1 = "x:xx"
+    val template_2 = "xx:xx"
 
     // Проверка на наличие символов "ррд"
-    prLog("************* RrdTest() *************")
+
 //    prLog("arrToDelete:", arrToDelete.toString())
-    if (str.contains("ррд")) {
-        if (str.length > 3) {
-            str2 = str.substringAfter("ррд")
-            str = str.take(3)
-            str = str2
-        } else {
-            single = false
-            str = strArr?.get(i + 1).toString()
-        }
-        oki = true
-        // Проверка на цифры полученного значения
-var suspect = str.split(":")
-        var timeStr = ""
-        // troubleshooting
+//    str = "Ррд0:12"
+    str = str.lowercase()
+    prLog("0:  str", str)
+    if (str.contains("ррд") && str.length > 3) {
 
-        for (n in 0..suspect.size - 1) {
-            timeStr = suspect[n]
-            for (j in timeStr.indices) {
-                if (!timeStr[j].isDigit()) {
-                    oki = false
-                    break
-                }
-            }
-        }
-            if (single && oki) {
-                arrToDelete.add(i)
-                readnessTable[1] = 1
-            } else {
-                arrToDelete.add(i)
-                arrToDelete.add(i + 1)
-                readnessTable[1] = 1
-            }
-
-
-
-    }// Проверка на цифры полученного значения, завершение
-
-    if (oki) {
-       s = str
+        str = str.substringAfter("ррд")
+        prLog("1:  str", str)
     }
+    if (str.contains("ррд") && str.length == 3) {
+        singleWord = false
+        str = strArr?.get(i + 1).toString().lowercase()
+        prLog("2:  str", str)
+    }
+    if (str.isNotEmpty()) {
+        prLog("3:  str", str)
+        for (j in str.indices) {
+            if (str[j].isDigit()) {
+                strControl = strControl + "x"
+            }
+            if (str[j].equals(':')) {
+                strControl = strControl + ":"
+            }
+        }
+    }
+    prLog("before templates str = ", str)
+    prLog("strControl.equals(template_1):  ", strControl.equals(template_1))
+    prLog("strControl", strControl)
+    prLog("template_1", template_1)
+    if (strControl.equals(template_1)) {
+        strControl = 'x' + strControl
+        oki = true
+        str = "0" + str
+        s = str
+        prLog("After \"0\" + str, s: ", s)
+    }
+
+    prLog("strControl", strControl)
+    prLog("template_1", template_2)
+    prLog("strControl.equals(template_2)", strControl.equals(template_2))
+    if (strControl.equals(template_2)) {
+        oki = true
+        s = str
+        prLog("After template_2, s: ", s)
+    } else {
+        s = ""
+    }
+    prLog("singleWord",singleWord)
+    prLog("oki", oki)
+    if (singleWord && oki) {
+        arrToDelete.add(i)
+        readnessTable[1] = 1
+        return s
+    }
+    if (!singleWord && oki) {
+        arrToDelete.add(i)
+        arrToDelete.add(i + 1)
+        readnessTable[1] = 1
+        return s
+    }
+
 //    prLog("arrToDelete:", arrToDelete.toString())
      // Проверка на наличие символов "ррд, завершение"
     return s
@@ -386,3 +411,56 @@ fun resetParser() {
     arrToDelete.clear()
     readnessTable.fill(0)
 }
+
+// Копия теста ррд на всякий
+//fun RrdTest(string_index: Int) : String {
+//    prLog("************* RrdTest() *************")
+//    var i = string_index
+//    var str = strArr?.get(i).toString().lowercase()
+//    var str2: String = ""
+//    var single = true
+//    var bingo = false
+//    var oki = false
+//    var s = ""
+//
+//    // Проверка на наличие символов "ррд"
+//
+////    prLog("arrToDelete:", arrToDelete.toString())
+//    if (str.contains("ррд")) {
+//        if (str.length > 3) {
+//            str = str.substringAfter("ррд")
+//        } else {
+//            single = false
+//            str = strArr?.get(i + 1).toString()
+//        }
+//        oki = true
+//        // Проверка на цифры полученного значения
+//        var suspect = str.split(":")
+//        var timeStr = ""
+//        // troubleshooting
+//
+//        for (n in 0..suspect.size - 1) {
+//            timeStr = suspect[n]
+//            for (j in timeStr.indices) {
+//                if (!timeStr[j].isDigit()) {
+//                    oki = false
+//                    break
+//                }
+//            }
+//        }
+//        if (single && oki) {
+//            arrToDelete.add(i)
+//            readnessTable[1] = 1
+//        } else {
+//            arrToDelete.add(i)
+//            arrToDelete.add(i + 1)
+//            readnessTable[1] = 1
+//        }
+//
+//
+//
+//    }// Проверка на цифры полученного значения, завершение
+//
+//    if (oki) {
+//        s = str
+//    }
