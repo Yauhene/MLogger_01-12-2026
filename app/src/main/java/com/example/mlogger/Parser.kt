@@ -157,8 +157,6 @@ fun kmTest(string_index: Int): String? {
 
     }
         if (foundKmStr == true) {
-            prLog("1 index to arrToDelete -->", index)
-            prLog("single", single)
             if (single) {
                 arrToDelete?.add(index)
             } else {
@@ -166,10 +164,7 @@ fun kmTest(string_index: Int): String? {
                 arrToDelete?.add(index-1)
             }
 
-
             readnessTable[0] = 1
-
-            prLog("2 arrToDelete: ", arrToDelete.toString())
         } else {
             str = ""
         }
@@ -197,19 +192,15 @@ fun RrdTest(string_index: Int) : String {
 //    prLog("arrToDelete:", arrToDelete.toString())
 //    str = "Ррд0:12"
     str = str.lowercase()
-    prLog("0:  str", str)
     if (str.contains("ррд") && str.length > 3) {
 
         str = str.substringAfter("ррд")
-        prLog("1:  str", str)
     }
     if (str.contains("ррд") && str.length == 3) {
         singleWord = false
         str = strArr?.get(i + 1).toString().lowercase()
-        prLog("2:  str", str)
     }
     if (str.isNotEmpty()) {
-        prLog("3:  str", str)
         for (j in str.indices) {
             if (str[j].isDigit()) {
                 strControl = strControl + "x"
@@ -219,30 +210,20 @@ fun RrdTest(string_index: Int) : String {
             }
         }
     }
-    prLog("before templates str = ", str)
-    prLog("strControl.equals(template_1):  ", strControl.equals(template_1))
-    prLog("strControl", strControl)
-    prLog("template_1", template_1)
+
     if (strControl.equals(template_1)) {
         strControl = 'x' + strControl
         oki = true
         str = "0" + str
         s = str
-        prLog("After \"0\" + str, s: ", s)
     }
 
-    prLog("strControl", strControl)
-    prLog("template_1", template_2)
-    prLog("strControl.equals(template_2)", strControl.equals(template_2))
     if (strControl.equals(template_2)) {
         oki = true
         s = str
-        prLog("After template_2, s: ", s)
     } else {
         s = ""
     }
-    prLog("singleWord",singleWord)
-    prLog("oki", oki)
     if (singleWord && oki) {
         arrToDelete.add(i)
         readnessTable[1] = 1
@@ -298,6 +279,7 @@ fun PrintStrArr(list: List<String>?) {
  * Функция распечатки матрицы парсинга
  */
 fun PrintReadnessTable(matr: IntArray){
+    prLog("___________Содержимое matr:")
     var str: String = ""
     prLog("матрица: ")
     for (j in matr.indices) {

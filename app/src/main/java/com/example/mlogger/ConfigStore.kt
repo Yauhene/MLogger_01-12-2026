@@ -136,9 +136,11 @@ fun toJson(context: Context,conf: ConfigStore, fileName: String) {
     val file = File(context.filesDir, fileName)
     file.writeText(jsonString)
     if (context.getFileStreamPath(fileName).exists()) {
-//        prSep("файл mlogger.cnf существует: ")
-//        prLog("PATH = file.absolutePath", file.absolutePath)
+        prLog("файл mlogger.cfg существует: ")
+        prLog("PATH = file.absolutePath", file.absolutePath)
     }
+//    val fileUser = File(context.filesDir,"/storage/emulated/0/Download/mlogger.cfg")
+//    fileUser.writeText(jsonString)
 }
 
 fun fromJson(context: Context, fileName: String): ConfigStore {

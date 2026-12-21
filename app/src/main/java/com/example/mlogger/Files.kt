@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.Context.MODE_APPEND
 import android.content.Context.MODE_PRIVATE
 import android.widget.Button
+import com.google.gson.Gson
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -11,13 +13,37 @@ import java.util.Locale
 /**
  * Функция сохранения массива в текстовый файл
  */
-fun uploadTo(context: Context, fileName: String, arr: ArrayList<RecordString>){
-    context.openFileOutput(fileName, MODE_PRIVATE).bufferedWriter().use { writer ->
-        for (item in arr) {
-            writer.write("${item.id};${item.dateStr};${item.timeStr};${item.kmStr};" +
-                    "${item.rrdStr};${item.eventStr};${item.descriptionStr}")
-            writer.newLine()
-        }
+fun uploadTo(context: Context, fileName: String, arr: ArrayList<RecordString>) {
+
+    prLog("uploadTo: START")
+    prLog("uploadTo: arr.size = ${arr.size}")
+    prLog("uploadTo: открываем файл $fileName")
+
+    try {
+        context.openFileOutput(fileName, Context.MODE_PRIVATE)
+            .bufferedWriter().use { writer ->
+
+                prLog("uploadTo: файл открыт")
+
+                for (i in (arr.size - 1) downTo 0) {
+                    val item = arr[i]
+
+                    prLog("uploadTo: index=$i, id=${item.id}")
+
+                    writer.write(
+                        "${item.id};${item.dateStr};${item.timeStr};${item.kmStr};" +
+                                "${item.rrdStr};${item.eventStr};${item.descriptionStr}"
+                    )
+                    writer.newLine()
+                }
+            }
+
+        prLog("uploadTo: SUCCESS")
+
+    } catch (e: Exception) {
+        prLog("uploadTo ERROR: ${e.javaClass.name}")
+        prLog("uploadTo ERROR MESSAGE: ${e.message}")
+        throw e
     }
 }
 
@@ -38,7 +64,8 @@ fun loadFrom(context: Context, fileName: String): ArrayList<RecordString> {
             line = reader.readLine()
             if (line == null) break
 
-            arr.add(parsAndPut(line))
+            arr.add(0,parsAndPut(line))
+            printRecordString(parsAndPut(line))
         }
 
         arr
@@ -48,6 +75,7 @@ fun loadFrom(context: Context, fileName: String): ArrayList<RecordString> {
      * Функция парсинга строк из загруженного файла и заполнения array_of_records
      */
     fun parsAndPut(str: String): RecordString {
+        prLog("************* parsAndPut ***********")
         var arr = str.split(";")
         var rStr: RecordString
             rStr = RecordString(arr.get(0).toInt(),
@@ -57,6 +85,8 @@ fun loadFrom(context: Context, fileName: String): ArrayList<RecordString> {
             arr.get(4).trim(),
             arr.get(5).trim(),
             arr.get(6).trim())
+
+        prLog("rStr", printRecordString(rStr))
         return rStr
     }
 /**
@@ -87,7 +117,7 @@ fun writeMeButton(context: Context, fileName: String, id: String, name: String){
 /**
  * Функция сохранения логов в текстовый файл
  */
-fun logSave(context: Context, fileName: String, str: String, module: String){
+fun logSave(context: Context, fileName: String, str: String, module: String) {
     context.openFileOutput(fileName, MODE_APPEND).bufferedWriter().use { writer ->
         val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
         val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
@@ -99,3 +129,23 @@ fun logSave(context: Context, fileName: String, str: String, module: String){
         writer.newLine()
     }
 }
+    /**
+     * Тестовая функция, запись файла в произвольный каталог
+     */
+    fun toUserFile(context: Context, conf: ConfigStore, fileName: String) {
+        val gson = Gson()
+        val jsonString = gson.toJson(conf)
+//    prLog("готовая строка JSON jsonString   ", jsonString)
+//        val file = File(context.filesDir, fileName)
+//        file.writeText(jsonString)
+//        if (context.getFileStreamPath(fileName).exists()) {
+//            prLog("файл mlogger.cnf существует: ")
+//            prLog("PATH = file.absolutePath", file.absolutePath)
+//        }
+        val fileUser = File(context.filesDir,"/storage/emulated/0/Download/mlogger.cfg")
+        fileUser.writeText(jsonString)
+        if (context.getFileStreamPath(fileName).exists()) {
+            prLog("файл mlogger.cnf существует: ")
+            prLog("PATH = file.absolutePath", fileUser.absolutePath)
+        }
+    }

@@ -22,25 +22,36 @@ import java.util.Locale
 
 class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelectedListener {
     private lateinit var adapter: RecordAdapter
+
     var array_of_records = ArrayList<RecordString>() // массив RecordString
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 //        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        var waitForAdd = false // переменная мгновенный/отложенный ввод данных
         var pressCount: Int = 0
-        var textField: String = "" // переменная для отложенного ввода строки
-
 // Считывание информации из файлов =============================================================================
 
         array_of_records = loadFrom(this, "mlogger.txt")
+        prLog("array_of_records в самом начале:")
+        printArray_of_String(array_of_records)
+// Временный код, переназначение ID записей
+//        var startIndex = 1 // начальный код
+//
+//        for (rev in array_of_records.size-1 downTo  0) {
+//            array_of_records[rev].id = rev + 1
+//        }
+//        arrPrint(array_of_records)
+        // завершение, Временный код, переназначение ID записей
+
         var configStore = checkConfig(this, "mlogger.cfg", array_of_records)
+
+        // !!!! ТЕСТ !!!!!!!!!!!!!!
+//        toUserFile(this, configStore,"mlogger.cfg")
 
         maximalId = configStore.maxId
         // Считывание информацнн из файлов, завершение =========================================================
         // Переменные для элементов вывода даты и времени
         val tvDate = findViewById<TextView>(R.id.tvDate)
-        val tvTime = findViewById<TextView>(R.id.tvTime)
 
 //        val now = Date()
 // Создаем форматировщик даты-времени
@@ -56,7 +67,6 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         // Проверка от ChatGPT, завершение------------------------------
 
         tvDate.setText(dateFormat.format(now))
-        tvTime.setText(timeFormat.format(now))
 
         val etMultiLine = findViewById<MyEditText>(R.id.etMultiLine) // переменная поля ввода
         val butAdd = findViewById<Button>(R.id.butAdd) // переменная кнопки "Добавить"
@@ -76,6 +86,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 
         // Обработчик нажатия кнопки "Добавить"
         butAdd.setOnClickListener {
+            prLog("*** Нажата кнопка 'Добавить' ****************")
             // Увеличение счетчика нажатий "Добавить"
             pressCount++
             // Подготовка данных дата-время
@@ -93,8 +104,10 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                     prLog("Добавляем пустую запись")
                     etMultiLineString = "пустая запись"
                     val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
-                    array_of_records.add(elRs)
+                    array_of_records.add(0, elRs)
                     updateList()
+                    configStore = collectConfigData(array_of_records)
+                    toJson(this, configStore, "mlogger.cfg")
                     uploadTo(this, "mlogger.txt", array_of_records)
                     printRecordString(elRs)
                     etMultiLine.setBackgroundColor(Color.YELLOW)
@@ -104,17 +117,32 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                 }
             } else {
                 prLog("Добавляем запись")
+                prLog("timeStr", timeStr)
+                prLog("dateStr", dateStr)
+                prLog("etMultiLineString", etMultiLineString)
                 val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
+                prLog("elRs.id.toString()", elRs.id.toString())
+                prLog("elRs.kmStr", elRs.kmStr)
+                prLog("В обработчике кнопки 'Добавить' создана запись elRs", printRecordString(elRs).toString())
+
                 // Очистка поля
                 etMultiLine.text?.clear()
                 etMultiLine.setBackgroundColor(Color.WHITE)
-                array_of_records.add(elRs)
-                uploadTo(this, "mlogger.txt", array_of_records)
+                array_of_records.add(0, elRs)
+                prLog("После добавления array_of_records.add(0, elRs)")
+                printArray_of_String(array_of_records)
+
                 updateList()
-                printRecordString(elRs)
+                configStore = collectConfigData(array_of_records)
+                prLog("Отработал configStore = collectConfigData(array_of_records)")
+                toJson(this, configStore, "mlogger.cfg")
+                prLog("Отработало toJson(this, configStore, \"mlogger.cfg\")")
+                uploadTo(this, "mlogger.txt", array_of_records)
+
+//                printRecordString(elRs)
                 pressCount = 0
             }
-            arrPrint(array_of_records)
+            printArray_of_String(array_of_records)
         }
 // завершение. Обработчик нажатия кнопки "Добавить"
 
@@ -132,7 +160,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
 
 // Добавляем запись в массив записей
-            array_of_records.add(elRs)
+            array_of_records.add(0, elRs)
             uploadTo(this, "mlogger.txt", array_of_records)
             // Очистка поля
             etMultiLine.text?.clear()
@@ -140,9 +168,10 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             updateList()
 
             printRecordString(elRs)
-            arrPrint(array_of_records)
+            printArray_of_String(array_of_records)
 
             configStore = collectConfigData(array_of_records)
+            toJson(this, configStore, "mlogger.cfg")
             printConfigStore(configStore)
         }
 //======= Обработчик клавиши Enter, завершение
@@ -152,7 +181,10 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             prLog("*************** butLoad *******")
             var text: String = etMultiLine.text.toString()
             text = text + " П#"
-        etMultiLine.setText(text)
+            etMultiLine.setText(text)
+            etMultiLine.setSelection(etMultiLine.text!!.length)
+            configStore = collectConfigData(array_of_records)
+
         }
 // завершение. Обработчик нажатия кнопки "Погр#(butLoad)"
 
@@ -281,7 +313,14 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 //        array_of_records.clear()
 // Сохранение в файл
         prLog("Before saving:")
-        arrPrint(array_of_records)
+        prLog("В самом конце:")
+        printArray_of_String(array_of_records)
+        printConfigStore(configStore)
+        // TEST !!!! Удалить!!!!
+//        array_of_records.clear()
+//        configStore.maxId = 0
+        //
+
         uploadTo(this, "mlogger.txt", array_of_records)
 
     }
@@ -290,7 +329,9 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
      * Функция обновления адаптера ListView
      */
     fun updateList() {
+        prLog("fun updateList() *****************************************************")
         adapter.notifyDataSetChanged()
+        prLog("Отработало")
     }
 
     /**
@@ -313,7 +354,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
     /**
      * Функция распечатки в Logcat текущего состояния массива array_of_records
      */
-    fun arrPrint(arr: ArrayList<RecordString>) {
+    fun printArray_of_String(arr: ArrayList<RecordString>) {
         Log.d("TEST", "================== Распечатка из fun arrPrint()  =================================")
         Log.d("TEST", "Size of array_of_records = ${arr.size}")
         for (i in arr.indices) {
@@ -343,8 +384,21 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
 
         when(item.itemId) {
-            R.id.id_save -> Toast.makeText(this, "Pressed id_save", Toast.LENGTH_SHORT).show()
-            R.id.id_clear -> Toast.makeText(this, "Pressed id_clear", Toast.LENGTH_SHORT).show()
+
+            R.id.id_save -> {
+                uploadTo(this, "mlogger.clr", array_of_records)
+                Toast.makeText(this, "Pressed id_save", Toast.LENGTH_SHORT).show()
+//                toUserFile(this,collectConfigData(array_of_records),"mlogger.cfg")
+            }
+            R.id.id_clear -> {
+                Toast.makeText(this, "Pressed id_clear", Toast.LENGTH_SHORT).show()
+                uploadTo(this, "mlogger.clr", array_of_records)
+                uploadTo(this, "mlogger.txt", array_of_records)
+                toJson(this, collectConfigData(array_of_records),"mlogger.cfg" )
+                array_of_records.clear()
+                updateList()
+
+            } //Toast.makeText(this, "Pressed id_clear", Toast.LENGTH_SHORT).show()
         }
         return true
     }
