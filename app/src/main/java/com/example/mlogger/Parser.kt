@@ -139,21 +139,28 @@ fun kmTest(string_index: Int): String? {
     if (foundKmStr) {
         str1 = str?.substringBefore("км")!!.trim()
         // Проверка на наличие пробела между пробегом и 'км' в исходной строке
-        if (str1.length > 0) {
-            str = str1
+        prLog("str1 = ", str1)
+        prLog("str1.length = ", str1.length)
+        if (str1.length == 0) {
+
         } else {
-            single = false
-            str = strArr?.get(index - 1)
-        }
-// проверка на наличие только цифр
-        if (str?.length != 0)
-//            str = strArr?.get(index - 1)
-            for (n in str?.indices!!) {
-                if (str[n] !in '0'..'9') {
-                    foundKmStr = false
-                    break
-                }
+            if (str1.length >= 0) {
+                str = str1
+            } else {
+                single = false
+                str = strArr?.get(index - 1)
             }
+// проверка на наличие только цифр
+            if (str?.length != 0)
+//            str = strArr?.get(index - 1)
+                for (n in str?.indices!!) {
+                    if (str[n] !in '0'..'9') {
+                        foundKmStr = false
+                        break
+                    }
+                }
+        }
+
 
     }
         if (foundKmStr == true) {

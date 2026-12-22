@@ -33,6 +33,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 // Считывание информации из файлов =============================================================================
 
         array_of_records = loadFrom(this, "mlogger.txt")
+        configStore = checkConfig(this, "mlogger.cfg", array_of_records)
         prLog("array_of_records в самом начале:")
         printArray_of_String(array_of_records)
 // Временный код, переназначение ID записей
@@ -44,7 +45,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 //        arrPrint(array_of_records)
         // завершение, Временный код, переназначение ID записей
 
-        var configStore = checkConfig(this, "mlogger.cfg", array_of_records)
+
 
         // !!!! ТЕСТ !!!!!!!!!!!!!!
 //        toUserFile(this, configStore,"mlogger.cfg")
@@ -72,6 +73,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         val etMultiLine = findViewById<MyEditText>(R.id.etMultiLine) // переменная поля ввода
         val butAdd = findViewById<Button>(R.id.butAdd) // переменная кнопки "Добавить"
 
+
         // Обработчик нажатия кнопки "Добавить"
         butAdd.setOnClickListener {
             prLog("*** Нажата кнопка 'Добавить' ****************")
@@ -82,12 +84,15 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             dateStr = dateFormat.format(Date())
             // Проверка, пустое ли поле ввода
             var etMultiLineString = etMultiLine.text.toString()
+            var elRs: RecordString
 
 //            logSave(this, "string_logs.log", etMultiLineString, "butAdd.setOnClickListener")
 
 
             if (etMultiLineString.isEmpty()) {
                 etMultiLine.setBackgroundColor(Color.YELLOW)
+                pressCount++
+                prLog("pressCount", pressCount.toString())
                 if (pressCount != 1) {
                     prLog("Добавляем пустую запись")
                     etMultiLineString = "пустая запись"
@@ -98,6 +103,20 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                     saveAll(this, configStore, "add", dateStr)
                     printRecordString(elRs)
                     etMultiLine.setBackgroundColor(Color.YELLOW)
+                    // Очистка поля
+                    etMultiLine.text?.clear()
+
+                }
+                if (pressCount != 2) {
+                    prLog("Добавляем пустую запись")
+                    etMultiLineString = "пустая запись"
+                    val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
+                    array_of_records.add(0, elRs)
+                    updateList()
+                    configStore = collectConfigData(array_of_records)
+                    saveAll(this, configStore, "add", dateStr)
+                    printRecordString(elRs)
+                    etMultiLine.setBackgroundColor(Color.WHITE)
                     // Очистка поля
                     etMultiLine.text?.clear()
                     pressCount = 0
@@ -136,17 +155,20 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             prLog()
             prLog("****** Всем на пол! Работает Enter! ******")
 
-            val etMultiLineString = etMultiLine.text.toString()
+            var etMultiLineString = etMultiLine.text.toString()
 
             val timeStr = timeFormat.format(Date())
             val dateStr = dateFormat.format(Date())
+            var elRs: RecordString
 
 //            logSave(this, "string_logs.log", etMultiLineString, "etMultiLine.onEnterPressed")
-            val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
+            if (!etMultiLineString.isEmpty()) {
+                elRs = pressAdd(timeStr, dateStr, etMultiLineString)
+                // Добавляем запись в массив записей
 
-// Добавляем запись в массив записей
-            array_of_records.add(0, elRs)
-
+            }else {
+                elRs = pressAdd(timeStr, dateStr, "пустая запись")
+            }
             // Очистка поля
             etMultiLine.text?.clear()
             updateList()
@@ -156,6 +178,9 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             saveAll(this, configStore, "add", dateStr)
             saveAll(this, configStore, "add", dateStr)
             printConfigStore(configStore)
+            array_of_records.add(0, elRs)
+            etMultiLine.setBackgroundColor(Color.WHITE)
+            pressCount = 0
         }
 //======= Обработчик клавиши Enter, завершение
         // Обработчик нажатия кнопки "Погр#(butLoad)"
@@ -257,7 +282,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         butRrd.setOnClickListener {
             prLog("*************** butArrived  *******")
             var text: String = etMultiLine.text.toString()
-            text = text + " ррд"
+            text = text + " ррд:"
             etMultiLine.setText(text)
             etMultiLine.setSelection(etMultiLine.text!!.length)
         }

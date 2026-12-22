@@ -31,10 +31,10 @@ class RecordAdapter(
         val record = records[position]
 
         // Верхняя строка
-        tvTop.text = "id: ${record.id}   ${record.timeStr}   ${record.kmStr} км, ррд: ${record.rrdStr.orEmpty()}"
+        tvTop.text = "id: ${record.id}  ${record.timeStr}  ${record.kmStr}  ${record.rrdStr.orEmpty()}"
 
         // Нижняя строка
-        tvBottom.text = "${record.eventStr}   ${record.descriptionStr}"
+        tvBottom.text = "${record.eventStr}  ${record.descriptionStr}"
 
         return row
     }
