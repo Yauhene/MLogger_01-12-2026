@@ -149,3 +149,30 @@ fun logSave(context: Context, fileName: String, str: String, module: String) {
             prLog("PATH = file.absolutePath", fileUser.absolutePath)
         }
     }
+/**
+ * Функция сохранения основных параметров
+ * @param mark - указание на вариант сохранения
+ * "save" - при сохранении основных параметров и создания копии mlogger.txt в папке пользователя
+ * "clear" - при очистке коллекции записей
+ */
+fun saveAll(activity: MainActivity, config: ConfigStore, mark: String, date: String) {
+    var item = mark
+    var newFileNameTxt = "mlogger_${date}.txt"
+prLog("*** fun saveAll ***")
+    when(item)  {
+        "add" -> {
+            uploadTo(activity, "mlogger.txt", activity.array_of_records)
+            toJson(activity, config,"mlogger.cfg" )
+        }
+        "save" -> {
+            uploadTo(activity, "mlogger.txt", activity.array_of_records)
+            uploadTo(activity, "mlogger_${date}.txt", activity.array_of_records)
+            toJson(activity, config,"mlogger.cfg" )
+        }
+        "clear" -> {
+            uploadTo(activity, "mlogger.clr", activity.array_of_records)
+            uploadTo(activity, "mlogger.txt", activity.array_of_records)
+            toJson(activity, config,"mlogger.cfg" )
+        }
+    }
+}

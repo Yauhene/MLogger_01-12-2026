@@ -68,6 +68,7 @@ layout="@layout/header_work_activity" />
             app:layout_columnSpan="2"
             app:layout_columnWeight="2"
             app:layout_gravity="fill_horizontal"
+            android:minWidth="0dp"
             app:layout_row="0"
             tools:visibility="visible" />
 
@@ -81,6 +82,7 @@ layout="@layout/header_work_activity" />
             app:layout_columnSpan="1"
             app:layout_columnWeight="1"
             app:layout_gravity="fill_horizontal"
+            android:minWidth="0dp"
             app:layout_row="0" />
 
         <Button
@@ -93,6 +95,7 @@ layout="@layout/header_work_activity" />
             app:layout_columnSpan="1"
             app:layout_columnWeight="1"
             app:layout_gravity="fill_horizontal"
+            android:minWidth="0dp"
             app:layout_row="0" />
 
         <!--        Второй ряд кнопок-->
@@ -106,6 +109,7 @@ layout="@layout/header_work_activity" />
             app:layout_columnSpan="2"
             app:layout_columnWeight="2"
             app:layout_gravity="fill_horizontal"
+            android:minWidth="0dp"
             app:layout_row="1" />
 
         <Button
@@ -118,6 +122,7 @@ layout="@layout/header_work_activity" />
             app:layout_columnSpan="2"
             app:layout_columnWeight="2"
             app:layout_gravity="fill_horizontal"
+            android:minWidth="0dp"
             app:layout_row="1" />
 
         <!--        Третий ряд кнопок-->
@@ -131,6 +136,7 @@ layout="@layout/header_work_activity" />
             app:layout_columnSpan="2"
             app:layout_columnWeight="2"
             app:layout_gravity="fill_horizontal"
+            android:minWidth="0dp"
             app:layout_row="2" />
 
         <Button
@@ -143,6 +149,7 @@ layout="@layout/header_work_activity" />
             app:layout_columnSpan="1"
             app:layout_columnWeight="1"
             app:layout_gravity="fill_horizontal"
+            android:minWidth="0dp"
             app:layout_row="2" />
 
         <Button
@@ -155,6 +162,7 @@ layout="@layout/header_work_activity" />
             app:layout_columnSpan="1"
             app:layout_columnWeight="1"
             app:layout_gravity="fill_horizontal"
+            android:minWidth="0dp"
             app:layout_row="2" />
 
         <!--        Четвертый ряд кнопок-->
@@ -162,11 +170,12 @@ layout="@layout/header_work_activity" />
             android:id="@+id/butArrived"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:minWidth="0dp"
             android:text="Прибыл"
-            android:textSize="16sp"
+            android:textSize="14sp"
             app:layout_column="0"
-            app:layout_columnSpan="2"
-            app:layout_columnWeight="2"
+            app:layout_columnSpan="1"
+            app:layout_columnWeight="1"
             app:layout_gravity="fill_horizontal"
             app:layout_row="3" />
 
@@ -174,11 +183,38 @@ layout="@layout/header_work_activity" />
             android:id="@+id/butGone"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:minWidth="0dp"
             android:text="Убыл"
-            android:textSize="16sp"
+            android:textSize="14sp"
+            app:layout_column="1"
+            app:layout_columnSpan="1"
+            app:layout_columnWeight="1"
+            app:layout_gravity="fill_horizontal"
+            app:layout_row="3" />
+
+        <Button
+            android:id="@+id/butRrd"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minWidth="0dp"
+            android:text="РРД"
+            android:textSize="14sp"
             app:layout_column="2"
-            app:layout_columnSpan="2"
-            app:layout_columnWeight="2"
+            app:layout_columnSpan="1"
+            app:layout_columnWeight="1"
+            app:layout_gravity="fill_horizontal"
+            app:layout_row="3" />
+
+        <Button
+            android:id="@+id/butKm"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minWidth="0dp"
+            android:text="КМ"
+            android:textSize="14sp"
+            app:layout_column="3"
+            app:layout_columnSpan="1"
+            app:layout_columnWeight="1"
             app:layout_gravity="fill_horizontal"
             app:layout_row="3" />
 

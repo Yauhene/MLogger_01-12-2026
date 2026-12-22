@@ -22,6 +22,7 @@ import java.util.Locale
 
 class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelectedListener {
     private lateinit var adapter: RecordAdapter
+    lateinit var configStore: ConfigStore
 
     var array_of_records = ArrayList<RecordString>() // массив RecordString
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -71,19 +72,6 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         val etMultiLine = findViewById<MyEditText>(R.id.etMultiLine) // переменная поля ввода
         val butAdd = findViewById<Button>(R.id.butAdd) // переменная кнопки "Добавить"
 
-//        Тест. Проверка функции strParser(str: String?):RecordString
-//        var testString = "28-11-2026, 11:03, 154324км  П#76543 приб"
-//        etMultiLine.setText(testString)
-//        var testRecordString = strParser(testString).toString()
-//        strParser("11:01", "19:12:2026",testString)
-
-// ВРЕМЕННО. написание обработчиков текстовых кнопок
-//        writeMeButton(this,"butArrived", "butArrived","прибыл")
-//        writeMeButton(this,"butGone", "butGone","убыл")
-
-        // завершение, ВРЕМЕННО. написание обработчиков текстовых кнопок
-
-
         // Обработчик нажатия кнопки "Добавить"
         butAdd.setOnClickListener {
             prLog("*** Нажата кнопка 'Добавить' ****************")
@@ -107,8 +95,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                     array_of_records.add(0, elRs)
                     updateList()
                     configStore = collectConfigData(array_of_records)
-                    toJson(this, configStore, "mlogger.cfg")
-                    uploadTo(this, "mlogger.txt", array_of_records)
+                    saveAll(this, configStore, "add", dateStr)
                     printRecordString(elRs)
                     etMultiLine.setBackgroundColor(Color.YELLOW)
                     // Очистка поля
@@ -135,9 +122,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                 updateList()
                 configStore = collectConfigData(array_of_records)
                 prLog("Отработал configStore = collectConfigData(array_of_records)")
-                toJson(this, configStore, "mlogger.cfg")
-                prLog("Отработало toJson(this, configStore, \"mlogger.cfg\")")
-                uploadTo(this, "mlogger.txt", array_of_records)
+                saveAll(this, configStore, "add", dateStr)
 
 //                printRecordString(elRs)
                 pressCount = 0
@@ -161,17 +146,15 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 
 // Добавляем запись в массив записей
             array_of_records.add(0, elRs)
-            uploadTo(this, "mlogger.txt", array_of_records)
+
             // Очистка поля
             etMultiLine.text?.clear()
-
             updateList()
-
             printRecordString(elRs)
             printArray_of_String(array_of_records)
-
             configStore = collectConfigData(array_of_records)
-            toJson(this, configStore, "mlogger.cfg")
+            saveAll(this, configStore, "add", dateStr)
+            saveAll(this, configStore, "add", dateStr)
             printConfigStore(configStore)
         }
 //======= Обработчик клавиши Enter, завершение
@@ -257,13 +240,34 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             etMultiLine.setText(text)
             etMultiLine.setSelection(etMultiLine.text!!.length)
         }
-// завершение. Обработчик нажатия кнопки 'прибыл' butArrived"
+// завершение. Обработчик нажатия кнопки 'прибыл' butGone"
         // Обработчик нажатия кнопки 'убыл' (butGone)
         val butGone = findViewById<Button>(R.id.butGone)
         butGone.setOnClickListener {
             prLog("*************** butGone  *******")
             var text: String = etMultiLine.text.toString()
             text = text + " убыл"
+            etMultiLine.setText(text)
+            etMultiLine.setSelection(etMultiLine.text!!.length)
+        }
+// завершение. Обработчик нажатия кнопки 'РРД' butRrd"
+        // завершение. Обработчик нажатия кнопки 'конец' butEnd"
+        // Обработчик нажатия кнопки 'прибыл' (butArrived)
+        val butRrd = findViewById<Button>(R.id.butRrd)
+        butRrd.setOnClickListener {
+            prLog("*************** butArrived  *******")
+            var text: String = etMultiLine.text.toString()
+            text = text + " ррд"
+            etMultiLine.setText(text)
+            etMultiLine.setSelection(etMultiLine.text!!.length)
+        }
+// завершение. Обработчик нажатия кнопки 'км' (butKm)"
+        // Обработчик нажатия кнопки 'км' (butKm)
+        val butKm = findViewById<Button>(R.id.butKm)
+        butKm.setOnClickListener {
+            prLog("*************** butKm  *******")
+            var text: String = etMultiLine.text.toString()
+            text = text + " км"
             etMultiLine.setText(text)
             etMultiLine.setSelection(etMultiLine.text!!.length)
         }
@@ -382,23 +386,24 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
      * Функция-листенер, возвращающая id выбранной опции меню nav_view
      */
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
+        val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+        val dateStr = dateFormat.format(Date())
 
         when(item.itemId) {
 
             R.id.id_save -> {
-                uploadTo(this, "mlogger.clr", array_of_records)
                 Toast.makeText(this, "Pressed id_save", Toast.LENGTH_SHORT).show()
+                saveAll(this, configStore,"save", dateStr)
 //                toUserFile(this,collectConfigData(array_of_records),"mlogger.cfg")
             }
             R.id.id_clear -> {
                 Toast.makeText(this, "Pressed id_clear", Toast.LENGTH_SHORT).show()
-                uploadTo(this, "mlogger.clr", array_of_records)
-                uploadTo(this, "mlogger.txt", array_of_records)
-                toJson(this, collectConfigData(array_of_records),"mlogger.cfg" )
+                saveAll(this, configStore,"clear", dateStr)
                 array_of_records.clear()
                 updateList()
 
             } //Toast.makeText(this, "Pressed id_clear", Toast.LENGTH_SHORT).show()
+
         }
         return true
     }
@@ -432,7 +437,7 @@ fun prLog(str: String? = null, value: Any? = null) {
     } else if (value == null) {
         Log.d("TEST", "-----/ $str")
     } else {
-        Log.d("TEST", "-----/ $str = $value")
+        Log.d("TEST", " $str = $value")
     }
 }
 
