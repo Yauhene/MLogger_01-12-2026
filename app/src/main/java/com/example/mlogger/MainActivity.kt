@@ -1,7 +1,10 @@
 package com.example.mlogger
 
+import android.content.Context
+import android.content.Intent
 import android.graphics.Color
 import android.icu.util.TimeZone
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.MenuItem
@@ -14,6 +17,8 @@ import com.example.mlogger.R.id
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import java.sql.Time
 import java.text.SimpleDateFormat
 import java.time.format.DateTimeFormatter
@@ -23,8 +28,11 @@ import java.util.Locale
 class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelectedListener {
     private lateinit var adapter: RecordAdapter
     lateinit var configStore: ConfigStore
+    private var selectedFolderUri: Uri? = null
+    private lateinit var folderPicker: ActivityResultLauncher<Uri?>
 
     var array_of_records = ArrayList<RecordString>() // массив RecordString
+//======= Начало onCreate ==================================================
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 //        enableEdgeToEdge()
@@ -35,7 +43,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         array_of_records = loadFrom(this, "mlogger.txt")
         configStore = checkConfig(this, "mlogger.cfg", array_of_records)
         prLog("array_of_records в самом начале:")
-        printArray_of_String(array_of_records)
+        printArray_of_Records(array_of_records)
 // Временный код, переназначение ID записей
 //        var startIndex = 1 // начальный код
 //
@@ -61,7 +69,28 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
         var timeStr = timeFormat.format(Date())
         var dateStr = dateFormat.format(Date())
+//===== Механизм запуска окна настроек
+        folderPicker = registerForActivityResult(
+            ActivityResultContracts.OpenDocumentTree()
+        ) { uri ->
 
+            if (uri != null) {
+                try {
+                    contentResolver.takePersistableUriPermission(
+                        uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                    )
+
+                    selectedFolderUri = uri
+                    prLog("Выбрана папка: ", uri.toString())
+
+                } catch (e: Exception) {
+                    prLog("Ошибка доступа к папке: ", e.message)
+                }
+            }
+        }
+//===== завершение, Механизм запуска окна настроек
 
         // Проверка от ChatGPT------------------------------
         val now = Date()
@@ -92,9 +121,9 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             if (etMultiLineString.isEmpty()) {
                 etMultiLine.setBackgroundColor(Color.YELLOW)
                 pressCount++
-                prLog("pressCount", pressCount.toString())
+//                prLog("pressCount", pressCount.toString())
                 if (pressCount != 1) {
-                    prLog("Добавляем пустую запись")
+//                    prLog("Добавляем пустую запись")
                     etMultiLineString = "пустая запись"
                     val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
                     array_of_records.add(0, elRs)
@@ -108,45 +137,45 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 
                 }
                 if (pressCount != 2) {
-                    prLog("Добавляем пустую запись")
+//                    prLog("Добавляем пустую запись")
                     etMultiLineString = "пустая запись"
                     val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
                     array_of_records.add(0, elRs)
                     updateList()
                     configStore = collectConfigData(array_of_records)
                     saveAll(this, configStore, "add", dateStr)
-                    printRecordString(elRs)
+//                    printRecordString(elRs)
                     etMultiLine.setBackgroundColor(Color.WHITE)
                     // Очистка поля
                     etMultiLine.text?.clear()
                     pressCount = 0
                 }
             } else {
-                prLog("Добавляем запись")
-                prLog("timeStr", timeStr)
-                prLog("dateStr", dateStr)
-                prLog("etMultiLineString", etMultiLineString)
+//                prLog("Добавляем запись")
+//                prLog("timeStr", timeStr)
+//                prLog("dateStr", dateStr)
+//                prLog("etMultiLineString", etMultiLineString)
                 val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
-                prLog("elRs.id.toString()", elRs.id.toString())
-                prLog("elRs.kmStr", elRs.kmStr)
-                prLog("В обработчике кнопки 'Добавить' создана запись elRs", printRecordString(elRs).toString())
+//                prLog("elRs.id.toString()", elRs.id.toString())
+//                prLog("elRs.kmStr", elRs.kmStr)
+//                prLog("В обработчике кнопки 'Добавить' создана запись elRs", printRecordString(elRs).toString())
 
                 // Очистка поля
                 etMultiLine.text?.clear()
                 etMultiLine.setBackgroundColor(Color.WHITE)
                 array_of_records.add(0, elRs)
-                prLog("После добавления array_of_records.add(0, elRs)")
-                printArray_of_String(array_of_records)
+//                prLog("После добавления array_of_records.add(0, elRs)")
+//                printArray_of_Records(array_of_records)
 
                 updateList()
                 configStore = collectConfigData(array_of_records)
-                prLog("Отработал configStore = collectConfigData(array_of_records)")
+//                prLog("Отработал configStore = collectConfigData(array_of_records)")
                 saveAll(this, configStore, "add", dateStr)
 
 //                printRecordString(elRs)
                 pressCount = 0
             }
-            printArray_of_String(array_of_records)
+//            printArray_of_String(array_of_records)
         }
 // завершение. Обработчик нажатия кнопки "Добавить"
 
@@ -172,12 +201,12 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             // Очистка поля
             etMultiLine.text?.clear()
             updateList()
-            printRecordString(elRs)
-            printArray_of_String(array_of_records)
+//            printRecordString(elRs)
+//            printArray_of_String(array_of_records)
             configStore = collectConfigData(array_of_records)
             saveAll(this, configStore, "add", dateStr)
             saveAll(this, configStore, "add", dateStr)
-            printConfigStore(configStore)
+//            printConfigStore(configStore)
             array_of_records.add(0, elRs)
             etMultiLine.setBackgroundColor(Color.WHITE)
             pressCount = 0
@@ -231,7 +260,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         butPause.setOnClickListener {
             prLog("*************** butPause  *******")
             var text: String = etMultiLine.text.toString()
-            text = text + " пауза"
+            text = text + " пауза "
             etMultiLine.setText(text)
             etMultiLine.setSelection(etMultiLine.text!!.length)
         }
@@ -292,7 +321,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         butKm.setOnClickListener {
             prLog("*************** butKm  *******")
             var text: String = etMultiLine.text.toString()
-            text = text + " км"
+            text = text + " км "
             etMultiLine.setText(text)
             etMultiLine.setSelection(etMultiLine.text!!.length)
         }
@@ -303,15 +332,6 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         var listView: ListView? = null
 
         listView = findViewById(id.lvArray)
-
-//        temporaryPlug(array_of_records)
-//checkConfig()
-
-//        printConfigStore(configStore)
-
-//        arrPrint(array_of_records)
-        //??????? временная процедура заполнения массива
-//        temporaryPlug(array_of_records)
 
         // объявление переменной - меню nav_view
         var nav_view = findViewById<NavigationView>(R.id.nav_view)
@@ -343,7 +363,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 // Сохранение в файл
         prLog("Before saving:")
         prLog("В самом конце:")
-        printArray_of_String(array_of_records)
+        printArray_of_Records(array_of_records)
         printConfigStore(configStore)
         // TEST !!!! Удалить!!!!
 //        array_of_records.clear()
@@ -360,7 +380,6 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
     fun updateList() {
         prLog("fun updateList() *****************************************************")
         adapter.notifyDataSetChanged()
-        prLog("Отработало")
     }
 
     /**
@@ -383,8 +402,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
     /**
      * Функция распечатки в Logcat текущего состояния массива array_of_records
      */
-    fun printArray_of_String(arr: ArrayList<RecordString>) {
-        Log.d("TEST", "================== Распечатка из fun arrPrint()  =================================")
+    fun printArray_of_Records(arr: ArrayList<RecordString>) {
+        Log.d("TEST", "================== Распечатка из fun printArray_of_Records()  =================================")
         Log.d("TEST", "Size of array_of_records = ${arr.size}")
         for (i in arr.indices) {
             Log.d("TEST", "i = $i --> "
@@ -396,16 +415,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                     + "${arr.get(i).eventStr.toString()}, "
                     + "${arr.get(i).descriptionStr.toString()}, "
             )
-
         }
-
-        Log.d("TEST", "================== Конец распечатки ============================")
     }
-
-    /**
-     * Функция преобразования строки в объект RecordString
-     */
-
 
     /**
      * Функция-листенер, возвращающая id выбранной опции меню nav_view
@@ -428,6 +439,17 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                 updateList()
 
             } //Toast.makeText(this, "Pressed id_clear", Toast.LENGTH_SHORT).show()
+            R.id.id_settings -> {
+                Toast.makeText(this, "Pressed id_settings", Toast.LENGTH_SHORT).show()
+                var userConf = loadUserConfig(this)
+                prLog("userConf.userFolderUri: ", userConf!!.userFolderUri)
+                prLog("userConf.userFileName: ",userConf.userFileName)
+                prLog("userConf.folderName: ",userConf.folderName)
+                prLog("userConf.extensionFileName: ", userConf.extensionFileName)
+                showUserSettings(this)
+
+
+            }
 
         }
         return true
@@ -455,6 +477,17 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 //        Log.d("TEST", "///////  закончили перобразовывать в строку")
         return strArr
     }
+
+/**
+ * Функция вызова окна настроек
+ */
+private fun showUserSettings(context: Context) {
+    val userConf = loadUserConfig(context)
+
+    folderPicker.launch(null)
+
+    // Здесь создаём и показываем окно настроек
+}
 }
 fun prLog(str: String? = null, value: Any? = null) {
     if (str == null && value == null) {

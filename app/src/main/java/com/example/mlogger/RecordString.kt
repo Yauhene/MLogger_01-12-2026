@@ -27,6 +27,9 @@ fun printRecordString(rs: RecordString) {
     prLog()
 }
 
+/**
+ * Функция преобразования строки в объект RecordString
+ */
 fun createRecordString(
     dateStr: String, timeStr: String, kmStr: String,
     rrdStr: String?, eventStr: String, descriptionStr: String

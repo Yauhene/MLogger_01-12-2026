@@ -9,6 +9,10 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import android.net.Uri
+import android.content.Intent
+import android.widget.*
+import androidx.activity.result.contract.ActivityResultContracts
 
 /**
  * Функция сохранения массива в текстовый файл
@@ -174,5 +178,47 @@ prLog("*** fun saveAll ***")
             uploadTo(activity, "mlogger.txt", activity.array_of_records)
             toJson(activity, config,"mlogger.cfg" )
         }
+    }
+}
+/**
+ * Функция получения конфигурации пользователя из файла
+ */
+
+    fun loadUserConfig(context: Context): UserConfig? {
+        val file = File(context.filesDir, "mlogger.usr")
+
+        if (!file.exists()) {
+            prLog("Файл пользовательской конфигурации отсутствует")
+            prLog("А нету файла-то...")
+
+        }
+        return try {
+            val foldN = "MLogger"
+            var fileNam = "mlogger"
+            var filExt = ".txt"
+            var usFoldUri = ""
+            val conf = UserConfig(foldN, fileNam, filExt,usFoldUri)
+            return conf
+            val jsonString = file.readText()
+            Gson().fromJson(jsonString, UserConfig::class.java)
+        } catch (e: Exception) {
+            prLog("Ошибка чтения UserConfig: ${e.message}")
+            null
+        }
+    }
+
+/**
+ * Функция сохранения конфигурации пользователя в файл
+ */
+fun uploadUserConfig(context: Context,conf: UserConfig) {
+    val fileName: String = "mlogger.usr"
+    val gson = Gson()
+    val jsonString = gson.toJson(conf)
+//    prLog("готовая строка JSON jsonString   ", jsonString)
+    val file = File(context.filesDir, fileName)
+    file.writeText(jsonString)
+    if (context.getFileStreamPath(fileName).exists()) {
+        prLog("файл mlogger.usr существует: ")
+        prLog("PATH = file.absolutePath", file.absolutePath)
     }
 }

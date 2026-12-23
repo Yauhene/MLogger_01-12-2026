@@ -139,7 +139,6 @@ fun toJson(context: Context,conf: ConfigStore, fileName: String) {
         prLog("файл mlogger.cfg существует: ")
         prLog("PATH = file.absolutePath", file.absolutePath)
     }
-//    val fileUser = File(context.filesDir,"/storage/emulated/0/Download/mlogger.cfg")
 //    fileUser.writeText(jsonString)
 }
 

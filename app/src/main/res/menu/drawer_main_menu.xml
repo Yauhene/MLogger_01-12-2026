@@ -10,14 +10,19 @@
             android:id="@+id/id_clear"
             android:icon="@android:drawable/ic_notification_clear_all"/>
     </group>
-<!--    <item android:title="Category 2">-->
-<!--        <menu>-->
-<!--            <item android:title="@string/save"-->
-<!--                android:id="@+id/id_s"-->
-<!--                android:icon="@android:drawable/ic_menu_save"/>-->
-<!--            <item android:title="@string/clear"-->
-<!--                android:id="@+id/id_c"-->
-<!--                android:icon="@android:drawable/ic_notification_clear_all"/>-->
-<!--        </menu>-->
-<!--    </item>-->
+
+    <group android:checkableBehavior="single">
+        <item android:title=""> android:title="Group 2">
+        <menu>
+            <item
+                android:id="@+id/id_settings"
+                android:icon="@android:drawable/ic_menu_preferences"
+                android:title="@string/settings"
+                android:visible="true"/>
+        </menu>
+        </item>
+
+    </group>
+
+
 </menu>

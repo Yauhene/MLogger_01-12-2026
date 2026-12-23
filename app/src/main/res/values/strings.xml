@@ -2,5 +2,6 @@
     <string name="app_name">MLogger</string>
     <string name="save">Сохранить</string>
     <string name="clear">Очистить</string>
+    <string name="settings">Настройки</string>
 
 </resources>
