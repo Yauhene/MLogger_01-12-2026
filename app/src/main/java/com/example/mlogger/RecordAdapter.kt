@@ -9,7 +9,8 @@ import android.widget.TextView
 
 class RecordAdapter(
     context: Context,
-    private val records: ArrayList<RecordString>
+    private val records: ArrayList<RecordString>,
+    var firstStr: String = ""
 ) : ArrayAdapter<RecordString>(
     context,
     R.layout.item_record,
@@ -30,8 +31,16 @@ class RecordAdapter(
 
         val record = records[position]
 
+
         // Верхняя строка
-        tvTop.text = "id: ${record.id}  ${record.timeStr}  ${record.kmStr}  ${record.rrdStr.orEmpty()}"
+        firstStr = "id: ${record.id}  ${record.timeStr} "
+        if (record.kmStr.isNotEmpty() == true) {
+            firstStr = firstStr + " ${record.kmStr} км,"
+        }
+        if (record.rrdStr?.isNotEmpty() == true) {
+            firstStr = firstStr + "  ррд:${record.rrdStr.orEmpty()}, "
+        }
+        tvTop.text = firstStr
 
         // Нижняя строка
         tvBottom.text = "${record.eventStr}  ${record.descriptionStr}"

@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Context.MODE_APPEND
 import android.content.Context.MODE_PRIVATE
 import android.net.Uri
+import android.util.Log
 import androidx.documentfile.provider.DocumentFile
 import com.google.gson.Gson
 import java.io.File
@@ -158,6 +159,8 @@ fun logSave(context: Context, fileName: String, str: String, module: String) {
  * "clear" - при очистке коллекции записей
  */
 fun saveAll(activity: MainActivity, config: ConfigStore, user_conf: UserConfig, mark: String, date: String) {
+    val fileName =
+        "${user_conf.userFileName}_${date}${user_conf.extensionFileName}"
     var item = mark
     var newFileNameTxt = "mlogger_${date}.txt"
 prLog("*** fun saveAll ***")
@@ -170,8 +173,7 @@ prLog("*** fun saveAll ***")
             uploadTo(activity, "mlogger.bak", activity.array_of_records)
             uploadTo(activity, "mlogger.txt", activity.array_of_records)
             printUserConfig(user_conf)
-            val fileName =
-                "${user_conf.userFileName}_${date}${user_conf.extensionFileName}"
+
             uploadToUserFolder(
                 activity,
                 user_conf.userFolderUri,
@@ -183,7 +185,8 @@ prLog("*** fun saveAll ***")
         }
         "clear" -> {
 
-            uploadTo(activity, "mlogger.clr", activity.array_of_records)
+
+//            uploadTo(activity, "mlogger.clr", activity.array_of_records)
             uploadTo(activity, "mlogger.txt", activity.array_of_records)
             toJson(activity, config,"mlogger.cfg" )
         }
@@ -257,4 +260,24 @@ fun uploadToUserFolder(
             writer.newLine()
         }
     } ?: throw IOException("Не удалось открыть поток записи")
+}
+
+/**
+ * Функция вывода списка всех файлов в системной папке
+ */
+fun showFiles(context: Context) {
+    prLog("А чего у нас там в системной папке?")
+    val files = context.filesDir.listFiles()
+
+    if (files == null || files.isEmpty()) {
+        Log.d("TEST", "Папка пуста")
+        return
+    }
+
+    files.forEach { file ->
+        Log.d(
+            "TEST",
+            "${file.name}  |  ${file.length()} bytes"
+        )
+    }
 }

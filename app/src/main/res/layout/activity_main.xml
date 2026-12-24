@@ -25,6 +25,6 @@
         android:fitsSystemWindows="true"
         android:visibility="visible"
         app:headerLayout="@layout/header_main_menu"
-        app:itemIconSize="30dp"
+        app:itemIconSize="40dp"
         app:menu="@menu/drawer_main_menu" />
 </androidx.drawerlayout.widget.DrawerLayout>

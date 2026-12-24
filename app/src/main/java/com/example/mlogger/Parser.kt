@@ -122,6 +122,7 @@ prLog("--- Я тут какую-то херню создал в strParser() ти
  *
  */
 fun kmTest(string_index: Int): String? {
+    prLog("*** kmTest() *****")
     var foundKmStr = false
     var index = string_index
     var str1: String = " "
@@ -134,22 +135,21 @@ fun kmTest(string_index: Int): String? {
             str = str?.replace("km", "км")
             //
             foundKmStr = true  // установка метки о том, что поле километража потенциально найдено
-
+prLog("str", str)
     }
     if (foundKmStr) {
         str1 = str?.substringBefore("км")!!.trim()
         // Проверка на наличие пробела между пробегом и 'км' в исходной строке
         prLog("str1 = ", str1)
         prLog("str1.length = ", str1.length)
-        if (str1.length == 0) {
-
-        } else {
-            if (str1.length >= 0) {
-                str = str1
-            } else {
+        if (str1.length == 0 && index > 0) {
+            str =  strArr?.get(index-1)
+            if (str?.isNotEmpty() == true) {
                 single = false
-                str = strArr?.get(index - 1)
             }
+        } else {
+            str = str1
+        }
 // проверка на наличие только цифр
             if (str?.length != 0)
 //            str = strArr?.get(index - 1)
@@ -160,9 +160,6 @@ fun kmTest(string_index: Int): String? {
                     }
                 }
         }
-
-
-    }
         if (foundKmStr == true) {
             if (single) {
                 arrToDelete?.add(index)
@@ -175,6 +172,7 @@ fun kmTest(string_index: Int): String? {
         } else {
             str = ""
         }
+    prLog("str ",str)
     return str
 }
 /**
@@ -198,7 +196,7 @@ fun RrdTest(string_index: Int) : String {
 
 //    prLog("arrToDelete:", arrToDelete.toString())
 //    str = "Ррд0:12"
-    str = str.lowercase()
+    str = str.lowercase().trim()
     if (str.contains("ррд") && str.length > 3) {
 
         str = str.substringAfter("ррд")
@@ -245,6 +243,7 @@ fun RrdTest(string_index: Int) : String {
 
 //    prLog("arrToDelete:", arrToDelete.toString())
      // Проверка на наличие символов "ррд, завершение"
+    prLog("s ",s)
     return s
 }
 

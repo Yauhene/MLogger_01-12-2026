@@ -22,3 +22,15 @@ class UserConfig(
     var extensionFileName: String = ".txt",
     var userFolderUri: String = ""
 )
+/**
+ * Тестовая функция обнуления настроек пользователя
+ */
+fun killUser(context: Context,userConf: UserConfig){
+    prLog("*** killUser() *****")
+    //!!!!!!!!  Костыль
+
+    userConf.userFolderUri = ""
+    uploadUserConfig(context, userConf)
+
+//!!!!!!!!  завершение, Костыль
+}

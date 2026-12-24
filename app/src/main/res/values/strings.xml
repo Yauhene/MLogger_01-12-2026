@@ -3,5 +3,6 @@
     <string name="save">Сохранить</string>
     <string name="clear">Очистить</string>
     <string name="settings">Настройки</string>
+    <string name="kill_user">Замочи юзера !!!</string>
 
 </resources>

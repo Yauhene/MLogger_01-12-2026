@@ -19,6 +19,11 @@
                 android:icon="@android:drawable/ic_menu_preferences"
                 android:title="@string/settings"
                 android:visible="true"/>
+            <item
+                android:id="@+id/kill_user"
+                android:icon="?attr/actionModeCutDrawable"
+                android:title="@string/kill_user"
+                android:visible="true" />
         </menu>
         </item>
 
