@@ -15,13 +15,7 @@ import java.io.File
  *  * добавляется дата и расширение, типа fileName = "${userFileName}_${dataStr}${extensionFileName}"
  *  @param extensionFileName - расширение файла
  */
-//class UserConfig(
-//    val folderName: String = "MLogger",
-//    val fileName: String = "mlogger.usr",
-//    var userFolderUri: String = ""
-//)
 
-// Новая версия
 class UserConfig(
     val folderName: String = "MLogger",
     var userFileName: String = "mlogger",

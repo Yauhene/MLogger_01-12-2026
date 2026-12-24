@@ -3,31 +3,29 @@ package com.example.mlogger
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
-import android.icu.util.TimeZone
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.MenuItem
-import android.widget.ArrayAdapter
 import android.widget.ListView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import com.google.android.material.navigation.NavigationView
 import com.example.mlogger.R.id
 import android.widget.Button
-import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import java.sql.Time
+import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
 import java.text.SimpleDateFormat
-import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
 class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelectedListener {
     private lateinit var adapter: RecordAdapter
     lateinit var configStore: ConfigStore
+    lateinit var userConf: UserConfig
     private var selectedFolderUri: Uri? = null
     private lateinit var folderPicker: ActivityResultLauncher<Uri?>
 
@@ -44,14 +42,6 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         configStore = checkConfig(this, "mlogger.cfg", array_of_records)
         prLog("array_of_records в самом начале:")
         printArray_of_Records(array_of_records)
-// Временный код, переназначение ID записей
-//        var startIndex = 1 // начальный код
-//
-//        for (rev in array_of_records.size-1 downTo  0) {
-//            array_of_records[rev].id = rev + 1
-//        }
-//        arrPrint(array_of_records)
-        // завершение, Временный код, переназначение ID записей
 
 
 
@@ -69,6 +59,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
         var timeStr = timeFormat.format(Date())
         var dateStr = dateFormat.format(Date())
+
 //===== Механизм запуска окна настроек
         folderPicker = registerForActivityResult(
             ActivityResultContracts.OpenDocumentTree()
@@ -84,6 +75,14 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 
                     selectedFolderUri = uri
                     prLog("Выбрана папка: ", uri.toString())
+                    userConf.userFolderUri = uri.toString()
+                    uploadUserConfig(this, userConf)
+
+                    val testConf = loadUserConfig(this)!!
+                    prLog("Проверка чтения из файла:")
+                    printUserConfig(testConf)
+//                    prLog("Конфигурация пользователя после вызова окна выбора папки:")
+//                    printUserConfig(userConf)
 
                 } catch (e: Exception) {
                     prLog("Ошибка доступа к папке: ", e.message)
@@ -129,7 +128,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                     array_of_records.add(0, elRs)
                     updateList()
                     configStore = collectConfigData(array_of_records)
-                    saveAll(this, configStore, "add", dateStr)
+                    saveAll(this, configStore, userConf,"add", dateStr)
                     printRecordString(elRs)
                     etMultiLine.setBackgroundColor(Color.YELLOW)
                     // Очистка поля
@@ -143,7 +142,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                     array_of_records.add(0, elRs)
                     updateList()
                     configStore = collectConfigData(array_of_records)
-                    saveAll(this, configStore, "add", dateStr)
+                    saveAll(this, configStore, userConf,"add", dateStr)
 //                    printRecordString(elRs)
                     etMultiLine.setBackgroundColor(Color.WHITE)
                     // Очистка поля
@@ -170,7 +169,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                 updateList()
                 configStore = collectConfigData(array_of_records)
 //                prLog("Отработал configStore = collectConfigData(array_of_records)")
-                saveAll(this, configStore, "add", dateStr)
+                saveAll(this, configStore,userConf, "add", dateStr)
 
 //                printRecordString(elRs)
                 pressCount = 0
@@ -204,8 +203,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 //            printRecordString(elRs)
 //            printArray_of_String(array_of_records)
             configStore = collectConfigData(array_of_records)
-            saveAll(this, configStore, "add", dateStr)
-            saveAll(this, configStore, "add", dateStr)
+            saveAll(this, configStore, userConf,"add", dateStr)
+            saveAll(this, configStore, userConf,"add", dateStr)
 //            printConfigStore(configStore)
             array_of_records.add(0, elRs)
             etMultiLine.setBackgroundColor(Color.WHITE)
@@ -422,31 +421,39 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
      * Функция-листенер, возвращающая id выбранной опции меню nav_view
      */
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
+        var drawerLayout = findViewById<DrawerLayout>(R.id.drawerLayout)
+        drawerLayout.closeDrawer(GravityCompat.START)
         val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
-        val dateStr = dateFormat.format(Date())
+        var dateStr = dateFormat.format(Date())
 
         when(item.itemId) {
 
             R.id.id_save -> {
                 Toast.makeText(this, "Pressed id_save", Toast.LENGTH_SHORT).show()
-                saveAll(this, configStore,"save", dateStr)
+
+                    userConf = loadUserConfig(this)!!
+
+                dateStr = dateFormat.format(Date()).toString()
+
+                saveAll(this, configStore,userConf,"save", dateStr)
 //                toUserFile(this,collectConfigData(array_of_records),"mlogger.cfg")
             }
             R.id.id_clear -> {
                 Toast.makeText(this, "Pressed id_clear", Toast.LENGTH_SHORT).show()
-                saveAll(this, configStore,"clear", dateStr)
+                saveAll(this, configStore,userConf,"clear", dateStr)
                 array_of_records.clear()
                 updateList()
 
             } //Toast.makeText(this, "Pressed id_clear", Toast.LENGTH_SHORT).show()
             R.id.id_settings -> {
                 Toast.makeText(this, "Pressed id_settings", Toast.LENGTH_SHORT).show()
-                var userConf = loadUserConfig(this)
-                prLog("userConf.userFolderUri: ", userConf!!.userFolderUri)
-                prLog("userConf.userFileName: ",userConf.userFileName)
-                prLog("userConf.folderName: ",userConf.folderName)
-                prLog("userConf.extensionFileName: ", userConf.extensionFileName)
-                showUserSettings(this)
+                userConf = loadUserConfig(this)!!
+
+                prLog("Имеем такую конфигурацию пользователя:")
+                printUserConfig(userConf)
+
+                showUserSettings(this) // Вызываем окно выбора папки
+
 
 
             }
@@ -481,13 +488,28 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 /**
  * Функция вызова окна настроек
  */
+
 private fun showUserSettings(context: Context) {
+    prLog("*** showUserSettings() *********")
     val userConf = loadUserConfig(context)
 
     folderPicker.launch(null)
 
+
     // Здесь создаём и показываем окно настроек
 }
+}
+
+/**
+ * Функция распечатки конфигурации пользователя
+ */
+fun printUserConfig(confU: UserConfig?) {
+    var userConf = confU
+    prLog("Содержимое UserConfig: --------------------------------------------")
+    prLog("userConf.userFolderUri: ", userConf!!.userFolderUri)
+    prLog("userConf.userFileName: ",userConf.userFileName)
+    prLog("userConf.folderName: ",userConf.folderName)
+    prLog("userConf.extensionFileName: ", userConf.extensionFileName)
 }
 fun prLog(str: String? = null, value: Any? = null) {
     if (str == null && value == null) {

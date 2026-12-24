@@ -3,16 +3,14 @@ package com.example.mlogger
 import android.content.Context
 import android.content.Context.MODE_APPEND
 import android.content.Context.MODE_PRIVATE
-import android.widget.Button
+import android.net.Uri
+import androidx.documentfile.provider.DocumentFile
 import com.google.gson.Gson
 import java.io.File
+import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import android.net.Uri
-import android.content.Intent
-import android.widget.*
-import androidx.activity.result.contract.ActivityResultContracts
 
 /**
  * Функция сохранения массива в текстовый файл
@@ -159,21 +157,32 @@ fun logSave(context: Context, fileName: String, str: String, module: String) {
  * "save" - при сохранении основных параметров и создания копии mlogger.txt в папке пользователя
  * "clear" - при очистке коллекции записей
  */
-fun saveAll(activity: MainActivity, config: ConfigStore, mark: String, date: String) {
+fun saveAll(activity: MainActivity, config: ConfigStore, user_conf: UserConfig, mark: String, date: String) {
     var item = mark
     var newFileNameTxt = "mlogger_${date}.txt"
 prLog("*** fun saveAll ***")
-    when(item)  {
+    when(mark)  {
         "add" -> {
             uploadTo(activity, "mlogger.txt", activity.array_of_records)
             toJson(activity, config,"mlogger.cfg" )
         }
         "save" -> {
+            uploadTo(activity, "mlogger.bak", activity.array_of_records)
             uploadTo(activity, "mlogger.txt", activity.array_of_records)
-            uploadTo(activity, "mlogger_${date}.txt", activity.array_of_records)
+            printUserConfig(user_conf)
+            val fileName =
+                "${user_conf.userFileName}_${date}${user_conf.extensionFileName}"
+            uploadToUserFolder(
+                activity,
+                user_conf.userFolderUri,
+                fileName,
+                activity.array_of_records
+            )
+
             toJson(activity, config,"mlogger.cfg" )
         }
         "clear" -> {
+
             uploadTo(activity, "mlogger.clr", activity.array_of_records)
             uploadTo(activity, "mlogger.txt", activity.array_of_records)
             toJson(activity, config,"mlogger.cfg" )
@@ -184,33 +193,31 @@ prLog("*** fun saveAll ***")
  * Функция получения конфигурации пользователя из файла
  */
 
-    fun loadUserConfig(context: Context): UserConfig? {
-        val file = File(context.filesDir, "mlogger.usr")
+fun loadUserConfig(context: Context): UserConfig {
+    val file = File(context.filesDir, "mlogger.usr")
 
-        if (!file.exists()) {
-            prLog("Файл пользовательской конфигурации отсутствует")
-            prLog("А нету файла-то...")
+    prLog("*** loadUserConfig() ***")
 
-        }
-        return try {
-            val foldN = "MLogger"
-            var fileNam = "mlogger"
-            var filExt = ".txt"
-            var usFoldUri = ""
-            val conf = UserConfig(foldN, fileNam, filExt,usFoldUri)
-            return conf
-            val jsonString = file.readText()
-            Gson().fromJson(jsonString, UserConfig::class.java)
-        } catch (e: Exception) {
-            prLog("Ошибка чтения UserConfig: ${e.message}")
-            null
-        }
+    if (!file.exists()) {
+        prLog("Файл пользовательской конфигурации отсутствует")
+        return UserConfig()
     }
+
+    return try {
+        val jsonString = file.readText()
+        Gson().fromJson(jsonString, UserConfig::class.java) ?: UserConfig()
+
+    } catch (e: Exception) {
+        prLog("Ошибка чтения UserConfig: ${e.message}")
+        UserConfig()
+    }
+}
 
 /**
  * Функция сохранения конфигурации пользователя в файл
  */
-fun uploadUserConfig(context: Context,conf: UserConfig) {
+fun uploadUserConfig(context: Context, conf: UserConfig?) {
+    prLog("*** uploadUserConfig() *************")
     val fileName: String = "mlogger.usr"
     val gson = Gson()
     val jsonString = gson.toJson(conf)
@@ -221,4 +228,33 @@ fun uploadUserConfig(context: Context,conf: UserConfig) {
         prLog("файл mlogger.usr существует: ")
         prLog("PATH = file.absolutePath", file.absolutePath)
     }
+}
+/**
+ * Функция записи файла в папку, определенную пользователем
+ */
+fun uploadToUserFolder(
+    context: Context,
+    folderUriString: String,
+    fileName: String,
+    arr: ArrayList<RecordString>
+) {
+    val folderUri = Uri.parse(folderUriString)
+    val folder = DocumentFile.fromTreeUri(context, folderUri)
+        ?: throw IOException("Не удалось получить папку")
+
+    val file = folder.createFile("text/plain", fileName)
+        ?: throw IOException("Не удалось создать файл")
+
+    context.contentResolver.openOutputStream(file.uri)?.bufferedWriter()?.use { writer ->
+
+        for (i in (arr.size - 1) downTo 0) {
+            val item = arr[i]
+
+            writer.write(
+                "${item.id};${item.dateStr};${item.timeStr};${item.kmStr};" +
+                        "${item.rrdStr};${item.eventStr};${item.descriptionStr}"
+            )
+            writer.newLine()
+        }
+    } ?: throw IOException("Не удалось открыть поток записи")
 }
