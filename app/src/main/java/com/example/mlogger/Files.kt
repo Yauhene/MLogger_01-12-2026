@@ -18,20 +18,20 @@ import java.util.Locale
  */
 fun uploadTo(context: Context, fileName: String, arr: ArrayList<RecordString>) {
 
-    prLog("uploadTo: START")
-    prLog("uploadTo: arr.size = ${arr.size}")
-    prLog("uploadTo: открываем файл $fileName")
+//    prLog("uploadTo: START")
+//    prLog("uploadTo: arr.size = ${arr.size}")
+//    prLog("uploadTo: открываем файл $fileName")
 
     try {
         context.openFileOutput(fileName, Context.MODE_PRIVATE)
             .bufferedWriter().use { writer ->
 
-                prLog("uploadTo: файл открыт")
+//                prLog("uploadTo: файл открыт")
 
                 for (i in (arr.size - 1) downTo 0) {
                     val item = arr[i]
 
-                    prLog("uploadTo: index=$i, id=${item.id}")
+//                    prLog("uploadTo: index=$i, id=${item.id}")
 
                     writer.write(
                         "${item.id};${item.dateStr};${item.timeStr};${item.kmStr};" +
@@ -41,7 +41,7 @@ fun uploadTo(context: Context, fileName: String, arr: ArrayList<RecordString>) {
                 }
             }
 
-        prLog("uploadTo: SUCCESS")
+//        prLog("uploadTo: SUCCESS")
 
     } catch (e: Exception) {
         prLog("uploadTo ERROR: ${e.javaClass.name}")
@@ -68,7 +68,7 @@ fun loadFrom(context: Context, fileName: String): ArrayList<RecordString> {
             if (line == null) break
 
             arr.add(0,parsAndPut(line))
-            printRecordString(parsAndPut(line))
+//            printRecordString(parsAndPut(line))
         }
 
         arr
@@ -89,7 +89,7 @@ fun loadFrom(context: Context, fileName: String): ArrayList<RecordString> {
             arr.get(5).trim(),
             arr.get(6).trim())
 
-        prLog("rStr", printRecordString(rStr))
+//        prLog("rStr", printRecordString(rStr))
         return rStr
     }
 /**
@@ -148,8 +148,8 @@ fun logSave(context: Context, fileName: String, str: String, module: String) {
         val fileUser = File(context.filesDir,"/storage/emulated/0/Download/mlogger.cfg")
         fileUser.writeText(jsonString)
         if (context.getFileStreamPath(fileName).exists()) {
-            prLog("файл mlogger.cnf существует: ")
-            prLog("PATH = file.absolutePath", fileUser.absolutePath)
+//            prLog("файл mlogger.cnf существует: ")
+//            prLog("PATH = file.absolutePath", fileUser.absolutePath)
         }
     }
 /**
@@ -172,7 +172,7 @@ prLog("*** fun saveAll ***")
         "save" -> {
             uploadTo(activity, "mlogger.bak", activity.array_of_records)
             uploadTo(activity, "mlogger.txt", activity.array_of_records)
-            printUserConfig(user_conf)
+//            printUserConfig(user_conf)
 
             uploadToUserFolder(
                 activity,
@@ -220,7 +220,7 @@ fun loadUserConfig(context: Context): UserConfig {
  * Функция сохранения конфигурации пользователя в файл
  */
 fun uploadUserConfig(context: Context, conf: UserConfig?) {
-    prLog("*** uploadUserConfig() *************")
+    prLog("*** fun uploadUserConfig() *************")
     val fileName: String = "mlogger.usr"
     val gson = Gson()
     val jsonString = gson.toJson(conf)
@@ -241,6 +241,7 @@ fun uploadToUserFolder(
     fileName: String,
     arr: ArrayList<RecordString>
 ) {
+    Log.d("TEST", "*** fun uploadToUserFolder() *****")
     val folderUri = Uri.parse(folderUriString)
     val folder = DocumentFile.fromTreeUri(context, folderUri)
         ?: throw IOException("Не удалось получить папку")

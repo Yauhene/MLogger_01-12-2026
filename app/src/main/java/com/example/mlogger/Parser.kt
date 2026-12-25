@@ -6,6 +6,8 @@ import java.util.Date
 var strArr: List<String>? = null
 var arrToDelete: MutableList<Int> = mutableListOf()
 var readnessTable = intArrayOf(0,0,0)
+var summDescriptions: String = ""
+var digitsOk = true
 
 /**
  * Функция парсирования введенной пользователем строки
@@ -59,6 +61,7 @@ fun strParser(time: String, date: String,str: String): RecordString {
         prLog("readnessTable[0]", readnessTable[0])
         // ------ Проверка на пробег ------------
         if (readnessTable[0] != 1) {
+            prLog("readnessTable[0] перед входом в kmTestToo() : ${readnessTable[0].toString()}" )
             kmTest(i).toString().also { tKmStr = it }
                 if(tKmStr.length > 0) {
                     readnessTable[0] = 1
@@ -88,13 +91,15 @@ fun strParser(time: String, date: String,str: String): RecordString {
 //    PrintStrArr(strArr)
 //    PrintStrArr(arr)
     prLog("arrToDelete:", arrToDelete.toString())
+    printArrToDelete()
     var toDel: Int = -1
     for (m in arrToDelete.indices) {
         toDel = arrToDelete[m]
         arr[toDel] = ""
     }
+//    tDescriptionStr = tDescriptionStr + summDescriptions
     for (iii in arr.indices){
-        tDescriptionStr = tDescriptionStr + " " + arr[iii]
+        tDescriptionStr = summDescriptions + tDescriptionStr + " " + arr[iii]
     }
     // ------ Удаление распознанного в StrArr? завершение ------------
 
@@ -121,58 +126,91 @@ prLog("--- Я тут какую-то херню создал в strParser() ти
  * @param wow - метка соответствия одометру (только цифры)
  *
  */
-fun kmTest(string_index: Int): String? {
-    prLog("*** kmTest() *****")
+fun kmTest(string_index: Int): String? { prLog("*** kmTestToo() *****")
     var foundKmStr = false
     var index = string_index
     var str1: String = " "
     var str2: String = " "
     var single = true
-        // Проверка на наличие слов-шаблонов "км" и "km" в исходной строке
+    var summDescriptions: String = ""
+    // Проверка на наличие слов-шаблонов "км" и "km" в исходной строке
     var str: String? = strArr?.get(index)!!.lowercase()
-    if ((str?.lowercase()?.contains("км") == true) or ((str?.lowercase()?.contains("km") == true))) {
-            // Приведение "км" и "km" к "км"
-            str = str?.replace("km", "км")
-            //
-            foundKmStr = true  // установка метки о том, что поле километража потенциально найдено
-prLog("str", str)
-    }
-    if (foundKmStr) {
-        str1 = str?.substringBefore("км")!!.trim()
-        // Проверка на наличие пробела между пробегом и 'км' в исходной строке
-        prLog("str1 = ", str1)
-        prLog("str1.length = ", str1.length)
-        if (str1.length == 0 && index > 0) {
-            str =  strArr?.get(index-1)
-            if (str?.isNotEmpty() == true) {
-                single = false
-            }
-        } else {
-            str = str1
-        }
-// проверка на наличие только цифр
-            if (str?.length != 0)
-//            str = strArr?.get(index - 1)
-                for (n in str?.indices!!) {
-                    if (str[n] !in '0'..'9') {
+    if ((str?.contains("км") == true) or ((str?.contains("km") == true))) {
+
+        prLog("!!!! Точка 1 !!!!!")
+        // Приведение "км" и "km" к "км"
+        str = str?.replace("km", "км")?.trim()
+        if (str?.length == 2) {
+            str2 = str
+            if (index > 0) {
+                str = strArr?.get(index - 1)!!
+                if (str.length > 0) {
+                    single = false
+                }
+                foundKmStr = true
+                for (i in 0..str.length-1!!) {
+                    if (!str!![i].isLetter()) {
+                    } else {
+                        summDescriptions = summDescriptions + str
+                        str = ""
                         foundKmStr = false
                         break
                     }
                 }
-        }
-        if (foundKmStr == true) {
-            if (single) {
-                arrToDelete?.add(index)
+
             } else {
+                single = false
+                foundKmStr = false
+                summDescriptions = summDescriptions + str2
+                str = ""
                 arrToDelete?.add(index)
-                arrToDelete?.add(index-1)
+                return str
             }
 
-            readnessTable[0] = 1
         } else {
-            str = ""
+            str = str?.substringBefore("км")!!.trim()
+            if (str.length > 0) {
+                digitsOk = true
+                single = true
+                str?.let {
+                    for (i in it?.indices!!) {
+                        var count: Int = 0
+                        str?.get(i)?.let {
+                            if (it.isDigit()) {
+                                count++
+                            } else {
+                                summDescriptions = summDescriptions + str
+                                str = ""
+                                digitsOk = false
+                                break
+                            }
+                            prLog(" str = ", str)
+                        }
+                    }
+                }
+                if (digitsOk) {
+                    foundKmStr = true
+                }
+
+
+            }
         }
-    prLog("str ",str)
+        if (single && foundKmStr) {
+            prLog("if (single)")
+            arrToDelete?.add(index)
+            readnessTable[0] = 1
+            readnessTable[0] = 1
+
+        }
+        if (!single && foundKmStr) {
+            prLog("if (!single)")
+            arrToDelete?.add(index)
+            arrToDelete?.add(index - 1)
+            readnessTable[0] = 1
+        }
+    } else {
+        str = ""
+    }
     return str
 }
 /**
@@ -183,7 +221,8 @@ prLog("str", str)
 fun RrdTest(string_index: Int) : String {
     prLog("************* RrdTest() *************")
     var i = string_index
-    var str = strArr?.get(i).toString().lowercase()
+    var strIn = strArr?.get(i).toString().lowercase()
+    var str =  strIn
     var strControl: String = ""
     var singleWord = true
     var bingo = false
@@ -196,15 +235,19 @@ fun RrdTest(string_index: Int) : String {
 
 //    prLog("arrToDelete:", arrToDelete.toString())
 //    str = "Ррд0:12"
-    str = str.lowercase().trim()
-    if (str.contains("ррд") && str.length > 3) {
+    strIn = strIn.lowercase().trim()
+    if (strIn.contains("ррд") && str.length > 3) {
+        str = strIn.substringAfter("ррд")
+    }
+    strArr?.size?.minus(1)?.let {
+        if (it > i) {
+            if (str.contains("ррд") && str.length == 3) {
+//        singleWord = false
+                str = strArr?.get(i + 1).toString().lowercase()
+            }
+        }
+    }
 
-        str = str.substringAfter("ррд")
-    }
-    if (str.contains("ррд") && str.length == 3) {
-        singleWord = false
-        str = strArr?.get(i + 1).toString().lowercase()
-    }
     if (str.isNotEmpty()) {
         for (j in str.indices) {
             if (str[j].isDigit()) {
@@ -222,6 +265,10 @@ fun RrdTest(string_index: Int) : String {
         str = "0" + str
         s = str
     }
+    if(oki && strIn.equals("ррд")){
+        prLog("Зашли в (oki && strIn.equals(\"ррд\")")
+        singleWord = false
+    }
 
     if (strControl.equals(template_2)) {
         oki = true
@@ -229,6 +276,7 @@ fun RrdTest(string_index: Int) : String {
     } else {
         s = ""
     }
+
     if (singleWord && oki) {
         arrToDelete.add(i)
         readnessTable[1] = 1
@@ -240,9 +288,10 @@ fun RrdTest(string_index: Int) : String {
         readnessTable[1] = 1
         return s
     }
-
-//    prLog("arrToDelete:", arrToDelete.toString())
-     // Проверка на наличие символов "ррд, завершение"
+    if (singleWord && !oki) {
+        arrToDelete.add(i)
+        return s
+    }
     prLog("s ",s)
     return s
 }
@@ -251,10 +300,11 @@ fun RrdTest(string_index: Int) : String {
  * Функция выделения строки события
  */
 fun EventTest(i: Int) : String {
+    prLog("*** fun EventTest() *****")
     var str = ""
     var sCopy = strArr?.get((i)).toString()
     var bingo = false
-    var arr = listOf("П#", "Р#", "заправка", "пауза")
+    var arr = listOf("П#", "Р#", "заправка", "пауза", "начало_смены", "конец_смены", "граница", "прибыл", "убыл")
 
     for (n in arr.indices) {
         if (sCopy.contains(arr[n])) {
@@ -267,6 +317,8 @@ fun EventTest(i: Int) : String {
         readnessTable[2] = 1
         str = sCopy
     }
+    prLog(" Перед завершением")
+    printArrToDelete()
     return str
 
 }
@@ -399,4 +451,6 @@ fun resetParser() {
     arrToDelete.clear()
     readnessTable.fill(0)
 }
+
+
 

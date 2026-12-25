@@ -254,7 +254,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         butDayOn.setOnClickListener {
             prLog("*************** butDayOn *******")
             var text: String = etMultiLine.text.toString()
-            text = text + " начало смены"
+            text = text + " начало_смены "
             etMultiLine.setText(text)
             etMultiLine.setSelection(etMultiLine.text!!.length)
         }
@@ -263,7 +263,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         butDayOff.setOnClickListener {
             prLog("*************** butDayOff  *******")
             var text: String = etMultiLine.text.toString()
-            text = text + " конец смены"
+            text = text + " конец_смены "
             etMultiLine.setText(text)
             etMultiLine.setSelection(etMultiLine.text!!.length)
         }
@@ -463,11 +463,14 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             }
 
             R.id.id_clear -> {
+                prLog("*** R.id.id_clear ->  *****")
                 Toast.makeText(this, "Pressed id_clear", Toast.LENGTH_SHORT).show()
-                val clearDir = getClearFilesFolder()
+                if (userConf.userFolderUri.isNotBlank()) {
+                    val clearDir = getClearFilesFolder()
 
-                if (clearDir != null) {
-                    saveBackup(dateStr, clearDir)
+                    if (clearDir != null) {
+                        saveBackup(dateStr, clearDir)
+                    }
                 }
                 array_of_records.clear()
                 saveAll(this, configStore, userConf, "clear", dateStr)
@@ -502,9 +505,12 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                 Toast.makeText(this, "Pressed kill_user", Toast.LENGTH_SHORT).show()
                 killUser(this, userConf)
 //                userConf = loadUserConfig(this)!!
+                array_of_records.clear()
+                uploadTo(this, "mlogger.txt", array_of_records)
+                configStore.maxId = 0
+                configStore.listFreight = emptyList()
 
-                prLog("Имеем такую конфигурацию пользователя:")
-                printUserConfig(userConf)
+                updateList()
             }
         }
         return true
@@ -551,6 +557,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
      *Функция объявления подпапки
      */
     fun getClearFilesFolder(): DocumentFile? {
+
+        prLog("*** fun getClearFilesFolder() *****")
         val rootUri = Uri.parse(userConf.userFolderUri)
         val rootDir = DocumentFile.fromTreeUri(this, rootUri)
 
@@ -562,6 +570,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
      *
      */
     fun saveBackup(dateStr: String, clearDir: DocumentFile) {
+
         val file = clearDir?.createFile(
             "text/plain",
             "mlogger_${dateStr}.clr"

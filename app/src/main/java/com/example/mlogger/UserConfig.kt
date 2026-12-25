@@ -28,7 +28,7 @@ class UserConfig(
 fun killUser(context: Context,userConf: UserConfig){
     prLog("*** killUser() *****")
     //!!!!!!!!  Костыль
-
+    maximalId = 0
     userConf.userFolderUri = ""
     uploadUserConfig(context, userConf)
 
