@@ -45,12 +45,13 @@ fun strParser(time: String, date: String,str: String): RecordString {
 
     s = StrPrepar(s)
     prLog("После первичной обработки строки s:", s.toString())
+    arrToDelete.clear()
     strArr = s.split(" ").filter { it.isNotBlank() }.toMutableList()
     var indToDelete: Int = -1
 
     // ========== Общий цикл, пробежка по элементам strArr ==============================
     prLog()
-
+    printArrToDelete()
     prLog("Вход в главный цикл")
 
     for (i in strArr?.indices!!) {
@@ -110,6 +111,11 @@ fun strParser(time: String, date: String,str: String): RecordString {
         tRrdStr,
         tEventStr,
         tDescriptionStr)
+    printReadnessTable()
+    printArrToDelete()
+    prLog("readnessTable в конце strParser():")
+    printReadnessTable()
+    printArrToDelete()
     prLog()
 prLog("--- Я тут какую-то херню создал в strParser() типа объекта записи:")
     prLog(value = printRecordString(rS))
@@ -126,7 +132,7 @@ prLog("--- Я тут какую-то херню создал в strParser() ти
  * @param wow - метка соответствия одометру (только цифры)
  *
  */
-fun kmTest(string_index: Int): String? { prLog("*** kmTestToo() *****")
+fun kmTest(string_index: Int): String? { prLog("*** kmTest() *****")
     var foundKmStr = false
     var index = string_index
     var str1: String = " "
@@ -164,6 +170,9 @@ fun kmTest(string_index: Int): String? { prLog("*** kmTestToo() *****")
                 summDescriptions = summDescriptions + str2
                 str = ""
                 arrToDelete?.add(index)
+                prLog("в проверке на пустое значение в kmTest():")
+//                printReadnessTable()
+                printArrToDelete()
                 return str
             }
 
@@ -199,18 +208,23 @@ fun kmTest(string_index: Int): String? { prLog("*** kmTestToo() *****")
             prLog("if (single)")
             arrToDelete?.add(index)
             readnessTable[0] = 1
-            readnessTable[0] = 1
-
+            prLog("В if (single && foundKmStr)")
+            printArrToDelete()
         }
         if (!single && foundKmStr) {
             prLog("if (!single)")
             arrToDelete?.add(index)
             arrToDelete?.add(index - 1)
             readnessTable[0] = 1
+            prLog("В if (!single && foundKmStr)")
+            printArrToDelete()
         }
     } else {
         str = ""
     }
+    prLog("В конце kmTest():")
+    printReadnessTable()
+    printArrToDelete()
     return str
 }
 /**
@@ -222,76 +236,84 @@ fun RrdTest(string_index: Int) : String {
     prLog("************* RrdTest() *************")
     var i = string_index
     var strIn = strArr?.get(i).toString().lowercase()
-    var str =  strIn
+    var str_1 =  strIn
+    var str_2sol: String =  ""// цифровая часть ррд, выделенная из ррдхх:хх
+    var str_2sep: String =  ""// цифровая часть ррд из отдельного слова формата хх:хх
+
     var strControl: String = ""
-    var singleWord = true
-    var bingo = false
+    var singleWord = false
+    var founded = false
+    var foundedSecond = false
     var oki = false
     var s = ""
     val template_1 = "x:xx"
     val template_2 = "xx:xx"
 
     // Проверка на наличие символов "ррд"
-
-//    prLog("arrToDelete:", arrToDelete.toString())
-//    str = "Ррд0:12"
-    strIn = strIn.lowercase().trim()
-    if (strIn.contains("ррд") && str.length > 3) {
-        str = strIn.substringAfter("ррд")
+    str_1 = str_1.lowercase().trim()
+    if (str_1.contains("ррд") && str_1.length > 3) {
+        str_2sol = str_1.substringAfter("ррд")
+        str_1 = "ррд"
     }
     strArr?.size?.minus(1)?.let {
         if (it > i) {
-            if (str.contains("ррд") && str.length == 3) {
-//        singleWord = false
-                str = strArr?.get(i + 1).toString().lowercase()
+            if (str_1.contains("ррд") && str_1.length == 3) {
+//                founded = true
+//                foundedSecond = true
+//                    singleWord = true
+                str_2sep = strArr?.get(i + 1).toString().lowercase()
             }
         }
     }
+    var str_test: String = ""
+    if (str_2sol.isNotEmpty()) {
+        str_test = str_2sol
+    }
+    if (str_2sep.isNotEmpty()) {
+        str_test = str_2sep
+    }
 
-    if (str.isNotEmpty()) {
-        for (j in str.indices) {
-            if (str[j].isDigit()) {
+    if (str_test.isNotEmpty()) {
+        for (j in str_test.indices) {
+            if (str_test[j].isDigit()) {
                 strControl = strControl + "x"
             }
-            if (str[j].equals(':')) {
+            if (str_test[j].equals(':')) {
                 strControl = strControl + ":"
             }
         }
     }
-
     if (strControl.equals(template_1)) {
         strControl = 'x' + strControl
         oki = true
-        str = "0" + str
-        s = str
     }
-    if(oki && strIn.equals("ррд")){
-        prLog("Зашли в (oki && strIn.equals(\"ррд\")")
-        singleWord = false
-    }
-
     if (strControl.equals(template_2)) {
         oki = true
-        s = str
-    } else {
-        s = ""
+    }
+
+    if(str_1.equals("ррд") && str_2sep.length>0 && oki) {
+        singleWord = false
+    }
+    if (str_1.equals("ррд") && str_2sol.length>0 && oki) {
+        singleWord = true
     }
 
     if (singleWord && oki) {
         arrToDelete.add(i)
         readnessTable[1] = 1
-        return s
+        prLog("In (singleWord && oki) in RrdTest ")
+        printArrToDelete()
+        return str_2sol
     }
     if (!singleWord && oki) {
         arrToDelete.add(i)
         arrToDelete.add(i + 1)
         readnessTable[1] = 1
-        return s
+        prLog("In (!singleWord && oki) in RrdTest ")
+        printArrToDelete()
+        return str_2sep
     }
-    if (singleWord && !oki) {
-        arrToDelete.add(i)
-        return s
-    }
+
     prLog("s ",s)
     return s
 }
@@ -304,7 +326,7 @@ fun EventTest(i: Int) : String {
     var str = ""
     var sCopy = strArr?.get((i)).toString()
     var bingo = false
-    var arr = listOf("П#", "Р#", "заправка", "пауза", "начало_смены", "конец_смены", "граница", "прибыл", "убыл")
+    var arr = listOf("П#", "Р#", "заправка", "пауза", "начало", "конец", "смены", "граница", "прибыл", "убыл", "таможня")
 
     for (n in arr.indices) {
         if (sCopy.contains(arr[n])) {
@@ -452,5 +474,19 @@ fun resetParser() {
     readnessTable.fill(0)
 }
 
-
+/**
+ * Функция распечатки таблицы readnessTable
+ */
+fun printReadnessTable() {
+    var str: String = ""
+    if (readnessTable.size > 0) {
+        prLog("---- readnessTable: ------------")
+        for (i in readnessTable.indices) {
+            str = str + readnessTable[i].toString() + ", "
+        }
+    } else {
+        str = "---- readnessTable пуста ------------) "
+    }
+    prLog(str)
+}
 

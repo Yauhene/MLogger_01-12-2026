@@ -254,7 +254,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         butDayOn.setOnClickListener {
             prLog("*************** butDayOn *******")
             var text: String = etMultiLine.text.toString()
-            text = text + " начало_смены "
+            text = text + " начало смены "
             etMultiLine.setText(text)
             etMultiLine.setSelection(etMultiLine.text!!.length)
         }
@@ -263,7 +263,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         butDayOff.setOnClickListener {
             prLog("*************** butDayOff  *******")
             var text: String = etMultiLine.text.toString()
-            text = text + " конец_смены "
+            text = text + " конец смены "
             etMultiLine.setText(text)
             etMultiLine.setSelection(etMultiLine.text!!.length)
         }
