@@ -216,12 +216,12 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             updateList()
 //            printRecordString(elRs)
 //            printArray_of_String(array_of_records)
-            configStore = collectConfigData(array_of_records)
-            saveAll(this, configStore, userConf, "add", dateStr)
-            saveAll(this, configStore, userConf, "add", dateStr)
-//            printConfigStore(configStore)
             array_of_records.add(0, elRs)
             etMultiLine.setBackgroundColor(Color.WHITE)
+            saveAll(this, configStore, userConf, "add", dateStr)
+//            saveAll(this, configStore, userConf, "add", dateStr)
+//            printConfigStore(configStore)
+
             pressCount = 0
         }
 //======= Обработчик клавиши Enter, завершение

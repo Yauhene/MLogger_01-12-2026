@@ -167,7 +167,9 @@ prLog("*** fun saveAll ***")
     when(mark)  {
         "add" -> {
             uploadTo(activity, "mlogger.txt", activity.array_of_records)
+            collectConfigData(activity.array_of_records)
             toJson(activity, config,"mlogger.cfg" )
+
         }
         "save" -> {
             uploadTo(activity, "mlogger.bak", activity.array_of_records)

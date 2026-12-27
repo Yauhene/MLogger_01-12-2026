@@ -79,10 +79,10 @@ fun strParser(time: String, date: String,str: String): RecordString {
         }
         // ------ Проверка на работу за рулем, завершение ------------
         // ------ Проверка на событие
-        if (readnessTable[2] != 1) {
-            tEventStr = EventTest(i)
+
+        tEventStr = tEventStr + EventTest(i).toString()
 //            prLog("Сразу после EventTest, tEventStr",tEventStr)
-        } // ------ Проверка на событие, завершение
+        // ------ Проверка на событие, завершение
 
     } // for (i in strArr.indices) ========== Общий цикл, завершение, пробежка по элементам strArr ==================
     // ------ Удаление распознанного в StrArr ------------
@@ -185,7 +185,7 @@ fun kmTest(string_index: Int): String? { prLog("*** kmTest() *****")
                     for (i in it?.indices!!) {
                         var count: Int = 0
                         str?.get(i)?.let {
-                            if (it.isDigit()) {
+                            if (it.isDigit() && !it.equals(":")) {
                                 count++
                             } else {
                                 summDescriptions = summDescriptions + str
@@ -336,7 +336,7 @@ fun EventTest(i: Int) : String {
     }
     if (bingo) {
         arrToDelete.add(i)
-        readnessTable[2] = 1
+//        readnessTable[2] = 1
         str = sCopy
     }
     prLog(" Перед завершением")
