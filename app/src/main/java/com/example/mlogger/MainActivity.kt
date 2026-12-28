@@ -1,8 +1,10 @@
 package com.example.mlogger
 
+import android.Manifest
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
@@ -18,9 +20,13 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import androidx.documentfile.provider.DocumentFile
 import androidx.drawerlayout.widget.DrawerLayout
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -32,20 +38,117 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
     private var selectedFolderUri: Uri? = null
     private lateinit var folderPicker: ActivityResultLauncher<Uri?>
     private lateinit var drawerLayout: DrawerLayout
+// Регистрация и обработка результата запроса разрешений GPS
+    private val gpsPermissionLauncher =
+        registerForActivityResult(
+            ActivityResultContracts.RequestMultiplePermissions()
+        ) { permissions ->
 
+            val fine = permissions[
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ] ?: false
+
+            val coarse = permissions[
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            ] ?: false
+
+            configStore.gpsConfigured = true
+            toJson(this, configStore, "mlogger.cfg")
+
+            prLog("GPS permission: fine=$fine, coarse=$coarse")
+        }
+// завершение, Регистрация и обработка результата запроса разрешений GPS
+// GPS: получение координат
+
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
+
+// завершение, GPS: получение координат
+    /**
+     * Функция определения gps-координат и внесения их в поле locStr RecordString
+     */
+    // GPS: однократный запрос координат
+    fun callMeThatBitch(recordId: Int) {
+        prLog("*** callMeThatBitch() *****")
+        prLog("GPS", "this = $this")
+        prLog("GPS", "applicationContext = $applicationContext")
+
+        // Проверяем наличие разрешения
+        val finePermission = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+
+        val coarsePermission = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (!finePermission && !coarsePermission) {
+            prLog("GPS", "Нет разрешения на получение координат")
+            return
+        }
+prLog(" Перед запросом текущего местоположения:")
+        // Запрашиваем текущее местоположение
+        fusedLocationClient.getCurrentLocation(
+            Priority.PRIORITY_HIGH_ACCURACY,
+            null
+        ).addOnSuccessListener { location ->
+
+            if (location != null) {
+                val latitude = location.latitude
+                val longitude = location.longitude
+
+                val locStr = "$latitude, $longitude"
+
+                prLog("GPS coordinates", locStr)
+                // Здесь следующим шагом привяжем координаты к записи
+                runOnUiThread {
+
+                    val record = array_of_records.find { it.id == recordId }
+
+                    if (record != null) {
+                        record.locStr = locStr
+                        adapter.notifyDataSetChanged()
+
+                        prLog("GPS", "Координаты записаны для ID=$recordId")
+                    } else {
+                        prLog("GPS", "Запись ID=$recordId не найдена")
+                    }
+                }
+            } else {
+                runOnUiThread {
+                    val record = array_of_records.find { it.id == recordId }
+
+                    if (record != null) {
+                        record.locStr = "= нет сигнала ="
+                        adapter.notifyDataSetChanged()
+                    }
+                }
+            }
+        }
+    }
+
+// завершение, GPS: однократный запрос координат
 
     var array_of_records = ArrayList<RecordString>() // массив RecordString
 //======= Начало onCreate ==================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // создаем клиента для определения координат
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 //        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         var pressCount: Int = 0
 // Считывание информации из файлов =============================================================================
 
         array_of_records = loadFrom(this, "mlogger.txt")
-        configStore = checkConfig(this, "mlogger.cfg", array_of_records)
+
+        configStore = checkConfig(
+            this,
+            "mlogger.cfg",
+            array_of_records
+        )
         userConf = loadUserConfig(this)
         prLog("array_of_records в самом начале:")
         printArray_of_Records(array_of_records)
@@ -138,10 +241,13 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                 if (pressCount != 1) {
 //                    prLog("Добавляем пустую запись")
                     etMultiLineString = "пустая запись"
-                    val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
+                    val elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
                     array_of_records.add(0, elRs)
                     updateList()
-                    configStore = collectConfigData(array_of_records)
+                    configStore = collectConfigData(
+                        array_of_records,
+                        configStore.gpsConfigured
+                    )
                     saveAll(this, configStore, userConf, "add", dateStr)
                     printRecordString(elRs)
                     etMultiLine.setBackgroundColor(Color.YELLOW)
@@ -152,10 +258,13 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
                 if (pressCount != 2) {
 //                    prLog("Добавляем пустую запись")
                     etMultiLineString = "пустая запись"
-                    val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
+                    val elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
                     array_of_records.add(0, elRs)
                     updateList()
-                    configStore = collectConfigData(array_of_records)
+                    configStore = collectConfigData(
+                        array_of_records,
+                        configStore.gpsConfigured
+                    )
                     saveAll(this, configStore, userConf, "add", dateStr)
 //                    printRecordString(elRs)
                     etMultiLine.setBackgroundColor(Color.WHITE)
@@ -168,7 +277,7 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 //                prLog("timeStr", timeStr)
 //                prLog("dateStr", dateStr)
 //                prLog("etMultiLineString", etMultiLineString)
-                val elRs = pressAdd(timeStr, dateStr, etMultiLineString)
+                val elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
 //                prLog("elRs.id.toString()", elRs.id.toString())
 //                prLog("elRs.kmStr", elRs.kmStr)
 //                prLog("В обработчике кнопки 'Добавить' создана запись elRs", printRecordString(elRs).toString())
@@ -181,7 +290,10 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 //                printArray_of_Records(array_of_records)
 
                 updateList()
-                configStore = collectConfigData(array_of_records)
+                configStore = collectConfigData(
+                    array_of_records,
+                    configStore.gpsConfigured
+                )
 //                prLog("Отработал configStore = collectConfigData(array_of_records)")
                 saveAll(this, configStore, userConf, "add", dateStr)
 
@@ -205,11 +317,11 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 
 //            logSave(this, "string_logs.log", etMultiLineString, "etMultiLine.onEnterPressed")
             if (!etMultiLineString.isEmpty()) {
-                elRs = pressAdd(timeStr, dateStr, etMultiLineString)
+                elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
                 // Добавляем запись в массив записей
 
             } else {
-                elRs = pressAdd(timeStr, dateStr, "пустая запись")
+                elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
             }
             // Очистка поля
             etMultiLine.text?.clear()
@@ -233,7 +345,10 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             text = text + " П#"
             etMultiLine.setText(text)
             etMultiLine.setSelection(etMultiLine.text!!.length)
-            configStore = collectConfigData(array_of_records)
+            configStore = collectConfigData(
+                array_of_records,
+                configStore.gpsConfigured
+            )
 
         }
 // завершение. Обработчик нажатия кнопки "Погр#(butLoad)"
@@ -397,7 +512,39 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
 //        prLog("-----------------------")
 //        showFiles(this)
     }
+    /**
+     * Функция проверки разрешений для gps-сервисов
+     */
+// Проверка необходимости первоначальной настройки GPS
+    fun checkGpsPermission() {
 
+        if (!configStore.gpsConfigured) {
+
+            AlertDialog.Builder(this)
+                .setTitle("Настройка GPS")
+                .setMessage(
+                    "Разрешить MLogger получать GPS-координаты " +
+                            "для записей событий?\n\n" +
+                            "Координаты будут запрашиваться только при " +
+                            "создании записей. Постоянного отслеживания нет."
+                )
+                .setPositiveButton("Разрешить") { _, _ ->
+                    gpsPermissionLauncher.launch(
+                        arrayOf(
+                            Manifest.permission.ACCESS_FINE_LOCATION,
+                            Manifest.permission.ACCESS_COARSE_LOCATION
+                        )
+                    )
+                }
+                .setNegativeButton("Не разрешать") { _, _ ->
+                    configStore.gpsConfigured = true
+                    toJson(this, configStore, "mlogger.cfg")
+                }
+                .setCancelable(false)
+                .show()
+        }
+    }
+// завершение, Проверка необходимости первоначальной настройки GPS
     /**
      * Функция обновления адаптера ListView
      */
@@ -593,6 +740,8 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
             }
         }
     }
+
+
 }
 
     /**
@@ -618,11 +767,4 @@ class MainActivity : ComponentActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
-    fun prSep(str: String?) {
-        if (str != null) {
-            Log.d("TEST", "-----/  $str")
-        } else {
-            Log.d("TEST", "==================================================================")
-        }
-    }
 

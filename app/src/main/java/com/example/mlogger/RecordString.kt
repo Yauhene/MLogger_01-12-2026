@@ -11,7 +11,8 @@ class RecordString(
     var kmStr: String, // показания одометра
     var rrdStr: String?, // работа за рулем за день
     var eventStr: String, // имя события
-    var descriptionStr: String // описание
+    var descriptionStr: String, // описание
+    var locStr: String = "= не определено =" // координаты gps
     )
 
 fun printRecordString(rs: RecordString) {
@@ -23,6 +24,7 @@ fun printRecordString(rs: RecordString) {
     str = str + "   " + rs.rrdStr
     str = str + "   " + rs.eventStr
     str = str + "   " + rs.descriptionStr
+    str = str + "   " + rs.locStr
     prLog(str)
     prLog()
 }
@@ -32,7 +34,8 @@ fun printRecordString(rs: RecordString) {
  */
 fun createRecordString(
     dateStr: String, timeStr: String, kmStr: String,
-    rrdStr: String?, eventStr: String, descriptionStr: String
+    rrdStr: String?, eventStr: String, descriptionStr: String,
+    locStr: String
 ): RecordString {
     prLog(" ************* createRecordString() *************")
     var newId = maximalId + 1

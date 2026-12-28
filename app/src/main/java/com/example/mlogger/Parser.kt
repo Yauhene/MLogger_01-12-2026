@@ -18,10 +18,8 @@ var digitsOk = true
  * 3 - описание.
  * @param strArr - список из рассплитованной строки
  */
-fun strParser(time: String, date: String,str: String): RecordString {
+fun strParser(activity: MainActivity,time: String, date: String,str: String): RecordString {
     var rS: RecordString? = null
-
-
     var tId: Int? = null
     var tDateStr: String? = ""
     var tTimeStr: String? = ""
@@ -80,7 +78,7 @@ fun strParser(time: String, date: String,str: String): RecordString {
         // ------ Проверка на работу за рулем, завершение ------------
         // ------ Проверка на событие
 
-        tEventStr = tEventStr + EventTest(i).toString()
+        tEventStr = tEventStr + " " + EventTest(i).toString()
 //            prLog("Сразу после EventTest, tEventStr",tEventStr)
         // ------ Проверка на событие, завершение
 
@@ -110,9 +108,11 @@ fun strParser(time: String, date: String,str: String): RecordString {
         tKmStr,
         tRrdStr,
         tEventStr,
-        tDescriptionStr)
+        tDescriptionStr,
+        "")
     printReadnessTable()
     printArrToDelete()
+    activity.callMeThatBitch(rS.id)
     prLog("readnessTable в конце strParser():")
     printReadnessTable()
     printArrToDelete()
@@ -121,7 +121,7 @@ prLog("--- Я тут какую-то херню создал в strParser() ти
     prLog(value = printRecordString(rS))
 
         return rS
-} // fun strParser
+} // завершение, fun strParser()
 
 /**
  * функция поиска значения пробега в строке

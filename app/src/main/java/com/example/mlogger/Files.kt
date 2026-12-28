@@ -27,15 +27,17 @@ fun uploadTo(context: Context, fileName: String, arr: ArrayList<RecordString>) {
             .bufferedWriter().use { writer ->
 
 //                prLog("uploadTo: файл открыт")
-
+                prLog("----- перед записью строк")
                 for (i in (arr.size - 1) downTo 0) {
                     val item = arr[i]
 
 //                    prLog("uploadTo: index=$i, id=${item.id}")
 
+                    printRecordString(arr[i])
+//                    prLog("arr[${i}]: ${arr[i].toString()}")
                     writer.write(
                         "${item.id};${item.dateStr};${item.timeStr};${item.kmStr};" +
-                                "${item.rrdStr};${item.eventStr};${item.descriptionStr}"
+                                "${item.rrdStr};${item.eventStr};${item.descriptionStr};${item.locStr}"
                     )
                     writer.newLine()
                 }
@@ -87,7 +89,8 @@ fun loadFrom(context: Context, fileName: String): ArrayList<RecordString> {
             arr.get(3).trim(),
             arr.get(4).trim(),
             arr.get(5).trim(),
-            arr.get(6).trim())
+            arr.get(6).trim(),
+                locStr = arr.get(7).trim())
 
 //        prLog("rStr", printRecordString(rStr))
         return rStr
@@ -166,9 +169,9 @@ fun saveAll(activity: MainActivity, config: ConfigStore, user_conf: UserConfig, 
 prLog("*** fun saveAll ***")
     when(mark)  {
         "add" -> {
-            uploadTo(activity, "mlogger.txt", activity.array_of_records)
-            collectConfigData(activity.array_of_records)
-            toJson(activity, config,"mlogger.cfg" )
+                uploadTo(activity, "mlogger.txt", activity.array_of_records)
+                collectConfigData(activity.array_of_records,activity.configStore.gpsConfigured )
+                toJson(activity, config,"mlogger.cfg" )
 
         }
         "save" -> {
@@ -190,6 +193,7 @@ prLog("*** fun saveAll ***")
 
 //            uploadTo(activity, "mlogger.clr", activity.array_of_records)
             uploadTo(activity, "mlogger.txt", activity.array_of_records)
+
             toJson(activity, config,"mlogger.cfg" )
         }
     }

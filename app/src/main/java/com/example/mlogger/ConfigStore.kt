@@ -15,7 +15,8 @@ import kotlin.jvm.java
  */
 class ConfigStore (
     var maxId: Int,
-    var listFreight: List<String>
+    var listFreight: List<String>,
+    var gpsConfigured: Boolean = false
 )
 
 /**
@@ -38,7 +39,7 @@ fun checkConfig(context: Context, fileName: String, arr: ArrayList<RecordString>
 //        prLog("Файл ${fileName} не существует", null)
         //1.2. Действия при отсутствии файла
         // собираем информацию для конфигурации
-        conf_Data = collectConfigData(arr)
+        conf_Data = collectConfigData(arr, false)
 
         // место для toJson()(conf_Data)
         var strJSON = toJson(context,conf_Data, "mlogger.cfg")
@@ -52,7 +53,7 @@ fun checkConfig(context: Context, fileName: String, arr: ArrayList<RecordString>
  * @param maximalId - максимальный id
  * @param loadNumbers - массив незавершенных загрузок
  */
-fun collectConfigData(arr: ArrayList<RecordString>): ConfigStore {
+fun collectConfigData(arr: ArrayList<RecordString>, gpsConfigured: Boolean): ConfigStore {
     var maximalId: Int = 0
     var currentId: Int = 0
     var currentEvent: String
@@ -96,7 +97,7 @@ fun collectConfigData(arr: ArrayList<RecordString>): ConfigStore {
         }
 
     }
-    conf = ConfigStore(maximalId, loadNumbers)
+    conf = ConfigStore(maximalId, loadNumbers, gpsConfigured)
 //    printConfigStore(conf)
     return conf
 }
@@ -106,7 +107,7 @@ fun collectConfigData(arr: ArrayList<RecordString>): ConfigStore {
  * незавершенных загрузок
  */
 fun printLoadNumbers(arr: ArrayList<String>) {
-    prSep(" <<<<<<<<<<<<<<>>>>>>>>>>>>>> сейчас loadNumbers содержит количество записей: ${arr.size}")
+    prLog(" <<<<<<<<<<<<<<>>>>>>>>>>>>>> сейчас loadNumbers содержит количество записей: ${arr.size}")
     for (id in arr.indices) {
         prLog("${id}:    ", arr.get(id))
     }
@@ -142,6 +143,9 @@ fun toJson(context: Context,conf: ConfigStore, fileName: String) {
 //    fileUser.writeText(jsonString)
 }
 
+/**
+ * Функция чтения файла конфигурации
+ */
 fun fromJson(context: Context, fileName: String): ConfigStore {
     val file = File(context.filesDir, fileName)
     val jsonString = file.readText()
