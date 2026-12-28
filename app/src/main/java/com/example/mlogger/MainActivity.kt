@@ -106,22 +106,29 @@ prLog(" Перед запросом текущего местоположени�
 
                     val record = array_of_records.find { it.id == recordId }
 
+                    val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+                    var dateStr = dateFormat.format(Date())
+
                     if (record != null) {
                         record.locStr = locStr
                         adapter.notifyDataSetChanged()
+                        saveAll(this, configStore, userConf,"add", dateStr)
 
                         prLog("GPS", "Координаты записаны для ID=$recordId")
                     } else {
                         prLog("GPS", "Запись ID=$recordId не найдена")
+                        saveAll(this, configStore, userConf,"add", dateStr)
                     }
                 }
             } else {
                 runOnUiThread {
                     val record = array_of_records.find { it.id == recordId }
-
+                    val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+                    var dateStr = dateFormat.format(Date())
                     if (record != null) {
                         record.locStr = "= нет сигнала ="
                         adapter.notifyDataSetChanged()
+                        saveAll(this, configStore, userConf,"add", dateStr)
                     }
                 }
             }
