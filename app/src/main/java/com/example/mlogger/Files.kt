@@ -262,7 +262,7 @@ fun uploadToUserFolder(
 
             writer.write(
                 "${item.id};${item.dateStr};${item.timeStr};${item.kmStr};" +
-                        "${item.rrdStr};${item.eventStr};${item.descriptionStr}"
+                        "${item.rrdStr};${item.eventStr};${item.descriptionStr};${item.locStr}"
             )
             writer.newLine()
         }
