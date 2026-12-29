@@ -108,7 +108,7 @@ fun butEndPressed(mAct: MainActivity, button: Button, field_: EditText) {
 fun butArrivedPressed(mAct: MainActivity, button: Button, field_: EditText) {
     prLog("*************** butArrivedPressed  *******")
     val main_activity = mAct
-    field_.append(" прибыл")
+    field_.append(" прибыл ")
     field_.setSelection(field_.text.length)
     main_activity.configStore = collectConfigData(
         main_activity.array_of_records,
@@ -120,7 +120,7 @@ fun butArrivedPressed(mAct: MainActivity, button: Button, field_: EditText) {
 fun butGonePressed(mAct: MainActivity, button: Button, field_: EditText) {
     prLog("*************** butGonePressed  *******")
     val main_activity = mAct
-    field_.append(" убыл")
+    field_.append(" убыл ")
     field_.setSelection(field_.text.length)
     main_activity.configStore = collectConfigData(
         main_activity.array_of_records,
@@ -156,6 +156,6 @@ fun butKmPressed(mAct: MainActivity, button: Button, field_: EditText) {
 
 fun butAddPressed(mAct:MainActivity, button: Button, field_: EditText) {
     prLog("*************** butAddPressed  *******")
-    val main_activity = mAct
+
 }
 // ___завершение, Обработчик нажатия кнопки "Добавить"

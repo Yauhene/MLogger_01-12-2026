@@ -217,6 +217,39 @@ layout="@layout/header_work_activity" />
             app:layout_columnWeight="1"
             app:layout_gravity="fill_horizontal"
             app:layout_row="3" />
+<!--     Пятый ряд кнопок/элементов   -->
+        <Button
+            android:id="@+id/butGps"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minWidth="0dp"
+            android:text="GPS"
+            android:textSize="14sp"
+            app:layout_column="3"
+            app:layout_columnSpan="1"
+            app:layout_columnWeight="1"
+            app:layout_gravity="fill_horizontal"
+            app:layout_row="4" />
+
+        <TextView
+            android:id="@+id/tvGps"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="5dp"
+            android:background="@color/white"
+            android:minWidth="0dp"
+            android:text=""
+            android:textAlignment="center"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            app:layout_column="0"
+            app:layout_columnSpan="3"
+            app:layout_columnWeight="3"
+            app:layout_gravity="fill_horizontal"
+            android:paddingTop="2dp"
+            android:paddingBottom="6dp"
+            app:layout_row="4" />
 
     </androidx.gridlayout.widget.GridLayout>
 

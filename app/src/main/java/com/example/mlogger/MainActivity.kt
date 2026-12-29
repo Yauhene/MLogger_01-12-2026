@@ -2,6 +2,8 @@ package com.example.mlogger
 
 import android.Manifest
 import android.app.AlertDialog
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -306,10 +308,8 @@ prLog(" Перед запросом текущего местоположени�
             val dateStr = dateFormat.format(Date())
             var elRs: RecordString
 
-//            logSave(this, "string_logs.log", etMultiLineString, "etMultiLine.onEnterPressed")
             if (!etMultiLineString.isEmpty()) {
 
-//                elRs = pressAdd(this@MainActivity, timeStr, dateStr, emptyRecord)
                 elRs = pressAdd(this, timeStr, dateStr, etMultiLineString)
                 // Добавляем запись в массив записей
 
@@ -331,7 +331,6 @@ prLog(" Перед запросом текущего местоположени�
 
             pressCount = 0
         }
-
 //======= завершение, Обработчик клавиши Enter
 // --- Блок обработчиков нажатия текстовых (добавляющих текст) кнопок
         val edit_text = etMultiLine
@@ -408,6 +407,21 @@ prLog(" Перед запросом текущего местоположени�
             butKmPressed(this@MainActivity, butKm, edit_text)
         }
 // завершение. Обработчик нажатия кнопки 'км' (butKm)
+        // Обработчик нажатия кнопки butGps
+        val butGps = findViewById<Button>(R.id.butGps)
+        val tvGps = findViewById<TextView>(R.id.tvGps)
+        butGps.setOnClickListener {
+            prLog("*************** butGps  *******")
+            val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+            val clip = ClipData.newPlainText("GPS", tvGps.text)
+            clipboard.setPrimaryClip(clip)
+            Toast.makeText(
+                this,
+                "Координаты скопированы в буфер обмена}",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+// ___завершение, Обработчик нажатия кнопки butGps
 
         // ------------------ Завершение блока обработчиков кнопок ------------------------------
         // ------------------------ ListView -------------------------------------
@@ -423,6 +437,7 @@ prLog(" Перед запросом текущего местоположени�
         // что листенер будет слушать данный класс
 
         // ---------- Адаптер ListWiew
+        prLog("*** Адаптер ListWiew *****")
         adapter = RecordAdapter(
             this,
             array_of_records
@@ -432,6 +447,9 @@ prLog(" Перед запросом текущего местоположени�
 
         // ---- обработка нажатий на элемент listView ----
         listView?.setOnItemClickListener { parent, view, position, id ->
+            val fieldGps = findViewById<TextView>(R.id.tvGps)
+            fieldGps.text = array_of_records[position].locStr
+
 
 //            Toast.makeText(this, "Pressed item position : $position", Toast.LENGTH_SHORT).show()
 //            Toast.makeText(this, "Position: $position, ID: $id", Toast.LENGTH_SHORT).show()
@@ -439,7 +457,7 @@ prLog(" Перед запросом текущего местоположени�
 
             Toast.makeText(
                 this,
-                "Pressed item position : ${array_of_records.get(position).id}",
+                "Pressed item position : ${array_of_records.get(position).locStr}",
                 Toast.LENGTH_SHORT
             ).show()
         }
