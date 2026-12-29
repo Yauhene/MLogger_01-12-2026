@@ -227,10 +227,12 @@ prLog(" Перед запросом текущего местоположени�
         }
         // завершение, Обработка нажатия иконки Меню
         // Обработчик нажатия кнопки "Добавить"
+        var id_Number: Int = -1
         butAdd.setOnClickListener {
             prLog("*** Нажата кнопка 'Добавить' ****************")
             // Увеличение счетчика нажатий "Добавить"
             pressCount++
+            prLog("при нажатии кнопки 'Добавить' pressCount", pressCount)
             // Подготовка данных дата-время
             timeStr = timeFormat.format(Date())
             dateStr = dateFormat.format(Date())
@@ -243,12 +245,14 @@ prLog(" Перед запросом текущего местоположени�
 
             if (etMultiLineString.isEmpty()) {
                 etMultiLine.setBackgroundColor(Color.YELLOW)
-                pressCount++
+//                pressCount++
+                prLog("при пустой строке в поле ввода pressCount", pressCount)
 //                prLog("pressCount", pressCount.toString())
-                if (pressCount != 1) {
-//                    prLog("Добавляем пустую запись")
-                    etMultiLineString = "пустая запись"
+                if (pressCount == 1) {
+                    prLog("клавиша нажата впервые")
+                    etMultiLineString = "ожидается ввод данных"
                     val elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
+                    id_Number = elRs.id
                     array_of_records.add(0, elRs)
                     updateList()
                     configStore = collectConfigData(
@@ -262,11 +266,15 @@ prLog(" Перед запросом текущего местоположени�
                     etMultiLine.text?.clear()
 
                 }
-                if (pressCount != 2) {
+                if (pressCount > 1) {
 //                    prLog("Добавляем пустую запись")
-                    etMultiLineString = "пустая запись"
-                    val elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
-                    array_of_records.add(0, elRs)
+                    prLog("Второе нажатие без ввода данных, pressCount ", pressCount)
+                    etMultiLineString = "== пустая запись =="
+                    prLog("id_Number перед изменением описания",id_Number)
+                    val record = array_of_records.find { it.id == id_Number }
+                    record?.descriptionStr = etMultiLineString
+//                    val elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
+//                    array_of_records.add(0, elRs)
                     updateList()
                     configStore = collectConfigData(
                         array_of_records,
@@ -280,34 +288,32 @@ prLog(" Перед запросом текущего местоположени�
                     pressCount = 0
                 }
             } else {
-//                prLog("Добавляем запись")
-//                prLog("timeStr", timeStr)
-//                prLog("dateStr", dateStr)
-//                prLog("etMultiLineString", etMultiLineString)
-                val elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
-//                prLog("elRs.id.toString()", elRs.id.toString())
-//                prLog("elRs.kmStr", elRs.kmStr)
-//                prLog("В обработчике кнопки 'Добавить' создана запись elRs", printRecordString(elRs).toString())
+   // !!! Вставка было утерянного
+                elRs = pressAdd(this@MainActivity,timeStr, dateStr, etMultiLineString)
 
-                // Очистка поля
                 etMultiLine.text?.clear()
                 etMultiLine.setBackgroundColor(Color.WHITE)
+
                 array_of_records.add(0, elRs)
-//                prLog("После добавления array_of_records.add(0, elRs)")
-//                printArray_of_Records(array_of_records)
+//                updateList()
+//                save...
+                pressCount = 0
+   // завершение !!! Вставка было утерянного
+//
 
                 updateList()
                 configStore = collectConfigData(
                     array_of_records,
                     configStore.gpsConfigured
                 )
-//                prLog("Отработал configStore = collectConfigData(array_of_records)")
+////                prLog("Отработал configStore = collectConfigData(array_of_records)")
                 saveAll(this, configStore, userConf, "add", dateStr)
 
 //                printRecordString(elRs)
                 pressCount = 0
             }
             printArray_of_Records(array_of_records)
+
         }
 // завершение. Обработчик нажатия кнопки "Добавить"
 
@@ -324,11 +330,15 @@ prLog(" Перед запросом текущего местоположени�
 
 //            logSave(this, "string_logs.log", etMultiLineString, "etMultiLine.onEnterPressed")
             if (!etMultiLineString.isEmpty()) {
-                elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
+
+//                elRs = pressAdd(this@MainActivity, timeStr, dateStr, emptyRecord)
+                elRs = pressAdd(this, timeStr, dateStr, etMultiLineString)
                 // Добавляем запись в массив записей
 
             } else {
-                elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
+                etMultiLineString = "== пустая запись =="
+//                elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
+                elRs = pressAdd(this, timeStr, dateStr, etMultiLineString)
             }
             // Очистка поля
             etMultiLine.text?.clear()
