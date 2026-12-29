@@ -160,12 +160,8 @@ prLog(" Перед запросом текущего местоположени�
         prLog("array_of_records в самом начале:")
         printArray_of_Records(array_of_records)
 
-
-        // !!!! ТЕСТ !!!!!!!!!!!!!!
-//        toUserFile(this, configStore,"mlogger.cfg")
-
         maximalId = configStore.maxId
-        // Считывание информацнн из файлов, завершение =========================================================
+        // завершение, Считывание информации из файлов,  =========================================================
         // Переменные для элементов вывода даты и времени
         val tvDate = findViewById<TextView>(R.id.tvDate)
 
@@ -230,9 +226,12 @@ prLog(" Перед запросом текущего местоположени�
         var id_Number: Int = -1
         butAdd.setOnClickListener {
             prLog("*** Нажата кнопка 'Добавить' ****************")
+            val edit_text = etMultiLine
+            val butAdd = findViewById<Button>(R.id.butAdd)
+            butAddPressed(this@MainActivity,butAdd,edit_text )
+
             // Увеличение счетчика нажатий "Добавить"
             pressCount++
-            prLog("при нажатии кнопки 'Добавить' pressCount", pressCount)
             // Подготовка данных дата-время
             timeStr = timeFormat.format(Date())
             dateStr = dateFormat.format(Date())
@@ -240,16 +239,9 @@ prLog(" Перед запросом текущего местоположени�
             var etMultiLineString = etMultiLine.text.toString()
             var elRs: RecordString
 
-//            logSave(this, "string_logs.log", etMultiLineString, "butAdd.setOnClickListener")
-
-
             if (etMultiLineString.isEmpty()) {
                 etMultiLine.setBackgroundColor(Color.YELLOW)
-//                pressCount++
-                prLog("при пустой строке в поле ввода pressCount", pressCount)
-//                prLog("pressCount", pressCount.toString())
-                if (pressCount == 1) {
-                    prLog("клавиша нажата впервые")
+                if (pressCount == 1) {  // клавиша нажата впервые
                     etMultiLineString = "ожидается ввод данных"
                     val elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
                     id_Number = elRs.id
@@ -260,21 +252,16 @@ prLog(" Перед запросом текущего местоположени�
                         configStore.gpsConfigured
                     )
                     saveAll(this, configStore, userConf, "add", dateStr)
-                    printRecordString(elRs)
+//                    printRecordString(elRs)
                     etMultiLine.setBackgroundColor(Color.YELLOW)
                     // Очистка поля
                     etMultiLine.text?.clear()
 
                 }
-                if (pressCount > 1) {
-//                    prLog("Добавляем пустую запись")
-                    prLog("Второе нажатие без ввода данных, pressCount ", pressCount)
+                if (pressCount > 1) { // Второе нажатие без ввода данных
                     etMultiLineString = "== пустая запись =="
-                    prLog("id_Number перед изменением описания",id_Number)
                     val record = array_of_records.find { it.id == id_Number }
                     record?.descriptionStr = etMultiLineString
-//                    val elRs = pressAdd(this@MainActivity, timeStr, dateStr, etMultiLineString)
-//                    array_of_records.add(0, elRs)
                     updateList()
                     configStore = collectConfigData(
                         array_of_records,
@@ -295,29 +282,20 @@ prLog(" Перед запросом текущего местоположени�
                 etMultiLine.setBackgroundColor(Color.WHITE)
 
                 array_of_records.add(0, elRs)
-//                updateList()
-//                save...
-                pressCount = 0
    // завершение !!! Вставка было утерянного
-//
-
                 updateList()
                 configStore = collectConfigData(
                     array_of_records,
                     configStore.gpsConfigured
                 )
-////                prLog("Отработал configStore = collectConfigData(array_of_records)")
                 saveAll(this, configStore, userConf, "add", dateStr)
-
-//                printRecordString(elRs)
                 pressCount = 0
             }
             printArray_of_Records(array_of_records)
-
         }
 // завершение. Обработчик нажатия кнопки "Добавить"
 
-//======= 2 Тестовый обработчик клавиши Enter
+//======= Обработчик клавиши Enter
         etMultiLine.onEnterPressed = {
             prLog()
             prLog("****** Всем на пол! Работает Enter! ******")
@@ -353,124 +331,83 @@ prLog(" Перед запросом текущего местоположени�
 
             pressCount = 0
         }
-//======= Обработчик клавиши Enter, завершение
-        // Обработчик нажатия кнопки "Погр#(butLoad)"
+
+//======= завершение, Обработчик клавиши Enter
+// --- Блок обработчиков нажатия текстовых (добавляющих текст) кнопок
+        val edit_text = etMultiLine
+        // ------ Новый обработчик нажатия кнопки "Погр#(butLoad)"
         val butLoad = findViewById<Button>(R.id.butLoad)
         butLoad.setOnClickListener {
-            prLog("*************** butLoad *******")
-            var text: String = etMultiLine.text.toString()
-            text = text + " П#"
-            etMultiLine.setText(text)
-            etMultiLine.setSelection(etMultiLine.text!!.length)
-            configStore = collectConfigData(
-                array_of_records,
-                configStore.gpsConfigured
-            )
-
+            butLoadPressed(this@MainActivity, butLoad, edit_text)
         }
-// завершение. Обработчик нажатия кнопки "Погр#(butLoad)"
-
+        // ------завершение, Новый обработчик нажатия кнопки "Погр#(butLoad)"
         // Обработчик нажатия кнопки "Разгр#(butUnload)"
         val butUnload = findViewById<Button>(R.id.butUnload)
         butUnload.setOnClickListener {
-            prLog("*************** butLoad *******")
-            var text: String = etMultiLine.text.toString()
-            text = text + " Р#"
-            etMultiLine.setText(text)
-            etMultiLine.setSelection(etMultiLine.text!!.length)
+            butUnloadPressed(this@MainActivity, butUnload, edit_text)
         }
-// завершение. Обработчик нажатия кнопки "Погр#(butLoad)"
-
+// завершение. Обработчик нажатия кнопки "Разгр#(butUnload)"
         // Обработчик нажатия кнопки "Начало смены" (butDayOn)"
         val butDayOn = findViewById<Button>(R.id.butDayOn)
         butDayOn.setOnClickListener {
-            prLog("*************** butDayOn *******")
-            var text: String = etMultiLine.text.toString()
-            text = text + " начало смены "
-            etMultiLine.setText(text)
-            etMultiLine.setSelection(etMultiLine.text!!.length)
+            butDayOnPressed(this@MainActivity, butDayOn, edit_text)
         }
         // Обработчик нажатия кнопки 'конец смены' (butDayOff)
         val butDayOff = findViewById<Button>(R.id.butDayOff)
         butDayOff.setOnClickListener {
             prLog("*************** butDayOff  *******")
-            var text: String = etMultiLine.text.toString()
-            text = text + " конец смены "
-            etMultiLine.setText(text)
-            etMultiLine.setSelection(etMultiLine.text!!.length)
+            butDayOffPressed(this@MainActivity, butDayOff, edit_text)
         }
-// завершение. Обработчик нажатия кнопки 'пауза' butPause"
-        // Обработчик нажатия кнопки 'пауза' (butPause)
+// завершение. Обработчик нажатия кнопки 'конец смены' (butDayOff)
+// Обработчик нажатия кнопки 'пауза' (butPause)
         val butPause = findViewById<Button>(R.id.butPause)
         butPause.setOnClickListener {
             prLog("*************** butPause  *******")
-            var text: String = etMultiLine.text.toString()
-            text = text + " пауза "
-            etMultiLine.setText(text)
-            etMultiLine.setSelection(etMultiLine.text!!.length)
+            butPausePressed(this@MainActivity, butPause, edit_text)
         }
 // завершение. Обработчик нажатия кнопки 'пауза' butPause"
         // Обработчик нажатия кнопки 'начало' (butBegin)
         val butBegin = findViewById<Button>(R.id.butBegin)
         butBegin.setOnClickListener {
             prLog("*************** butBegin  *******")
-            var text: String = etMultiLine.text.toString()
-            text = text + " начало"
-            etMultiLine.setText(text)
-            etMultiLine.setSelection(etMultiLine.text!!.length)
+            butBeginPressed(this@MainActivity, butBegin, edit_text)
         }
 // завершение. Обработчик нажатия кнопки 'начало' butBegin"
         // Обработчик нажатия кнопки 'конец' (butEnd)
         val butEnd = findViewById<Button>(R.id.butEnd)
         butEnd.setOnClickListener {
             prLog("*************** butEnd  *******")
-            var text: String = etMultiLine.text.toString()
-            text = text + " конец"
-            etMultiLine.setText(text)
-            etMultiLine.setSelection(etMultiLine.text!!.length)
+            butEndPressed(this@MainActivity, butEnd, edit_text)
         }
 // завершение. Обработчик нажатия кнопки 'конец' butEnd"
         // Обработчик нажатия кнопки 'прибыл' (butArrived)
         val butArrived = findViewById<Button>(R.id.butArrived)
         butArrived.setOnClickListener {
-            prLog("*************** butArrived  *******")
-            var text: String = etMultiLine.text.toString()
-            text = text + " прибыл"
-            etMultiLine.setText(text)
-            etMultiLine.setSelection(etMultiLine.text!!.length)
+            butArrivedPressed(this@MainActivity, butArrived, edit_text)
         }
 // завершение. Обработчик нажатия кнопки 'прибыл' butGone"
         // Обработчик нажатия кнопки 'убыл' (butGone)
         val butGone = findViewById<Button>(R.id.butGone)
         butGone.setOnClickListener {
             prLog("*************** butGone  *******")
-            var text: String = etMultiLine.text.toString()
-            text = text + " убыл"
-            etMultiLine.setText(text)
-            etMultiLine.setSelection(etMultiLine.text!!.length)
+            butGonePressed(this@MainActivity, butGone, edit_text)
         }
 // завершение. Обработчик нажатия кнопки 'РРД' butRrd"
-        // завершение. Обработчик нажатия кнопки 'конец' butEnd"
-        // Обработчик нажатия кнопки 'прибыл' (butArrived)
+
+// Обработчик нажатия кнопки 'РРД' (butRrd)
         val butRrd = findViewById<Button>(R.id.butRrd)
         butRrd.setOnClickListener {
             prLog("*************** butArrived  *******")
-            var text: String = etMultiLine.text.toString()
-            text = text + " ррд "
-            etMultiLine.setText(text)
-            etMultiLine.setSelection(etMultiLine.text!!.length)
+            butRrdPressed(this@MainActivity, butRrd, edit_text)
         }
-// завершение. Обработчик нажатия кнопки 'км' (butKm)"
+// завершение. Обработчик нажатия кнопки 'РРД' (butRrd)
         // Обработчик нажатия кнопки 'км' (butKm)
         val butKm = findViewById<Button>(R.id.butKm)
         butKm.setOnClickListener {
             prLog("*************** butKm  *******")
-            var text: String = etMultiLine.text.toString()
-            text = text + " км "
-            etMultiLine.setText(text)
-            etMultiLine.setSelection(etMultiLine.text!!.length)
+            butKmPressed(this@MainActivity, butKm, edit_text)
         }
-// завершение. Обработчик нажатия кнопки 'убыл' butGone"
+// завершение. Обработчик нажатия кнопки 'км' (butKm)
 
         // ------------------ Завершение блока обработчиков кнопок ------------------------------
         // ------------------------ ListView -------------------------------------
