@@ -156,6 +156,6 @@ fun butKmPressed(mAct: MainActivity, button: Button, field_: EditText) {
 
 fun butAddPressed(mAct:MainActivity, button: Button, field_: EditText) {
     prLog("*************** butAddPressed  *******")
-    val main_activity = mAct
+
 }
 // ___завершение, Обработчик нажатия кнопки "Добавить"
